@@ -1,75 +1,16 @@
-body {
-    background-color: #ffd400;
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-form {
-    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
-    background-color: rgb(85, 85, 236);
-    padding: 20px;
-    justify-content: center;
-    align-content: center;
-    display: flex;
-    flex-direction: row;
-    color: #ffd400; 
-    text: #ffd400;
-    font-size: 30px;
-    
-}
-
-form input{
-    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
-    color: #ffd400;
-    font-size: 30px;
-    padding-left: 100px;
-}
-
-form input::placeholder{
-    color: #ffd400;
-    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
-    font-size: 30px;
-    padding-left: 60px;
-}
-
-form button{
-    color: rgb(85, 85, 236);
-    background-color: #ffd400;
-   border: none;
-   font-size: 30px;
-    margin-left: 15px;
-    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
-}
-
-.retorno {
-    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
-      display: flex;
-      flex-direction: column;
-      flex-wrap: wrap;
-      align-content: center;      
-      padding-bottom: 50px;
-    color:rgb(85, 85, 236);   
-}
-
-.retorno p{
-    
-    width: 50px; 
-    font-size: 25px;   
-   
-    
-}
-
-.retorno input{
-    padding: 0;
-    margin-top: 0;
-    font-size: 30px;
-    text-align: center;
-    width: 450px;
-    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
-    font-weight: 600;
-    color: rgb(85, 85, 236);
-    background-color: #fff;
-    border: rgb(85, 85, 236) solid;
-    margin-bottom: 0px;
-}
+* { box-sizing: border-box; margin: 0; }
+body { background: #ffd400; color: #28289c; font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif; min-height: 100vh; }
+form { background: #4a4ad8; color: #fff; padding: 24px 20px; }
+form label, form div, main { display: block; max-width: 560px; margin: 0 auto; }
+form label { font-size: 20px; margin-bottom: 8px; }
+form div { display: flex; gap: 10px; }
+input, button { font: inherit; font-size: 22px; min-height: 54px; border: 0; border-radius: 4px; }
+input { flex: 1; min-width: 0; padding: 0 16px; color: #28289c; background: #fff; }
+input::placeholder { color: #6b6b8f; }
+button { background: #ffd400; color: #28289c; padding: 0 22px; cursor: pointer; }
+button:disabled { opacity: .7; }
+:focus-visible { outline: 3px solid #14145c; outline-offset: 2px; }
+main { padding: 24px 20px; }
+#aviso { font-size: 18px; min-height: 28px; }
+dt { font-size: 18px; margin: 14px 0 6px; }
+dd { margin: 0; background: #fff; border: 3px solid #4a4ad8; border-radius: 4px; min-height: 54px; padding: 10px 14px; font-size: 21px; overflow-wrap: anywhere; }

@@ -1,63 +1,45 @@
-const anoInput = document.getElementById('ano');
-const endpoint = "https://brasilapi.com.br/api/feriados/v1/";
-const botao = document.querySelector("#buscar");
-const imputNum = document.querySelector('#ano');
-const ul = document.querySelector('#lista-feriados'); 
+const formulario = document.getElementById("formEntrada");
+const campoAno = document.getElementById("ano");
+const botao = document.getElementById("buscar");
+const aviso = document.getElementById("aviso");
+const lista = document.getElementById("lista-feriados");
 
+function criarItem({ date, name }) {
+  const [ano, mes, dia] = date.split("-");
+  const item = document.createElement("li");
+  const data = document.createElement("time");
+  const nome = document.createElement("span");
+  const semana = new Date(ano, mes - 1, dia).toLocaleDateString("pt-BR", { weekday: "long" });
 
-/* imputnum.addEventListener("change", (event) => console.log(event.target.value)); */
-function popularFeriados(feriadosDados){
-    ul.innerHTML = '';
-    feriadosDados.forEach(feriado =>{
-        let li = document.createElement('li');
-        let h4 = document.createElement('h4');
-        let p = document.createElement('p');
-
-        h4.innerText = feriado.date.split("-").reverse().join('/') /* + feriado.date.getDay */;
-      /*  let  feriado.date.getDay = ["domingo", "segunda","terça-feira", "quarta-feira", "quinta-feira", "sexta-feira", "sabado"];
-         */
-        p.innerText = feriado.name;
-
-        li.appendChild(h4);
-        li.appendChild(p);
-
-        ul.appendChild(li);
-        /* console.log(feriado.date.getDay); */
-
-    })
-
+  data.dateTime = date;
+  data.textContent = `${dia}/${mes}`;
+  nome.textContent = `${name}, ${semana}`;
+  item.append(data, nome);
+  return item;
 }
 
+async function buscar() {
+  botao.disabled = true;
+  aviso.textContent = "Buscando...";
+  lista.replaceChildren();
 
+  try {
+    const resposta = await fetch(`https://brasilapi.com.br/api/feriados/v1/${campoAno.value}`);
+    if (!resposta.ok) throw new Error(resposta.status);
+    const feriados = await resposta.json();
+    lista.replaceChildren(...feriados.map(criarItem));
+    aviso.textContent = `${feriados.length} feriados em ${campoAno.value}.`;
+  } catch {
+    aviso.textContent = "Não foi possível buscar agora. Verifique sua internet e tente de novo.";
+  }
+  botao.disabled = false;
+}
 
-botao.addEventListener('click', function () {
-    event.preventDefault();
-    console.log(imputNum.value)
+formulario.addEventListener("submit", (evento) => {
+  evento.preventDefault();
+  buscar();
+});
 
-
-    if (imputNum.value < 1900 || imputNum.value > 2199) {
-        const mensagem = "por favor informe um ano em 4 dígitos entre 1900 e 2199";
-        window.alert(mensagem);
-
-        return;
-
-    } else {
-
-        fetch(endpoint + `${imputNum.value}`)
-            .then(function (response) { return response.json(); })
-
-            .then(function(dados){
-                console.log(dados);
-                popularFeriados(dados);
-            })
-
-            .catch(function (erro) {
-                console.log(erro);
-            })
-    }
-
-})
-
-
-
-
+// Já abre com os feriados do ano atual.
+campoAno.value = new Date().getFullYear();
+buscar();

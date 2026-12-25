@@ -1,18 +1,80 @@
-@media screen and (max-width:700px){
-    header .container{
-        display:flex;
-        flex-direction: column;
-    }
-    .botoes {
-        margin-top: 10px;
-        width: 190px;
-        height: 40px;
+/* Celular e tablet */
+header nav {
+    display: flex;
+    gap: 30px;
+}
+
+@media screen and (min-width: 701px) {
+    .filme-principal {
+        padding: 0 30px;
     }
 }
 
-@media screen and(min-width:1000px) {
-    .descricao{
-        width: 50%;
+@media screen and (max-width: 900px) {
+    .filme-principal .container {
+        width: 75%;
     }
-    
+}
+
+@media screen and (max-width: 700px) {
+    header .container {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 10px 0 0;
+    }
+    header .logo {
+        margin: 0 16px;
+        font-size: 32px;
+    }
+    /* O menu rola para o lado se não couber. */
+    header nav {
+        gap: 24px;
+        padding: 0 16px;
+        overflow-x: auto;
+    }
+    header nav a {
+        padding: 14px 0;
+        white-space: nowrap;
+    }
+    .filme-principal {
+        height: auto;
+        min-height: 72vh;
+        min-height: 72svh;
+        justify-content: flex-end;
+        padding: 40px 16px 28px;
+        background: linear-gradient(rgba(20,20,20,.1) 20%, rgba(20,20,20,.92) 75%, #141414), url('../img/HOUSE OF CARDS.jpg');
+        background-size: cover;
+        background-position: 66% 0;
+    }
+    .filme-principal .container {
+        width: 100%;
+    }
+    .filme-principal .titulo {
+        margin-top: 0;
+        font-size: 34px;
+        line-height: 1.1;
+    }
+    .filme-principal .descricao {
+        margin-bottom: 22px;
+        line-height: 1.5;
+    }
+    .botao {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+    .botoes {
+        margin: 0;
+        padding: 0 8px;
+        min-height: 48px;
+        font-size: 14px;
+        background-color: #3a3a3a;
+    }
+    .botoes:first-child {
+        background-color: #fff;
+        color: #141414;
+    }
+    .carrosel-filmes {
+        padding: 0 0 24px 16px;
+    }
 }

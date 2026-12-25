@@ -100,14 +100,15 @@ section{
     padding-bottom: .5rem;
 }
 
-.header .icons div{
+.header .icons button{
     color: var(--yellow);
+    background: none;
     cursor: pointer;
     font-size: 2.5rem;
     margin-left: 2rem;
 }
 
-.header .icons div:hover{
+.header .icons button:hover{
     color: var(--main-color);
 }
 
@@ -636,5 +637,156 @@ section{
 
     .header{
         padding:1.5rem 2rem;
+    }
+}
+
+/* Ajustes de leitura e celular */
+.header .navbar{
+    display: flex;
+    gap: 2.4rem;
+}
+.home{
+    background-image: linear-gradient(90deg, rgba(0,0,0,.75), rgba(0,0,0,.15)), url(../images/home-img.jpeg);
+}
+.home .content p{
+    font-weight: 400;
+}
+.btn{
+    color: var(--black);
+    font-weight: 700;
+}
+.header .cart-items-container .btn{
+    color: #fff;
+}
+.header .cart-items-container .cart-item .content .price{
+    color: #333;
+}
+.contact .row form h3, .about .row .content h3{
+    color: #fff;
+}
+.about .row .content p{
+    color: #fff;
+}
+.footer .share a, .footer .links a, .footer .credit{
+    color: #fff;
+    border-color: #fff;
+}
+@media (max-width:991px){
+    .header .search-form{
+        width: auto;
+        left: 2rem; right: 2rem;
+    }
+}
+@media (max-width:768px){
+    html{
+        font-size: 62.5%;
+        scroll-padding-top: 8rem;
+    }
+    section{
+        padding: 2rem 1.6rem;
+    }
+    .heading{
+        font-size: 2.8rem;
+        padding-bottom: 2rem;
+    }
+    .header{
+        padding: 1rem 1.6rem;
+    }
+    .header .logo img{
+        height: 5rem;
+        display: block;
+    }
+    .header .icons{
+        display: flex;
+    }
+    .header .icons button{
+        width: 4.6rem; height: 4.6rem;
+        margin: 0;
+        font-size: 2.2rem;
+    }
+    .header .navbar{
+        display: block;
+    }
+    .header .navbar, .header .cart-items-container{
+        right: 0;
+        width: min(30rem, 86vw);
+        height: calc(100vh - 7rem);
+        height: calc(100dvh - 7rem);
+        overflow-y: auto;
+        /* Fechado, sai da tela sem criar rolagem lateral nem receber foco. */
+        transform: translateX(100%);
+        visibility: hidden;
+    }
+    .header .navbar.active, .header .cart-items-container.active{
+        transform: none;
+        visibility: visible;
+    }
+    .header .navbar a{
+        margin: 0;
+        padding: 1.6rem 2.4rem;
+        color: #7c1f12;
+        font-weight: 700;
+    }
+    .home{
+        min-height: 88vh;
+        background-image: linear-gradient(rgba(0,0,0,.55), rgba(0,0,0,.55)), url(../images/home-img.jpeg);
+        background-position: center;
+    }
+    .home .content h3{
+        font-size: 4rem;
+    }
+    .home .content p{
+        font-size: 1.8rem;
+        font-weight: 400;
+    }
+    .about .row .image{
+        flex-basis: 100%;
+        padding: 2rem 0 0;
+        text-align: center;
+    }
+    .about .row .content, .contact .row form, .contact .row .map{
+        flex-basis: 100%;
+    }
+    .menu .box-container{
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+    }
+    .menu .box-container .box{
+        padding: 2rem 1rem;
+    }
+    .menu .box-container .btn{
+        padding: 1rem;
+        font-size: 1.5rem;
+    }
+    .products .box-container, .review .box-container, .blogs .box-container{
+        grid-template-columns: 1fr;
+    }
+    .products .box-container .box .icons a, .footer .share a{
+        display: inline-block;
+    }
+    .review .box-container .box p, .about .row .content p, .blogs .box-container .box .content p{
+        font-size: 1.6rem;
+    }
+    .contact .row .map{
+        height: 28rem;
+        flex: none;
+    }
+    .contact .row form{
+        padding: 3rem 1.6rem;
+    }
+    .contact .row form h3{
+        font-size: 2.4rem;
+    }
+    .blogs .box-container .box .content{
+        font-size: 2.1rem;
+    }
+    .blogs .box-container .box .content span{
+        font-size: 1.5rem;
+    }
+    .footer .links a, .footer .credit{
+        font-size: 1.6rem;
+    }
+    .footer .share a{
+        width: 4.8rem; height: 4.8rem; line-height: 4.6rem;
     }
 }

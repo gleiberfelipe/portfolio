@@ -1,10 +1,10 @@
 $('.owl-carousel').owlCarousel({
-    loop:true,
+    loop:window.innerWidth >= 600,
     margin:10,
     nav:false,
     responsive:{
         0:{
-            items:1
+            items:2.4
         },
         600:{
             items:3

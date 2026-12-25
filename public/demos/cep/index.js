@@ -1,41 +1,29 @@
-const formCEP = document.getElementById("formCep");
-const inputCEP = document.getElementById("cep");
-const btnBuscar = document.getElementById("buscar");
+const formulario = document.getElementById("formCep");
+const campoCep = document.getElementById("cep");
+const botao = document.getElementById("buscar");
+const aviso = document.getElementById("aviso");
+const campos = ["state", "city", "neighborhood", "street"];
 
-const estado = document.getElementById("state");
-const cidade = document.getElementById("city");
-const bairro = document.getElementById("neighborhood");
-const rua = document.getElementById("street");
-const servico = document.getElementById("service");
+function mostrar(endereco = {}) {
+  for (const id of campos) document.getElementById(id).textContent = endereco[id] || "";
+}
 
-const buscaCep = async (cep) => {
-  return await fetch(`${BASE_URL}${cep}`).then((response) => {
-    return response.json();
-  });
-};
+formulario.addEventListener("submit", async (evento) => {
+  evento.preventDefault();
+  botao.disabled = true;
+  aviso.textContent = "Buscando...";
+  mostrar();
 
-const feedbackBuscando = (buscando = true) => {
-  inputCEP.disabled = buscando;
-  btnBuscar.disabled = buscando;
-  btnBuscar.innerText = buscando ? "Buscando" : "Buscar";
-};
-
-formCEP.addEventListener("submit", async (form) => {
-  form.preventDefault();
-
-  feedbackBuscando();
-
-  const resposta = await buscaCep(inputCEP.value);
-
-  if (resposta?.message) {
-    alert(resposta?.message);
-  } else {
-    estado.value = resposta?.state;
-    cidade.value = resposta?.city;
-    bairro.value = resposta?.neighborhood;
-    rua.value = resposta?.street;
-    
+  try {
+    const resposta = await fetch(`https://brasilapi.com.br/api/cep/v2/${campoCep.value.replace(/\D/g, "")}`);
+    if (resposta.ok) {
+      mostrar(await resposta.json());
+      aviso.textContent = "Endereço encontrado.";
+    } else {
+      aviso.textContent = "CEP não encontrado. Confira os números.";
+    }
+  } catch {
+    aviso.textContent = "Não foi possível buscar agora. Verifique sua internet e tente de novo.";
   }
-
-  feedbackBuscando(false);
+  botao.disabled = false;
 });

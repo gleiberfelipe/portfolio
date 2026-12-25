@@ -43,11 +43,10 @@ header .logo   {
     font-size: 40px;
 }
 
-hearder nav a{
+header nav a{
     text-decoration: none;
     -moz-text-align-last: auto;
     color: #aaa;
-    margin-left: 65px;
     
 }
 
@@ -105,7 +104,8 @@ hearder nav a{
 }
 
 .box-filme {
-    height: 100%;
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
     width: 100%;
     display: block;
 }

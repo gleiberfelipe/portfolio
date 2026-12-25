@@ -1,30 +1,32 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="stylesheet" href="index.css">
-    <title>Consulta API CEP</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="index.css" />
+    <title>Busca de endereço por CEP</title>
   </head>
   <body>
-    <form action="#" id="formCep">
-      <input type="number" name="cep" id="cep" required placeholder="digite o cep" />
-      <button type="submit" id="buscar">Buscar</button>
+    <form id="formCep">
+      <label for="cep">Digite o CEP</label>
+      <div>
+        <input id="cep" inputmode="numeric" autocomplete="postal-code" maxlength="9" pattern="\d{5}-?\d{3}" title="8 números, como 01001-000" placeholder="01001-000" required />
+        <button id="buscar">Buscar</button>
+      </div>
     </form>
-
-    <section class="retorno">
-      
-      <p> Estado: </p> <input type="text" disabled id="state" />
-      <p> Cidade: </p><input type="text" disabled id="city" />
-      <p> Bairro: </p><input type="text" disabled id="neighborhood" />
-      <p> Rua/Avenida: </p><input type="text" disabled id="street" />
-      
-    </section>
-
-     <script src="const.js"></script>
+    <main>
+      <p id="aviso" role="status"></p>
+      <dl>
+        <dt>Estado</dt>
+        <dd id="state"></dd>
+        <dt>Cidade</dt>
+        <dd id="city"></dd>
+        <dt>Bairro</dt>
+        <dd id="neighborhood"></dd>
+        <dt>Rua ou avenida</dt>
+        <dd id="street"></dd>
+      </dl>
+    </main>
     <script src="index.js"></script>
-   
-    
   </body>
 </html>

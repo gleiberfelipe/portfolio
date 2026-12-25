@@ -16,32 +16,45 @@
 
   <body>
     <header>
-      <img src="img/logo footer.png" width="324" height="84" />
+      <img src="img/omma-logo-white.png" alt="omma" width="324" height="84" />
     </header>
     <nav>
       <a href="index.html">inicio</a>
-      <a href="#">receitas</a>
+      <a href="receita interna.html">receitas</a>
       <a href="contato.html">contato</a>
     </nav>
     <main>
       <div class="contato-header">
       
-      <h1>Manda um <br> alô :)</h1>
+      <h1>Manda um alô :)</h1>
       </div>
       <section id="contato">
-        <img src="img/contato.jpg" width="350" height="771" />
+        <img src="img/contato.jpg" alt="" width="350" height="771" />
         <form>
           <h2>Contato</h2>
-          <input type="text" name="nome" placeholder="nome" />
-          <input type="email" name="email" placeholder="email" />
-          <textarea rows="15" name="mensagem" placeholder="mensagem"></textarea>
-          <button src="#" type="submit">enviar</button>
+          <input type="text" name="nome" placeholder="nome" aria-label="nome" required />
+          <input type="email" name="email" placeholder="email" aria-label="email" required />
+          <textarea rows="15" name="mensagem" placeholder="mensagem" aria-label="mensagem" required></textarea>
+          <button type="submit">enviar</button>
         </form>
       </section>
     </main>
     <footer>
-      <img src="img/logo footer.png" />
-      <span>© 2022 omma - Todos os direitos são de vocês</span>
+      <img src="img/omma-logo-white.png" alt="omma" width="324" height="84" />
+      <span>© 2022 omma. Todos os direitos reservados a Gleiber Coelho.</span>
     </footer>
+    <script>
+      // Site de demonstração: confirma na tela, sem enviar nada.
+      document.querySelector("form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        e.target.reset();
+        const aviso = document.createElement("p");
+        aviso.className = "enviado";
+        aviso.setAttribute("role", "status");
+        aviso.textContent = "Tudo certo! Esta é uma demonstração, então nada foi enviado.";
+        e.target.querySelector(".enviado")?.remove();
+        e.target.append(aviso);
+      });
+    </script>
   </body>
 </html>

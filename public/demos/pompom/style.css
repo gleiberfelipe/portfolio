@@ -1,616 +1,103 @@
+@font-face { font-family: Poppins; font-weight: 400; font-display: swap; src: url(fontes/poppins-400.woff2) format("woff2"); }
+@font-face { font-family: Poppins; font-weight: 700; font-display: swap; src: url(fontes/poppins-700.woff2) format("woff2"); }
 
-@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;1,400;1,500&display=swap');
-@keyframes animacao
-{
-    0% {background-color: #ff6380; width: 0; height: 0vh; border-radius: 50%; border: 100px solid #58a2c0}
-    70% {background-color: #ff6380; width: 100vh; height: 100vh; border-radius: 50%; border:  100px solid #58a2c0}
-    90% {background-color: #ff6380; width: 100vh; height: 100vh; border-radius: 50%; border:  100px solid #58a2c0}
-    100% {background-color: #ff6380; width:100%; height: 100vh; border-radius: 0; border: 100x solid #58a2c0}
-    
+:root { --rosa: #f14262; --rosa-escuro: #c21f42; --azul: #5ac3ec; --roxo: #d053db; --cinza: #d3d7d8; --tinta: #33101a; --barra: 72px; }
+* { box-sizing: border-box; margin: 0; }
+html { background: var(--rosa); -webkit-text-size-adjust: 100%; }
+body {
+  font-family: Poppins, system-ui, sans-serif; line-height: 1.55; color: var(--tinta);
+  min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column;
+  /* Espaço para o menu, que no celular fica preso embaixo. */
+  padding-bottom: calc(var(--barra) + env(safe-area-inset-bottom));
 }
+img { display: block; max-width: 100%; height: auto; }
+.icone { width: 1.5em; height: 1.5em; fill: currentColor; flex: none; }
+:focus-visible { outline: 3px solid var(--tinta); outline-offset: 3px; }
 
-*
-{
-margin: 0;
-padding: 0;
-box-sizing: border-box;
-font-family: 'Poppins', sans-serif;
+/* Menu */
+nav { position: fixed; inset: auto 0 0; z-index: 10; background: #fff; padding-bottom: env(safe-area-inset-bottom); box-shadow: 0 -2px 14px rgb(90 10 30 / .25); }
+nav ul { list-style: none; padding: 0; display: flex; justify-content: space-around; max-width: 520px; margin: 0 auto; }
+nav li { flex: 1; }
+nav a { height: var(--barra); display: flex; flex-direction: column; align-items: center; justify-content: end; padding-bottom: 9px; font-size: .78rem; color: var(--rosa-escuro); text-decoration: none; }
+.bola { flex: none; width: 40px; height: 38px; display: grid; place-items: center; transition: transform .25s; }
+[aria-current] { font-weight: 700; }
+[aria-current] .bola { height: 58px; width: 58px; margin-bottom: -4px; border-radius: 50%; background: var(--azul); border: 5px solid var(--rosa); color: var(--tinta); }
 
-}
-:root 
-{
- --clr: #f14262;
-}
+main { flex: 1; position: relative; width: 100%; overflow: hidden; }
+.botao { display: inline-block; background: var(--tinta); color: #fff; font-weight: 700; text-decoration: none; padding: 13px 26px; border-radius: 99px; }
+.botao:hover { background: #5a1d2e; }
 
-body
-{
-display: flex;
-justify-content: center;
-align-items: center;
-min-height: 100vh;
-background: var(--clr);
-position: relative;
+/* Início */
+.inicio main { display: flex; flex-direction: column; align-items: center; padding: 18px 20px 0; isolation: isolate; }
+.chamada { text-align: center; text-wrap: balance; color: #fff; order: 1; font-size: 1.15rem; }
+.chamada h1 { margin: 0 auto 6px; width: min(300px, 78vw); }
+.chamada .botao { margin: 16px 0 6px; }
+.sheilla { order: 2; width: min(330px, 80vw); margin-top: 8px; }
+.tristana { display: none; }
+.bolha { position: absolute; z-index: -1; }
+.roxa { background: var(--roxo); width: 260px; height: 260px; left: -90px; bottom: 40px; border-radius: 90% 45% 90% 75%; }
+.cinza { background: var(--cinza); width: 230px; height: 230px; right: -120px; top: 34%; border-radius: 45% 60% 75% 90%; }
+.azul { background: #58a2c0; width: 120px; height: 120px; right: 12px; bottom: 16px; border-radius: 45% 60% 75% 90%; }
 
-}
-.container
-{
-    width: 100%;
-    height: 100vh;
-    background-color:  #ff6380;
-    animation-name: animacao;
-    animation-duration: 0.9s;
-    z-index: 0;
-    
-}
-.navigation
-{
-    
-    width: 90%;
-    height: 70px;
-    background-color: #fff;
-    position: absolute;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    border-radius: 10px;
-    margin-top: -34%;
-    margin-left: 5%;
-    animation-name: slide;
-    animation-delay: 3s; 
-       
-}
+/* Live e YouTube */
+.titulo { display: flex; align-items: center; justify-content: center; gap: 14px; padding: 24px 16px 18px; color: #fff; }
+h1 { font-size: clamp(1.45rem, 6vw, 2.4rem); line-height: 1.2; text-wrap: balance; }
+.enfeite { width: 54px; }
+.video { aspect-ratio: 16 / 9; background: var(--tinta); width: 100%; max-width: 960px; margin: 0 auto; }
+.video iframe { width: 100%; height: 100%; border: 0; display: block; }
+.abaixo { display: flex; align-items: center; justify-content: center; gap: 22px; padding: 26px 20px; color: #fff; font-size: 1.1rem; font-weight: 700; }
+.abaixo .botao { margin-top: 12px; font-size: 1rem; }
+.neon { width: 34%; max-width: 190px; }
+.youtube .neon { max-width: 110px; }
 
-.navigation ul 
-{
-    display: flex;
-    width: 350px;
-    
-}
+/* Prime e Academia */
+.capa { width: 100%; height: clamp(190px, 36vw, 400px); object-fit: cover; }
+.prime .capa { object-position: 78% 50%; }
+.painel { position: relative; background: #fff; border-radius: 20px; padding: 26px 20px 30px; margin: -34px 14px 26px; }
+.painel h1 { color: var(--rosa-escuro); margin-bottom: 12px; }
+.painel h2 { font-size: 1.12rem; margin: 20px 0 8px; }
+.painel p { margin-bottom: 12px; }
+.painel ul { padding-left: 1.2em; }
+.painel li { margin-bottom: 4px; }
+.painel .botao { margin-top: 6px; }
+.capsula img { width: 210px; margin: 14px auto; }
+.brasao { width: 150px; margin: -96px auto 8px; }
+.enfeites { display: flex; justify-content: center; gap: 26px; margin-top: 28px; }
+.enfeites .enfeite { width: 64px; object-fit: contain; }
 
-.navigation ul li
-{
-    position: relative;
-    list-style: none;
-    width: 70px;
-    height: 70px;
-    z-index: 2;    
-}
+footer { background: var(--azul); text-align: center; position: relative; }
+footer a { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; color: var(--tinta); text-decoration: none; }
 
-.navigation ul li a
-{
-    position: relative;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-direction: column;
-    width: 100%;
-    text-align: center;
-    font-weight: 500;
-    
-}
-.navigation ul li a .icon
-{
-    position: relative;
-    display: block;
-    line-height: 75px;
-    font-size: 1.5em;
-    text-align: center;
-    transition: 0.5;
-    color: var(--clr);    
-}
-.navigation ul li.active a .icon
-{
-    transform: translateY(-32px);
-}
-.navigation ul li a .text
-{
-    position: absolute;
-    color: var(--clr);
-    font-weight: 400;
-    font-size: 0.75em;
-    letter-spacing: 0.05em;
-    transition: 0.5s;
-    opacity: 0;
-    transform: translateY(20px);
-}
-.navigation ul li.active a .text
-{
-    opacity: 1;
-    transform: translateY(10px);
-}
-.indicator
-{
-    position: absolute;
-    top: -50%;
-    width: 70px;
-    height: 70px;
-    background: #5ac3ec;
-    border-radius: 50%;
-    border: 6px solid #f14262;
-    transition: 0.5s;
-}
-.indicator::before
-{
-    content: '';
-    position: absolute;
-    top: 50%;
-    left: -22px;
-    width: 20px;
-    height: 20px;
-    background: transparent;
-    border-top-right-radius: 20px;
-    box-shadow: 1px -10px 0 0 #f14262;
-}
-.indicator::after
-{
-    content: '';
-    position: absolute;
-    top: 50%;
-    right: -22px;
-    width: 20px;
-    height: 20px;
-    background: transparent;
-    border-top-left-radius: 20px;
-    box-shadow: -1px -10px 0 0 #f14262;
-}
-.navigation ul li:nth-child(1).active ~ .indicator 
-{
-    transform: translateX(calc(70px * 0));
-}
-.navigation ul li:nth-child(2).active ~ .indicator 
-{
-    transform: translateX(calc(70px * 1));
-}
-.navigation ul li:nth-child(3).active ~ .indicator 
-{
-    transform: translateX(calc(70px * 2));
-}
-.navigation ul li:nth-child(4).active ~ .indicator 
-{
-    transform: translateX(calc(70px * 3));
-}
-.navigation ul li:nth-child(5).active ~ .indicator 
-{
-    transform: translateX(calc(70px * 4));
+@media (min-width: 800px) {
+  body { padding: 48px 0 0; }
+  nav { position: relative; inset: auto; width: min(1100px, 90%); margin: 0 auto; border-radius: 12px; box-shadow: none; padding: 0; }
+  nav ul { max-width: 640px; }
+  nav a { font-size: .85rem; }
+  [aria-current] .bola { width: 72px; height: 72px; border-width: 7px; }
+  footer { margin-top: auto; }
+
+  .inicio main { display: grid; grid-template-columns: 1fr 1.25fr .9fr; align-items: end; gap: 12px; padding: 24px max(24px, calc((100vw - 1320px) / 2)) 0; }
+  .sheilla { order: 0; width: 100%; max-width: 440px; margin: 0; }
+  .chamada { order: 0; align-self: center; font-size: clamp(1.1rem, 1.9vw, 1.6rem); padding-bottom: 40px; }
+  .chamada h1 { width: min(440px, 100%); }
+  .chamada .botao { font-size: 1.05rem; }
+  .tristana { display: block; width: 100%; }
+  .roxa { width: 380px; height: 380px; left: -60px; bottom: 30px; }
+  .cinza { width: 400px; height: 400px; right: -90px; top: 0; }
+  .azul { width: 175px; height: 175px; right: 40%; bottom: -30px; }
+
+  .titulo { padding-top: 34px; gap: 28px; }
+  .enfeite { width: 84px; }
+  .video { width: min(960px, 90%); border-radius: 14px; overflow: hidden; }
+  .prime main, .piltover main { padding-top: 34px; }
+  .capa { width: 90%; max-width: 1100px; margin: 0 auto; border-radius: 16px; }
+  .painel { max-width: 820px; margin: -70px auto 48px; padding: 38px 48px; }
+  .capsula { display: flex; align-items: start; justify-content: space-between; gap: 30px; }
+  .capsula img { width: 200px; margin: -30px 0 0; }
 }
 
-.avatar
-{
-    width: 600px;
-    height: 600px;
-    position: absolute;
-    animation-name: shaking;
-    animation-duration: 2s;
-    animation-timing-function: 5;
-    top: 10%;
-    left: -8%;
-    animation: shaking 6s ease-in-out infinite;
-    z-index: 1;    
-}
-
-@keyframes shaking
-{
-   /* 0% { width: 0; height: 0vh;fill-opacity: 0;}
-    50% { width: 0; height: 0vh;fill-opacity: 0;}
-    100% {width:600px; height: 500px; fill-opacity: 1;} */
-    0%,100%{
-		
-		transform:translatey(0)
-	}
-	50%{
-		
-		transform:translatey(-20px)
-	}   
-}
-.circleOne
-{   
-    position: absolute;
-    background-color: #d053db;
-    width: 350px;
-    height: 350px;
-    border-top-left-radius: 90%;
-    border-bottom-left-radius: 75%;
-    border-top-right-radius: 45%;
-    border-bottom-right-radius: 90%;
-    top: 40%;
-    left: -10%;
-    z-index: -1;
-    animation-name: shaking;
-    animation: shaking 6s ease-in-out infinite;
-    animation-duration: 5s;    
-}
-
-.circleTwo
-{   position: absolute;
-    background-color: #58a2c0;
-    width: 175px;
-    height: 175px;
-    border-top-left-radius: 45%;
-    border-bottom-left-radius: 90%;
-    border-top-right-radius: 120%;
-    border-bottom-right-radius: 75%;
-    top: 90%;
-    left: 50%;
-    z-index: -1;
-    animation-name: shaking;
-    animation: shaking 6s ease-in-out infinite;
-    animation-duration: 3s;
-}
-.circleThree
-{   position: absolute;
-    background-color: #d3d7d8;
-    width: 405px;
-    height: 400px;
-    border-top-left-radius: 45%;
-    border-bottom-left-radius: 90%;
-    border-top-right-radius: 120%;
-    border-bottom-right-radius: 75%;
-    top: 10%;
-    left: 80%;
-    z-index: -1;
-    animation-name: shaking;
-    animation: shaking 6s ease-in-out infinite;
-    animation-duration: 4s;
-}
-.logo
-{
-    position: absolute;
-    left: 35%;
-    top: 0%;
-    z-index: -1;
-    animation-name: shaking;
-    animation: shaking 6s ease-in-out infinite;
-    animation-duration: 3s;
-
-}
-.titulo
-{
-    position: absolute;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    top: 50%;
-    left: 32%;
-    color: #fff;
-}
-.twicht
-{
-    position: absolute;
-    top: 30%;
-    left: 16%;
-}
-
-.youtube
-{
-    position: absolute;
-    top: 30%;
-    left: 16%;
-}
-.prime  
-{
-    position: absolute;
-    top: -23%;
-    z-index: -1;
-    left: -23%;
-    transform: rotate(-45deg);
-    width: 250px;
-    height: 250px;
-}
-.neon  
-{
-    position: absolute;
-    top: -5%;
-    z-index: -1;
-    left: -20%;
-    transform: rotate(-15deg);
-    width: 250px;
-    height: 250px;
-    z-index: -2;
-}
-.ghost
-{
-    position: absolute;
-    width: 80px;
-    height: 80px;
-    left: -17%;
-    top: 82%
-}
-.invaders
-{
-    position: absolute;
-    width: 80px;
-    height: 80px;
-    right: -15%;
-    bottom: 40%;
-}
-.arcade
-{
-    position: absolute;
-    width: 200px;
-    height: 200px;
-    right: -20%;
-    top: -10%; 
-
-}
-
-.gameboy
-{
-    position: absolute;
-    width: 150px;
-    height: 150px;
-    left: -20%;
-    top: 30%;
-    transform: rotate(-15deg)
-}
-.tamogotchi
-{
-    position: absolute;
-    width: 120px;
-    height: 120px;
-    right: -15%;
-    bottom: 5%;
-    transform: rotate(5deg);
-}
-.primeGaming
-{
-    position: absolute;
-    width: 954px;
-    height: 450px;
-}
-.bannerPrime
-{
-    position: absolute;
-    width: 954px;
-    height: 450px;
-    top: 21%;
-    left: 1.5%;
-    z-index: -1;
-}
-.containerPrime
-{
-    position: absolute;
-    left: 10%;
-    top: 40%;
-    z-index: 1;
-    color: #d3d7d8;
-    text-shadow: 1px 1px 2px black;
-}
-.textoPrime
-{
-    color: #d3d7d8;
-    font-size: 18px;
-    text-align: justify;
-    padding-top: 2%;
-}
-
-/* From cssbuttons.io by @westitan */
-button {
-    position: relative;
-    padding: 19px 36px;
-    display: block;
-    text-decoration: none;
-    text-transform: uppercase;
-    overflow: hidden;
-    border-radius: 40px;
-    border: none;
-    top: 100%;
-    right: -50%;
-    cursor: pointer;
-   }
-   
-   button span {
-    position: relative;
-    color: #fff;
-    font-family: Arial;
-    letter-spacing: 8px;
-    z-index: 1;
-   }
-   
-   button .liquid {
-    position: absolute;
-    top: -80px;
-    left: 0;
-    width: 100%;
-    height: 200px;
-    background: #4973ff;
-    box-shadow: inset 0 0 50px rgba(0, 0, 0, .5);
-    transition: .5s;
-   }
-   
-   button .liquid::after,
-   button .liquid::before {
-    content: '';
-    width: 200%;
-    height: 200%;
-    position: absolute;
-    top: 0;
-    left: 50%;
-    transform: translate(-50%, -75%);
-    background: #fff;
-   }
-   
-   button .liquid::before {
-    border-radius: 45%;
-    background: rgba(20, 20, 20, 1);
-    animation: animate 5s linear infinite;
-   }
-   
-   button .liquid::after {
-    border-radius: 40%;
-    background: rgba(20, 20, 20, .5);
-    animation: animate 10s linear infinite;
-   }
-   
-   button:hover .liquid {
-    top: -120px;
-   }
-   
-   @keyframes animate {
-    0% {
-     transform: translate(-50%, -75%) rotate(0deg);
-    }
-   
-    100% {
-     transform: translate(-50%, -75%) rotate(360deg);
-    }
-   }
-   .trepadeiras
-   {
-    position: absolute;
-    width: 200px;
-    height: 200px;
-    right: -18%;
-    top: 4%; 
-    z-index: -1;
-   }
-   .cacto
-   {
-    position: absolute;
-    width: 200px;
-    height: 200px;
-    right: -20%;
-    bottom: -23%;
-   }
-.primeCapsula
-{
-    position: absolute;
-    width: 400px;
-    height: 400px;
-    left: -30%;
-    top: 34%;
-}
-
-.piltoverLogo
-{
-    position: absolute;
-    left: -20%;
-    top: -15%;
-}
-
-.textoHdois
-{
-    position: absolute;
-    top: 60%;
-    left: 5%;
-    font-size: 20px;
-    color: #d3d7d8;
-    text-shadow: 1px 1px 2px black;
-}
-.textoParagrago
-{
-    margin-top: 5%;
-    text-align: justify;
-    color: #d3d7d8;
-    text-shadow: 1px 1px 2px black;
-    
-}
-.secador
-{
-    position: absolute;
-    width: 150px;
-    height: 150px;
-    right: 2%;
-    top: 20%;
-}
-.heart
-{
-    position: absolute;
-    width: 100px;
-    height: 100px;
-    left: 5%;
-    bottom: 0%;
-}
-.cupcake
-{
-    position: absolute;
-    width: 120px;
-    height: 120px;
-    right: 2%;
-    bottom: 0%;
-    transform: rotate(-15deg);
-}
-.footer
-{
-
-position: absolute;
-background-color: #5ac3ec;
-width: 100%;
-height: 39px;
-bottom: -19%;
-min-width: 100vh;
-
-
-}
-.rodapeLista
-{
-    display: flex;
-    justify-content: space-evenly;
-    align-content: baseline; 
-
-}
-.rodapeItem
-{   
-    list-style: none;    
-    text-decoration: none;
-    
-}
-
-.rodapeItem a:link, a:visited {
-	text-decoration: none;
-    color: rgb(243, 230, 238)
-    
-	}
-.rodapeItem a:hover {
-	text-decoration: underline;
-	color: var(--clr)
-	}
-.rodapeItem a:active {
-	text-decoration: none;
-    color: var(--clr)
-	}
-
-.tristana {
-    width: 409.px;
-    height: 376px;
-    position: absolute;
-    bottom: -15%;
-    right: 0%;
-}
-
-
-
-@media screen and (max-width: 768px) {
-    
-}
-
-@media screen and (max-width: 480px) {
-
-    body{
-        max-height: 300px;
-        min-height: 300px;
-        background-color: #fff;
-        border: 5px solid #d053db;
-    }
-    .primeGaming img, .piltoverLogo {
-        position: block;
-        max-width: 100%;
-        max-height: 400px;
-        padding: 0;
-        margin: 10px;
-        z-index: -1;
-        background-color: #58a2c0;
-        
-    }
-    .images-piltover, .secador, .heart, .cupcake {
-        max-width: 100px;
-        max-height: 100px;
-        width: 100px;
-        height: 100px;
-        padding: 0;
-        margin: 0;
-        position: block;
-        z-index: -1;
-    }
-
-    
+@media (prefers-reduced-motion: no-preference) {
+  .sheilla, .tristana, .bolha, .enfeite { animation: flutuar 6s ease-in-out infinite; }
+  .tristana, .enfeite:last-child { animation-duration: 4.5s; }
+  @keyframes flutuar { 50% { transform: translateY(-10px); } }
 }

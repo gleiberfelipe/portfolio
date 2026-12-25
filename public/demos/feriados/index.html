@@ -1,28 +1,21 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="stylesheet" href="index.css">
-    <title>Consulta feriados</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="index.css" />
+    <title>Feriados nacionais por ano</title>
   </head>
   <body>
-    <form action="#" id="formEntrada">
-      <input type="number" id="ano"  placeholder="digite o Ano no formato XXXX" />
-      <button id="buscar">Buscar</button>
+    <form id="formEntrada">
+      <label for="ano">Feriados nacionais do ano</label>
+      <div>
+        <input type="number" id="ano" min="1900" max="2199" required />
+        <button id="buscar">Buscar</button>
+      </div>
     </form>
-
-    
-      
+    <p id="aviso" role="status"></p>
     <ul id="lista-feriados"></ul>
-      
-      
-  
-
-    
     <script src="index.js"></script>
-   
-    
   </body>
 </html>

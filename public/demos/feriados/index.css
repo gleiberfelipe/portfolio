@@ -1,86 +1,15 @@
-body {
-    background-image: linear-gradient(to right, #051937, #002265, #002993, #002ac1, #121ceb);
-    background-repeat: no-repeat;
-    font-family: 'Poppins', sans-serif;
-    color: #fff;
-    min-height: 90vh;
-}
-
-form{
-    display: flex;   
-    justify-content: center;
-    padding: 30px;
-    background-color: none;
-    flex-wrap: wrap;
-    
-}
-
-input {
-    font-family: 'Poppins', sans-serif;
-    color: #F8EBFF;
-    background-color: #00A3FF;
-    border: none;
-    width: 300px;
-    height: 50px;
-    text-align: center;
-    margin: 5px;
-    font-size: 30px;
-    font-weight: 600;
-    overflow: hidden;
-    overflow-y: hidden;
-
-}
-
-input::-webkit-inner-spin-button {
-    -webkit-appearance: none;
-    margin: 0;
-    outline: none;
-  }
-
-input::placeholder{
-    color: #F8EBFF;
-    font-family: 'Poppins', sans-serif;
-    
-
-}
-
-button {
-    font-family: 'Poppins', sans-serif;
-    color: #F8EBFF;
-    background-color: #00A3FF;
-    border: none;
-    width: 300px;
-    margin: 5px;
-    cursor: pointer;
-    font-size: 30px;
-    font-weight: 600;
-}
-
-body ul {
-    font-family: 'Poppins', sans-serif;
-    list-style: none;
-    list-style-position: inside;
-    display: flex;
-    flex-direction: column;
-    flex-wrap: wrap;
-    height: 70vh;
-    white-space: wrap;
-   font-size: 25px;
-   border: #8070A2 solid 8px;
-   justify-content: center;
-   align-content: center;
-   text-align: center;
-   
-   padding-left: 15px;
-   padding-right: 15px;
-
-}
-
-body ul li {
-    text-decoration: none;
-    margin-bottom: 30px;
-    width: 210px;
-    height: 150px;
-    color: #F8EBFF;
-    
-}
+* { box-sizing: border-box; margin: 0; }
+html { background: #002265; }
+body { background: linear-gradient(to right, #051937, #002265, #002993, #002ac1, #121ceb); font-family: 'Poppins', system-ui, sans-serif; color: #fff; min-height: 100vh; padding: 32px 20px 48px; }
+form, #aviso, ul { max-width: 960px; margin: 0 auto; }
+form label { display: block; font-size: 22px; font-weight: 600; margin-bottom: 10px; }
+form div { display: flex; gap: 10px; max-width: 420px; }
+input, button { font: inherit; font-size: 22px; font-weight: 600; min-height: 54px; border: 0; border-radius: 6px; }
+input { flex: 1; min-width: 0; padding: 0 16px; color: #051937; background: #fff; }
+button { background: #00a3ff; color: #051937; padding: 0 24px; cursor: pointer; }
+button:disabled { opacity: .7; }
+:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+#aviso { min-height: 28px; margin-top: 18px; }
+ul { list-style: none; padding: 0; margin-top: 10px; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); column-gap: 32px; }
+li { display: flex; gap: 16px; align-items: baseline; border-top: 1px solid #6f82d8; padding: 14px 0; }
+li time { font-weight: 700; font-size: 20px; min-width: 3.4em; }

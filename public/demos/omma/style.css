@@ -134,374 +134,75 @@ table {
 	border-spacing: 0;
 }
 
-html,
-body {
-	font-family: 'Montserrat', sans-serif;
+/* Medidas flexíveis: o mesmo CSS atende celular e computador. */
+* { box-sizing: border-box; }
+html, body { font-family: 'Montserrat', sans-serif; -webkit-text-size-adjust: 100%; }
+body { line-height: 1.5; color: #222; min-height: 100vh; display: flex; flex-direction: column; }
+main { flex: 1; }
+img { max-width: 100%; height: auto; display: block; }
+h1, h2, h3 { font-weight: 700; line-height: 1.15; text-wrap: balance; }
+:focus-visible { outline: 3px solid #176902; outline-offset: 2px; }
+
+header { background-color: #ffc107; display: flex; justify-content: center; padding: 14px 20px; }
+header img { width: clamp(190px, 24vw, 324px); }
+nav { background-color: #FFA000; display: flex; justify-content: center; box-shadow: 0 4px 4px rgba(0, 0, 0, 0.25); position: relative; }
+nav > a { color: #3a2300; text-decoration: none; font-weight: 700; font-size: 18px; padding: 11px clamp(14px, 3vw, 28px); }
+nav > a:hover { background: #ffb52e; }
+
+#hero-header, #hero-footer, .contato-header { background-size: cover; background-position: center; color: #fff; }
+#hero-header { background-image: linear-gradient(rgba(90, 45, 0, 0.3), rgba(90, 45, 0, 0.3)), url(img/omnaaa.png); min-height: clamp(360px, 48vw, 638px); display: flex; align-items: center; justify-content: flex-end; padding: 32px clamp(20px, 12vw, 200px); }
+#hero-header h2 { font-size: clamp(42px, 6vw, 70px); text-shadow: 0 4px 6px rgba(0, 0, 0, 0.5); }
+
+.receitas-da-semana { padding: 48px 20px; text-align: center; max-width: 1280px; margin: 0 auto; }
+.receitastitulo { color: #b36200; font-size: clamp(32px, 5vw, 55px); margin-bottom: 32px; }
+.carrossel { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(20px, 4vw, 60px); }
+.carrossel img { width: 100%; border-radius: 8px; }
+.carrossel h3 { font-size: 24px; margin: 14px 0; }
+.carrossel a { background-color: #176902; color: #fff; text-decoration: none; padding: 11px 24px; font-size: 18px; font-weight: 600; border-radius: 5px; display: inline-block; }
+.em-breve { color: #6b5a3c; font-size: 18px; display: inline-block; padding: 11px 0; }
+
+#hero-footer { background-image: linear-gradient(rgba(60, 35, 0, 0.55), rgba(60, 35, 0, 0.55)), url(img/dslkjndlknfjlkds.png); min-height: clamp(400px, 44vw, 638px); padding: 48px clamp(20px, 10vw, 150px); display: flex; flex-direction: column; justify-content: center; }
+#hero-footer h2 { font-size: clamp(38px, 5vw, 65px); margin-bottom: 18px; }
+#hero-footer p { font-size: clamp(18px, 2vw, 22px); font-weight: 500; max-width: 480px; margin-bottom: 14px; }
+
+footer { background-color: #ffc107; color: #3a2300; display: flex; align-items: center; flex-wrap: wrap; gap: 8px 24px; padding: 18px 20px; font-size: 16px; }
+footer img { width: 200px; }
+
+.main-receita { width: 100%; max-width: 1240px; margin: 0 auto; padding: clamp(28px, 5vw, 80px) 20px 72px; display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 56px; }
+.risoto h2 { font-weight: 500; font-size: clamp(34px, 5vw, 50px); color: #b36200; margin-bottom: 20px; }
+.risoto > img { width: 100%; border-radius: 8px; }
+#tags { margin: 20px 0 32px; display: flex; flex-wrap: wrap; gap: 10px; }
+#tags span { color: #176902; font-size: 16px; border: 1px solid #176902; padding: 6px 20px; border-radius: 47px; }
+.risoto h3 { font-size: 22px; margin: 32px 0 12px; }
+.risoto li, .risoto p { font-size: 18px; }
+.risoto ul { list-style: disc; padding-left: 1.2em; }
+.risoto li { margin-bottom: 5px; }
+.risoto p { max-width: 68ch; }
+.risoto iframe { width: 100%; height: auto; aspect-ratio: 16 / 9; }
+#receitas-relacionadas h2 { color: #b36200; font-size: 28px; font-weight: 500; margin-bottom: 20px; }
+#receitas-relacionadas article { box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2); margin-bottom: 28px; text-align: center; }
+#receitas-relacionadas img { width: 100%; }
+#receitas-relacionadas h3 { font-size: 20px; padding: 14px; }
+
+.contato-header { background-image: linear-gradient(rgba(0, 0, 0, 0.25), rgba(0, 0, 0, 0.25)), url("img/imagem contato.png"); min-height: clamp(210px, 28vw, 405px); display: flex; align-items: center; padding: 28px clamp(20px, 11vw, 162px); }
+.contato-header h1 { font-size: clamp(42px, 6vw, 70px); text-transform: lowercase; max-width: 6em; text-shadow: 0 4px 6px rgba(0, 0, 0, 0.5); }
+#contato { max-width: 1140px; margin: 0 auto; padding: clamp(28px, 7vw, 90px) 20px; display: grid; grid-template-columns: 1fr 2fr; gap: 24px; }
+#contato > img { width: 100%; height: 100%; object-fit: cover; border-radius: 20px; }
+#contato form { border: 1px solid #FFA000; border-radius: 20px; padding: clamp(24px, 4vw, 48px) clamp(18px, 3vw, 33px); display: flex; flex-direction: column; gap: 16px; }
+#contato h2 { color: #b36200; font-size: 36px; margin-bottom: 8px; }
+#contato input, #contato textarea { border: 1px solid #a86a00; border-radius: 7px; font: inherit; font-size: 16px; padding: 12px 16px; width: 100%; }
+#contato textarea { min-height: 220px; resize: vertical; }
+#contato button { align-self: start; background: #ffc107; color: #3a2300; border: 0; border-radius: 50px; font: inherit; font-weight: 700; padding: 12px 44px; cursor: pointer; }
+.enviado { color: #176902; font-weight: 600; }
+
+@media (max-width: 760px) {
+	#hero-header { align-items: flex-end; justify-content: flex-start; min-height: 420px; }
+	.carrossel { grid-template-columns: 1fr; gap: 36px; max-width: 420px; margin: 0 auto; }
+	.main-receita { grid-template-columns: 1fr; gap: 40px; }
+	#receitas-relacionadas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+	#receitas-relacionadas h2 { grid-column: 1 / -1; margin: 0; }
+	#receitas-relacionadas article { margin: 0; }
+	#receitas-relacionadas h3 { font-size: 16px; padding: 10px 4px; }
+	#contato { grid-template-columns: 1fr; }
+	#contato > img { height: 180px; }
 }
-
-header {
-	background-color: #ffc107;
-	height: 117px;
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	box-shadow: 0px 4px 4px solid rgba(0, 0, 0, 0.25);
-
-}
-
-nav {
-	height: 48px;
-	background-color: #FFA000;
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
-
-}
-
-nav>a {
-	color: #FDFDFD;
-	text-decoration: none;
-	font-weight: 700;
-	font-size: 20px;
-	line-height: 24px;
-	text-transform: lowercase;
-	margin: 0px 28px;
-}
-
-#hero-header {
-	background: linear-gradient(0deg,
-			rgba(255, 160, 0, 0.2),
-			rgba(255, 160, 0, 0.2)), url(img/omnaaa.png);
-	height: 638px;
-	height: 638.18px;
-	background-repeat: no-repeat;
-	background-size: cover;
-	background-position: center;
-}
-
-#hero-header h2 {
-	color: #FFFFFF;
-	font-size: 70px;
-	font-weight: 700;
-	text-shadow: 0px 4px 4px rgba(0, 0, 0, 0.36);
-	float: right;
-	margin: 150px 200px 50px 50px;
-}
-
-.receitas-da-semana {
-
-	padding: 50px 0;
-	text-align: center;
-}
-
-.receitas-da-semana h2 {
-	color: #FFA000;
-	font-size: 55px;
-	font-weight: 700;
-	margin-bottom: 30px;
-}
-
-.receitas-da-semana article {
-	display: inline-block;
-	padding: 30px;
-}
-
-.receitas-da-semana h3 {
-	font-size: 26px;
-	font-weight: 600;
-	margin: 10px 0;
-}
-
-.receitas-da-semana a {
-	background-color: #176902;
-	color: #FFFFFF;
-	text-decoration: none;
-	padding: 10px 20px;
-	font-size: 24px;
-	border-radius: 5px;
-	margin: 20px 0;
-	display: inline-block;
-}
-
-#hero-footer {
-	background: linear-gradient(0deg,
-			rgba(255, 193, 7, 0.1),
-			rgba(255, 193, 7, 0.1)),
-		url(img/dslkjndlknfjlkds.png);
-	background-repeat: no-repeat;
-	background-size: cover;
-	background-position: center;
-	height: 638px;
-	height: 638.18px;
-	color: #FFFFFF;
-	padding: 150px;
-}
-
-#hero-footer h2 {
-	font-size: 65px;
-	font-weight: 700;
-	margin: 30px 0;
-}
-
-#hero-footer p {
-	font-size: 24px;
-	font-weight: 500;
-	width: 450px;
-	margin: 15px 0;
-}
-
-footer {
-	background-color: #ffc107;
-	color: #FFFFFF;
-	align-items: center;
-	width: 1440px;
-	height: 119px;
-	
-}
-
-footer img {
-	vertical-align: middle;
-	max-width: 598px !important;
-	width: 324px;
-	height: 84px;
-	padding: 18px 10px;
-	
-}
-
-.main-receita {
-	margin-top: 107px;
-  padding: 0 120px 100px;
-  display: flex;
-  justify-content: space-between;
-	
-}
-#receitas-relacionadas{
-	font-size: 20px;
-  	display: flex;
-  	flex-direction: column;
-}
-
-.risoto h2 {
-	font-weight: 400;
-	font-size: 50px;
-	font-style: normal;
-	line-height: 61px;
-	color: #FFA000;
-
-	height: 61px;
-
-	max-width: 598px;
-	margin-bottom: 20px;
-}
-
-.risoto img {
-	width: 592px;
-	height: 311px;	
-	background: #c4c4c4;
-	margin-bottom: 20px;
-}
-
-.risoto h3
-{
-	font-weight: 700;
-	font-size: 20px;
-	padding-bottom: 30px;
-}
-.risoto p {
-	font-style: normal;
-	font-weight: 400;
-	font-size: 20px;
-	padding-bottom: 20px;
-	padding-right: 40px;
-	text-align: justify;
-	
-}
-
-.risoto ul {
-	font-style: normal;
-	font-weight: 300;
-	font-size: 20px;
-	line-height: 24px;
-	margin-bottom: 40px;
-}
-
-.risoto iframe{
-	padding-bottom: 50px;
-}
-
-#tags {
-	margin-top: 20px;
-	margin-bottom: 58px;
-	margin-left: 15px;
-	
-}
-#tags span{
-	color: #176902;
-	font-size: 18px;
-	border: 1px solid #176902;
-	padding: 7px 25px;
-	border-radius: 47px;
-	align-items: space-between;
-		
-}
-
-
-#receitas-relacionadas {
-	padding-top: 71px;
-  }
-  
-  #receitas-relacionadas h2 {
-	color: #FFA000;
-	font-size: 30px;
-	font-weight: 500;
-	margin-bottom: 27px;
-  }
-  
-  #receitas-relacionadas article {
-	box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
-	margin-bottom: 55px;
-	text-align: center;
-  }
-  
-  #receitas-relacionadas article img {
-	margin-bottom: 12px;
-  }
-  
-  #receitas-relacionadas article h3 {
-	font-size: 26px;
-	color: #000000;
-	font-weight: 600;
-	margin-bottom: 25px;
-  }
-  
-  #receitas-relacionadas a {
-	text-decoration: none;
-  }
-
-
-.preparo {
-	max-width: 598px;
-
-}
-.preparo h3 {
-	font-weight: 700;
-}
-
-.preparo p{
-	text-align: justify;
-	margin-top: 25px;
-	
-}
-
-
-
-
-
-.preparo h3{
-
-}
-
-
-
-#contato {
-	margin: 97px 127px 133px;
-	display: flex;
-	justify-content: space-between;
-  }
-  
-  #contato form {
-	flex-grow: 2;
-	margin-left: 15px;
-	border: 1px solid #FFA000;
-	border-radius: 20px;
-	padding: 66px 33px;
-	display: flex;
-	flex-direction: column;
-  }
-  
-  #contato form h2 {
-	color: #FFC107;
-	font-size: 40px;
-	font-weight: 700;
-	margin-bottom: 67px;
-  }
-  
-  #contato form input {
-	border: 1px solid #FFA000;
-	color: #58555D;
-	border-radius: 7px;
-	font-size: 16px;
-	padding: 7px 34px;
-	margin-bottom: 23px;
-  }
-  
-  #contato form input::placeholder {
-	color: #58555D;
-  }
-  
-  #contato form input:focus {
-	outline: none;
-  }
-  
-  #contato textarea {
-	color: #58555D;
-	background: #fff;
-	border: 1px solid #FFA000;
-	font-size: 16px;
-	padding: 7px 34px;
-	margin-bottom: 23px;
-	
-  
-  }
-  
-  #contato textarea::placeholder {
-	color: #58555D;
-  }
-  
-  #contato textarea:focus {
-	outline: none;
-  }
-  
-  #contato button {
-	background: #ffc107;
-  
-	border: 164px 48px #ffc107 !important;
-	border-radius: 50px;
-	max-width: 164px;
-	color: #fff;
-	font-weight: 800;
-	font-size: 16px;
-	text-align: center;
-	text-transform: lowercase;
-	padding: 10px 12px 10px 0px;  
-	border: none
-  
-  }
-  
-  #contato button:focus {
-	outline: none;
-  }
-
-  
-  
-  .contato-header{
-	background-image: url(img/imagem\ contato.png);
-	max-width: 1440px;
-	height: 405px;
-	border: 1px solid #000000;
-
-  }
-  
-  .contato-header h1 {
-	font-style: normal;
-	font-weight: 700;
-	font-size: 70px;
-	line-height: 85px;
-	text-transform: lowercase;
-	color: #FFFFFF;
-	text-shadow: 0px 4px 4px rgba(0, 0, 0, 0.36);
-	top: 214px;
-	position: absolute;
-	padding: 49px 162px;
-  }
