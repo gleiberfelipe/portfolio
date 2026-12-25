@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Painel | Sound Garden</title>
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body class="painel">
+  <header class="topo barra faixa">
+    <a href="admin.html"><img src="img/logo.webp" alt="Sound Garden, painel"></a>
+    <nav><a href="admin.html">Eventos</a><a href="index.html">Ver o site</a></nav>
+  </header>
+  <main>
+    <div class="cabeca">
+      <h1>Eventos</h1>
+      <button class="botao liso" type="button" id="restaurar">Restaurar exemplos</button>
+      <a class="botao" href="evento.html">Novo evento</a>
+    </div>
+    <table>
+      <thead><tr><th>Data</th><th>Evento</th><th>Atrações</th><th>Ingressos</th><th>Ações</th></tr></thead>
+      <tbody id="linhas"></tbody>
+    </table>
+    <p class="nota">Demonstração: as mudanças ficam só no seu navegador.</p>
+  </main>
+  <dialog id="confirmar" aria-labelledby="confirmar-titulo">
+    <h2 id="confirmar-titulo">Excluir evento?</h2>
+    <p id="confirmar-nome"></p>
+    <div class="fila">
+      <button class="botao" type="button" id="excluir">Excluir</button>
+      <button class="botao liso" type="button" id="fechar">Voltar</button>
+    </div>
+  </dialog>
+  <div id="aviso" role="status"></div>
+  <script type="module" src="js/painel.js"></script>
+</body>
+</html>

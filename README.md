@@ -5,10 +5,12 @@ Site em React, TypeScript e Vite, em português e inglês.
 ```bash
 npm install
 npm run dev      # desenvolvimento
-npm run build    # gera a pasta dist
+npm run build    # gera os projetos e a pasta dist
 ```
 
 - **Textos e projetos:** `src/data.ts`. Para acrescentar um projeto, copie um item da lista e coloque a imagem em `public/img`.
-- **Botão "Código":** só aparece para os repositórios listados em `PUBLIC_REPOS`, no mesmo arquivo.
-- **Sites antigos:** `public/demos` guarda os sites estáticos que estavam na conta `gleibercoelho`.
+- **Botão "Código":** use `repo` para um repositório próprio ou `folder` para uma pasta deste repositório.
+- **Projetos com build:** `projetos/` guarda Mech-Service, CodeLeap e a agência (Next.js). `npm run build:projetos` gera os três em `public/demos`, e o build do portfólio já faz isso sozinho.
+- **Sites sem build:** Sound Garden, Dindin, Omma e os outros ficam direto em `public/demos`.
+- **Outro endereço:** a agência supõe o site em `/portfolio`. Em domínio próprio, rode o build com `BASE=""`.
 - **Publicação:** a cada push na `main`, o GitHub Actions publica no GitHub Pages. Antes, o repositório precisa ser público e ter **Settings > Pages > Source: GitHub Actions**.

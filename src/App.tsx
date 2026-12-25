@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { archive, contact, featured, repoUrl, skills, small, ui, type Lang, type Project } from "./data";
+import { archive, contact, featured, codeUrl, skills, small, ui, type Lang, type Project } from "./data";
 
 const img = (file: string) => `./img/${file}`;
 
@@ -14,7 +14,7 @@ function savedLang(): Lang {
 }
 
 function Links({ project, lang }: { project: Project; lang: Lang }) {
-  const code = repoUrl(project.repo);
+  const code = codeUrl(project);
   if (!project.site && !code) return null;
   return (
     <p className="links">

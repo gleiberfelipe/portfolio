@@ -14,23 +14,16 @@ export type Project = {
   site?: string;
   /** Nome do repositório em github.com/gleiberfelipe. */
   repo?: string;
+  /** Pasta com o código dentro do repositório deste portfólio. */
+  folder?: string;
 };
 
 const GITHUB = "https://github.com/gleiberfelipe/";
 
-/**
- * Repositórios públicos em gleiberfelipe. O botão "Código" só aparece para os nomes desta lista:
- * ao tornar público um repositório copiado da conta antiga, acrescente o nome aqui.
- */
-const PUBLIC_REPOS = new Set([
-  "kosmo-next-landing",
-  "GAMA-XP-47-final",
-  "TheNewsDesafio",
-  "Vitest-Test-Library-Jest",
-]);
-
-export const repoUrl = (repo?: string) =>
-  repo && PUBLIC_REPOS.has(repo) ? GITHUB + repo : undefined;
+export const codeUrl = ({ repo, folder }: Project) => {
+  if (folder) return `${GITHUB}portfolio/tree/main/${folder}`;
+  return repo && GITHUB + repo;
+};
 
 export const contact = {
   email: "gleiberfelipe@hotmail.com",
@@ -72,7 +65,6 @@ export const featured: Project[] = [
       pt: "Telas do Barber Shop no celular",
       en: "Barber Shop phone screens",
     },
-    repo: "barbershop",
   },
   {
     id: "ecommerce",
@@ -121,53 +113,56 @@ export const archive: Project[] = [
     name: "Agência com blog",
     years: "2024",
     text: {
-      pt: "Site de uma agência de marketing fictícia, com blog e páginas renderizadas no servidor.",
-      en: "Site for a fictional marketing agency, with a blog and server-rendered pages.",
+      pt: "Site de uma agência de marketing fictícia, com blog, páginas estáticas e formulário validado.",
+      en: "Site for a fictional marketing agency, with a blog, static pages and a validated form.",
     },
-    tech: ["Next.js", "MongoDB"],
+    tech: ["Next.js", "React", "CSS"],
     image: "agencia.webp",
     imageAlt: { pt: "Home da agência", en: "Agency home page" },
-    site: "https://gleiber-blog.vercel.app/",
-    repo: "Blog-Next",
+    site: "./demos/agencia/",
+    folder: "projetos/agencia",
   },
   {
     id: "codeleap",
     name: "CodeLeap",
     years: "2023",
     text: {
-      pt: "Desafio técnico: um microblog para criar, editar e apagar posts por uma API, a partir do Figma.",
-      en: "Technical challenge: a microblog to create, edit and delete posts through an API, built from Figma.",
+      pt: "Desafio técnico: um microblog feito a partir do Figma. Cada pessoa cria, edita e apaga os próprios posts.",
+      en: "Technical challenge: a microblog built from Figma, where people create, edit and delete their own posts.",
     },
-    tech: ["React", "TypeScript", "Redux"],
+    tech: ["React", "TypeScript", "Redux", "Styled Components"],
     image: "codeleap.webp",
     imageAlt: { pt: "Lista de posts do CodeLeap", en: "CodeLeap post list" },
-    repo: "codeLeap",
+    site: "./demos/codeleap/index.html",
+    folder: "projetos/codeleap",
   },
   {
     id: "mech",
     name: "Mech-Service",
     years: "2023",
     text: {
-      pt: "Controle de vendas e estoque para uma loja de peças. Meu primeiro projeto com React e TypeScript.",
-      en: "Sales and stock control for a parts shop. My first project with React and TypeScript.",
+      pt: "Vendas e estoque de uma loja de peças: cada venda baixa o estoque. Meu primeiro projeto com React e TypeScript.",
+      en: "Sales and stock for a parts shop: each sale updates the stock. My first project with React and TypeScript.",
     },
-    tech: ["React", "TypeScript", "Redux"],
+    tech: ["React", "TypeScript", "Redux", "Styled Components"],
     image: "mech.webp",
     imageAlt: { pt: "Tela de login do Mech-Service", en: "Mech-Service login screen" },
-    repo: "vite-project",
+    site: "./demos/mech-service/index.html",
+    folder: "projetos/mech-service",
   },
   {
     id: "soundgarden",
     name: "Sound Garden",
     years: "2023",
     text: {
-      pt: "Site de eventos com reserva de ingressos e painel administrativo, feito em grupo na Gama Academy.",
-      en: "Events site with ticket booking and an admin panel, a Gama Academy group project.",
+      pt: "Eventos com reserva de ingressos e painel administrativo. Nasceu em grupo na Gama Academy e foi refeito em 2026.",
+      en: "Events with ticket booking and an admin panel. It began as a Gama Academy group project and was rebuilt in 2026.",
     },
     tech: ["HTML", "CSS", "JavaScript"],
     image: "soundgarden.webp",
     imageAlt: { pt: "Home do Sound Garden", en: "Sound Garden home page" },
-    repo: "soundgarden-front",
+    site: "./demos/sound-garden/index.html",
+    folder: "public/demos/sound-garden",
   },
   {
     id: "dindin",
@@ -181,7 +176,7 @@ export const archive: Project[] = [
     image: "dindin.webp",
     imageAlt: { pt: "Home do Dindin", en: "Dindin home page" },
     site: "./demos/dindin/index.html",
-    repo: "Dindin-website-of-education",
+    folder: "public/demos/dindin",
   },
   {
     id: "pompom",
@@ -195,7 +190,7 @@ export const archive: Project[] = [
     image: "pompom.webp",
     imageAlt: { pt: "Home da Sheilla Pompom", en: "Sheilla Pompom home page" },
     site: "./demos/pompom/index.html",
-    repo: "SheillaPompom",
+    folder: "public/demos/pompom",
   },
   {
     id: "cafe",
@@ -209,7 +204,7 @@ export const archive: Project[] = [
     image: "cafe.webp",
     imageAlt: { pt: "Cardápio do estudo Café 3 Corações", en: "Café 3 Corações study menu" },
     site: "./demos/cafe/index.html",
-    repo: "Site-case-caf-3-coracoes",
+    folder: "public/demos/cafe",
   },
   {
     id: "omma",
@@ -223,7 +218,7 @@ export const archive: Project[] = [
     image: "omma.webp",
     imageAlt: { pt: "Home do Omma", en: "Omma home page" },
     site: "./demos/omma/index.html",
-    repo: "Site-de-Receitas",
+    folder: "public/demos/omma",
   },
   {
     id: "netflix",
@@ -237,7 +232,7 @@ export const archive: Project[] = [
     image: "netflix.webp",
     imageAlt: { pt: "Clone da home da Netflix", en: "Netflix home page clone" },
     site: "./demos/netflix/index.html",
-    repo: "Neflix-Ladding-Page-Clone",
+    folder: "public/demos/netflix",
   },
 ];
 
@@ -250,7 +245,7 @@ export const small: { name: Text; url: string }[] = [
 export const skills: { title: Text; items: string }[] = [
   { title: { pt: "Front-end", en: "Front end" }, items: "React, Next.js, TypeScript, JavaScript, Redux" },
   { title: { pt: "Interface", en: "Interface" }, items: "Tailwind CSS, Styled Components, Framer Motion, Sass, Bootstrap, Figma" },
-  { title: { pt: "Back-end e dados", en: "Back end and data" }, items: "Node.js, PostgreSQL, MySQL, MongoDB, Prisma, Drizzle, Supabase" },
+  { title: { pt: "Back-end e dados", en: "Back end and data" }, items: "Node.js, PostgreSQL, MySQL, Prisma, Drizzle, Supabase" },
   { title: { pt: "Testes e deploy", en: "Testing and deploy" }, items: "Vitest, Jest, Testing Library, Vercel, AWS Amplify, GitHub Actions" },
 ];
 

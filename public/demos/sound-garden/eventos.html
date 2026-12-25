@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Eventos | Sound Garden</title>
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+  <header class="topo faixa">
+    <a href="index.html"><img src="img/logo.webp" alt="Sound Garden"></a>
+    <nav><a href="eventos.html">Eventos</a><a href="index.html#sobre">A casa</a><a href="admin.html">Painel</a></nav>
+  </header>
+  <main class="agenda faixa">
+    <h1>Todos os eventos</h1>
+    <div class="lista" id="eventos"></div>
+  </main>
+  <footer class="rodape faixa">
+    <span>Projeto de estudo. Casa, artistas e eventos são fictícios.</span>
+    <span>Fundo por <a href="http://www.freepik.com">coolvector / Freepik</a></span>
+  </footer>
+
+  <dialog id="reserva" aria-labelledby="reserva-titulo">
+    <h2 id="reserva-titulo">Fazer reserva</h2>
+    <p id="evento-nome"></p>
+    <form>
+      <label>Nome <input name="nome" autocomplete="name" required></label>
+      <label>E-mail <input name="email" type="email" autocomplete="email" required></label>
+      <label>Ingressos <input name="ingressos" type="number" min="1" value="1" required></label>
+      <div class="fila">
+        <button class="botao">Reservar</button>
+        <button class="botao liso" type="button" id="fechar">Fechar</button>
+      </div>
+    </form>
+  </dialog>
+  <div id="aviso" role="status"></div>
+  <script type="module" src="js/site.js"></script>
+</body>
+</html>

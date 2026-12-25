@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sound Garden</title>
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+  <header class="topo faixa">
+    <a href="index.html"><img src="img/logo.webp" alt="Sound Garden"></a>
+    <nav><a href="eventos.html">Eventos</a><a href="index.html#sobre">A casa</a><a href="admin.html">Painel</a></nav>
+  </header>
+  <main>
+    <section class="palco">
+      <img class="visivel" src="img/palco-1.webp" alt="">
+      <img src="img/palco-2.webp" alt="">
+      <img src="img/palco-3.webp" alt="">
+      <div class="faixa">
+        <h1>Shows para ouvir de perto</h1>
+        <a class="botao" href="eventos.html">Ver todos os eventos</a>
+      </div>
+    </section>
+    <section class="agenda faixa">
+      <h2>Próximos eventos</h2>
+      <div class="lista" id="eventos" data-limite="3"></div>
+    </section>
+    <section class="sobre faixa" id="sobre">
+      <div>
+        <h2>A Sound Garden</h2>
+        <p>Somos uma casa de shows para quem gosta de descobrir artistas. A programação mistura nomes novos e veteranos, sempre com o palco perto do público.</p>
+        <p>As reservas são feitas aqui no site. O ingresso fica no seu nome e você apresenta um documento na entrada.</p>
+      </div>
+      <img src="img/music.svg" alt="">
+    </section>
+  </main>
+  <footer class="rodape faixa">
+    <span>Projeto de estudo. Casa, artistas e eventos são fictícios.</span>
+    <span>Fundo por <a href="http://www.freepik.com">coolvector / Freepik</a></span>
+  </footer>
+
+  <dialog id="reserva" aria-labelledby="reserva-titulo">
+    <h2 id="reserva-titulo">Fazer reserva</h2>
+    <p id="evento-nome"></p>
+    <form>
+      <label>Nome <input name="nome" autocomplete="name" required></label>
+      <label>E-mail <input name="email" type="email" autocomplete="email" required></label>
+      <label>Ingressos <input name="ingressos" type="number" min="1" value="1" required></label>
+      <div class="fila">
+        <button class="botao">Reservar</button>
+        <button class="botao liso" type="button" id="fechar">Fechar</button>
+      </div>
+    </form>
+  </dialog>
+  <div id="aviso" role="status"></div>
+  <script type="module" src="js/site.js"></script>
+</body>
+</html>

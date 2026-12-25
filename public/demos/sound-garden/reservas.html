@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reservas | Sound Garden</title>
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body class="painel">
+  <header class="topo barra faixa">
+    <a href="admin.html"><img src="img/logo.webp" alt="Sound Garden, painel"></a>
+    <nav><a href="admin.html">Eventos</a><a href="index.html">Ver o site</a></nav>
+  </header>
+  <main>
+    <div class="cabeca">
+      <h1>Reservas</h1>
+      <a class="botao liso" href="admin.html">Voltar aos eventos</a>
+    </div>
+    <p id="resumo"></p>
+    <table>
+      <thead><tr><th>Titular</th><th>E-mail</th><th>Ingressos</th><th>Ações</th></tr></thead>
+      <tbody id="linhas"></tbody>
+    </table>
+  </main>
+  <div id="aviso" role="status"></div>
+  <script type="module" src="js/reservas.js"></script>
+</body>
+</html>

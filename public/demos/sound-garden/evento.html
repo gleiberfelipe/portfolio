@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Evento | Sound Garden</title>
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body class="painel">
+  <header class="topo barra faixa">
+    <a href="admin.html"><img src="img/logo.webp" alt="Sound Garden, painel"></a>
+    <nav><a href="admin.html">Eventos</a><a href="index.html">Ver o site</a></nav>
+  </header>
+  <main>
+    <div class="cabeca"><h1>Novo evento</h1></div>
+    <form>
+      <label>Nome <input name="nome" required></label>
+      <label>Atrações <input name="atracoes" required> <small>Separe os artistas por vírgula.</small></label>
+      <label>Descrição <textarea name="descricao" rows="5" required></textarea></label>
+      <label>Data e hora <input name="data" type="datetime-local" required></label>
+      <label>Lotação <input name="lotacao" type="number" min="1" required></label>
+      <div class="fila">
+        <button class="botao">Salvar evento</button>
+        <a class="botao liso" href="admin.html">Voltar</a>
+      </div>
+    </form>
+  </main>
+  <div id="aviso" role="status"></div>
+  <script type="module" src="js/evento.js"></script>
+</body>
+</html>
