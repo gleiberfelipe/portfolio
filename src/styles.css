@@ -86,19 +86,29 @@ section { padding-block: clamp(48px, 7vw, 104px); }
 .points dd { margin-top: 6px; color: #d9cce4; font-size: 16px; }
 .note { margin-top: 36px; font-size: 14px; color: #bda9cc; }
 
-.project { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 20px clamp(24px, 4vw, 60px); align-items: center; margin-top: clamp(40px, 5vw, 72px); }
+/* Cada caixa usa a cor do próprio site */
+.selected { background: #fff1bd; }
+.project {
+  --box: var(--blue); --on: #fff;
+  display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 24px clamp(24px, 4vw, 60px); align-items: center;
+  margin-top: clamp(20px, 2.4vw, 32px); padding: clamp(18px, 3.2vw, 44px); border-radius: 14px;
+  background: var(--box); color: var(--on);
+}
 .project:nth-of-type(even) .shot { order: 2; }
 .project:nth-of-type(even) { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+.selected h2 + .project { margin-top: 36px; }
 .project h3 { font-size: 30px; }
+.project h3 span { opacity: .85; }
 .project h3 + p { margin-top: 12px; }
-.shot { padding: clamp(14px, 3vw, 40px); border-radius: 10px; background: var(--blue); }
+.project .tech, .project .links a { color: inherit; }
+.project :focus-visible { outline-color: var(--on); }
 .shot img { width: 100%; border-radius: 6px; }
-.ecommerce .shot { background: #e2231a; }
-.news .shot { background: var(--yellow); }
-.fsw-donalds .shot { background: #ffb70a; }
-.fsw-foods .shot { background: #1f8a4c; }
-.barbershop .shot { background: #6f4ef2; }
-.netflix .shot { background: #8c0f17; }
+.barbershop { --box: #6242e0; }
+.fsw-foods { --box: #17733d; }
+.ecommerce { --box: #c91c15; }
+.news { --box: var(--yellow); --on: var(--ink); }
+.netflix { --box: #1b1b1f; }
+.fsw-donalds { --box: #ff9d0a; --on: var(--ink); }
 .phones { display: grid; grid-template-columns: repeat(2, minmax(0, 250px)); justify-content: center; gap: 20px; align-items: start; }
 .phones img { aspect-ratio: 450 / 780; object-fit: cover; object-position: top; background: #141518; border-radius: 16px; }
 .phones img + img { object-fit: contain; }
