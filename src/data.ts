@@ -65,6 +65,24 @@ export const featured: Project[] = [
     folder: "projetos/codeleap",
   },
   {
+    id: "fsw-donalds",
+    name: "FSW Donalds",
+    years: "2026",
+    text: {
+      pt: "Autoatendimento de lanchonete, a partir do projeto da Full Stack Week: o cliente escolhe se come no local ou leva, tira ingredientes, monta a sacola, paga e acompanha o preparo pela senha. O pagamento é simulado e tudo roda no navegador.",
+      en: "Self-service ordering for a burger place, based on the Full Stack Week project: customers choose eat-in or takeaway, remove ingredients, fill the bag, pay and follow the order by its number. Payment is simulated and everything runs in the browser.",
+    },
+    tech: ["React", "TypeScript", "CSS"],
+    image: "fsw-donalds-cardapio.webp",
+    phones: ["fsw-donalds-cardapio.webp", "fsw-donalds-produto.webp"],
+    imageAlt: {
+      pt: "Telas do FSW Donalds no celular, com o cardápio e a página de um combo",
+      en: "FSW Donalds phone screens, with the menu and a combo page",
+    },
+    site: "./demos/fsw-donalds/index.html",
+    folder: "projetos/fsw-donalds",
+  },
+  {
     id: "barbershop",
     name: "Barber Shop",
     years: "2024",
