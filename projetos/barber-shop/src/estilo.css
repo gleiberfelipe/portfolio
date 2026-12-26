@@ -163,6 +163,7 @@ dialog::backdrop { background: rgb(0 0 0 / 0.65); }
 .resumo dt { color: var(--suave); }
 .resumo dd { text-align: right; }
 .resumo .principal, .resumo .principal dt { color: var(--texto); font-weight: 700; font-size: 1rem; }
+.erro { padding: 11px 14px; border-radius: 10px; background: #43201f; color: #ffc9c4; font-size: 0.925rem; }
 .certeza { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .certeza p { grid-column: 1 / -1; }
 

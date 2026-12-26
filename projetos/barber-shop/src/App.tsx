@@ -27,7 +27,7 @@ function Entrar({ fechar, depois }: { fechar: () => void; depois?: () => void })
           Seu nome
           <input name="nome" required maxLength={40} pattern=".*\S.*" autoComplete="given-name" autoFocus />
         </label>
-        <p>Esta é uma demonstração: não há senha, e suas reservas ficam só neste navegador.</p>
+        <p>Esta é uma demonstração: não há senha, e seu nome fica só neste navegador.</p>
         <button className="cheio">Continuar</button>
       </form>
     </Janela>
@@ -58,6 +58,19 @@ function CartaoReserva({ reserva: r, abrir }: { reserva: Reserva; abrir: () => v
 function Detalhe({ reserva: r, fechar }: { reserva: Reserva; fechar: () => void }) {
   const { cancelar, avaliar } = useLoja();
   const [certeza, setCerteza] = useState(false);
+  const [ocupado, setOcupado] = useState(false);
+  const [erro, setErro] = useState("");
+  const tentar = async (acao: Promise<void>, depois?: () => void) => {
+    setErro("");
+    setOcupado(true);
+    try {
+      await acao;
+      depois?.();
+    } catch (e) {
+      setErro((e as Error).message);
+    }
+    setOcupado(false);
+  };
   const barbearia = barbeariaPorId(r.barbearia)!;
   const servico = servicoPorId(r.servico)!;
   return (
@@ -95,12 +108,18 @@ function Detalhe({ reserva: r, fechar }: { reserva: Reserva; fechar: () => void 
               className={n <= (r.nota ?? 0) ? "icone cheia" : "icone"}
               aria-label={n === 1 ? "1 estrela" : `${n} estrelas`}
               aria-pressed={r.nota === n}
-              onClick={() => avaliar(r.id, n)}
+              disabled={ocupado}
+              onClick={() => tentar(avaliar(r, n))}
             >
               <Star size={26} />
             </button>
           ))}
         </fieldset>
+      )}
+      {erro && (
+        <p className="erro" role="alert">
+          {erro}
+        </p>
       )}
       {jaPassou(r) ? (
         <Link className="cheio" to={`/barbearia/${barbearia.id}`}>
@@ -112,10 +131,8 @@ function Detalhe({ reserva: r, fechar }: { reserva: Reserva; fechar: () => void 
           <button onClick={() => setCerteza(false)}>Manter</button>
           <button
             className="perigo"
-            onClick={() => {
-              cancelar(r.id);
-              fechar();
-            }}
+            disabled={ocupado}
+            onClick={() => tentar(cancelar(r), fechar)}
           >
             Sim, cancelar
           </button>
@@ -472,6 +489,7 @@ function Menu({ fechar, entrar }: { fechar: () => void; entrar: () => void }) {
 
 export function App() {
   const [menu, setMenu] = useState(false);
+  const { conectado } = useLoja();
   const [entrando, setEntrando] = useState(false);
   const [aviso, setAviso] = useState("");
   const { pathname, search } = useLocation();
@@ -511,7 +529,9 @@ export function App() {
           <Route path="*" element={<NaoEncontrada />} />
         </Routes>
       </main>
-      <footer>Demonstração. As barbearias são fictícias e as reservas ficam só no seu navegador.</footer>
+      <footer>
+        Demonstração. As barbearias são fictícias e {conectado ? "as reservas são salvas sem o seu nome." : "as reservas ficam só no seu navegador."}
+      </footer>
       <div role="status" className="aviso-area">
         {aviso && (
           <p className="aviso">

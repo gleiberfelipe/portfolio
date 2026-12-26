@@ -2,6 +2,7 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { chaveDoDia, DIAS_ABERTOS, diaDisponivel, horariosLivres, porExtenso } from "./agenda";
 import { reais, type Barbearia, type Servico } from "./dados";
+import { horasOcupadas } from "./banco";
 import { Janela } from "./Janela";
 import { useLoja } from "./loja";
 
@@ -51,24 +52,45 @@ function Calendario({ dia, escolher }: { dia: string; escolher: (dia: string) =>
 type Props = { barbearia: Barbearia; servico: Servico; fechar: () => void; pronto: (aviso: string) => void };
 
 export function Agendar({ barbearia, servico, fechar, pronto }: Props) {
-  const { reservas, reservar } = useLoja();
+  const { reservas, reservar, conectado } = useLoja();
   const [dia, setDia] = useState("");
   const [hora, setHora] = useState("");
   const [pagarAgora, setPagarAgora] = useState(false);
   const [enviando, setEnviando] = useState(false);
   const espera = useRef(0);
   useEffect(() => () => clearTimeout(espera.current), []);
-  const livres = dia ? horariosLivres(barbearia.id, dia, reservas) : [];
+  const [erro, setErro] = useState("");
+  /** Resposta do banco para um dia; `horas` nulo quer dizer que ele não respondeu. */
+  const [ocupadas, setOcupadas] = useState<{ dia: string; horas: string[] | null }>();
+  const [tentativa, setTentativa] = useState(0);
+  useEffect(() => {
+    if (!conectado || !dia) return;
+    let ativo = true;
+    const guardar = (horas: string[] | null) => ativo && setOcupadas({ dia, horas });
+    horasOcupadas(barbearia.id, dia).then(guardar, () => guardar(null));
+    return () => {
+      ativo = false;
+    };
+  }, [conectado, barbearia.id, dia, tentativa]);
+  const carregando = conectado && dia !== "" && ocupadas?.dia !== dia;
+  const livres = dia && !carregando ? horariosLivres(barbearia.id, dia, reservas, conectado ? (ocupadas?.horas ?? []) : null) : [];
 
-  const concluir = () => {
-    reservar({ barbearia: barbearia.id, servico: servico.id, dia, hora, pago: pagarAgora });
-    pronto(`${servico.nome} marcado para ${porExtenso(dia)}, às ${hora}.`);
+  const concluir = async () => {
+    try {
+      await reservar({ barbearia: barbearia.id, servico: servico.id, dia, hora, pago: pagarAgora });
+      pronto(`${servico.nome} marcado para ${porExtenso(dia)}, às ${hora}.`);
+    } catch (e) {
+      setErro((e as Error).message);
+      setHora("");
+      setTentativa((n) => n + 1);
+      setEnviando(false);
+    }
   };
   const confirmar = () => {
-    if (!pagarAgora) return concluir();
-    // Pagamento simulado: só a espera de uma resposta que sempre dá certo.
+    setErro("");
     setEnviando(true);
-    espera.current = window.setTimeout(concluir, 1400);
+    // Pagamento simulado: só a espera de uma resposta que sempre dá certo.
+    espera.current = window.setTimeout(concluir, pagarAgora ? 1400 : 0);
   };
 
   return (
@@ -78,6 +100,7 @@ export function Agendar({ barbearia, servico, fechar, pronto }: Props) {
         escolher={(d) => {
           setDia(d);
           setHora("");
+          setErro("");
         }}
       />
       {dia && (
@@ -87,8 +110,14 @@ export function Agendar({ barbearia, servico, fechar, pronto }: Props) {
               {h}
             </button>
           ))}
-          {!livres.length && <p>Não há mais horários neste dia. Escolha outro.</p>}
+          {carregando && <p>Buscando horários...</p>}
+          {!carregando && !livres.length && <p>Não há mais horários neste dia. Escolha outro.</p>}
         </section>
+      )}
+      {erro && (
+        <p className="erro" role="alert">
+          {erro}
+        </p>
       )}
       <dl className="resumo">
         <div className="principal">
@@ -124,7 +153,7 @@ export function Agendar({ barbearia, servico, fechar, pronto }: Props) {
         </fieldset>
       )}
       <button className="cheio" disabled={enviando || !livres.includes(hora)} onClick={confirmar}>
-        {enviando ? "Processando pagamento..." : pagarAgora ? `Pagar ${reais(servico.preco)} e reservar` : "Confirmar reserva"}
+        {enviando ? (pagarAgora ? "Processando pagamento..." : "Reservando...") : pagarAgora ? `Pagar ${reais(servico.preco)} e reservar` : "Confirmar reserva"}
       </button>
     </Janela>
   );
