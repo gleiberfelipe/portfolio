@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import {
-  ArrowDown, Bike, Check, ChevronLeft, ChevronRight, Heart, House, Menu as MenuIcon, ReceiptText, Search, ShoppingBag, Star, Timer, Trash2, X,
+  ArrowDown, Bike, Check, ChevronLeft, ChevronRight, Heart, House, Menu as MenuIcon, ReceiptText, Search, ShoppingBag, Plus, Star, Timer, Trash2, X,
 } from "lucide-react";
 import { categories, finalPrice, image, products, restaurantOf, restaurants, type Product, type Restaurant } from "./data";
 import {
-  go, money, plain, productById, restaurantById, ShopContext, stepOf, steps, summary, useNow, useRoute, useShop, useStored,
+  go, missing, money, plain, productById, restaurantById, ShopContext, stepOf, steps, summary, useNow, useRoute, useShop, useStored,
   type Line, type Order, type Shop,
 } from "./store";
 
@@ -125,6 +125,7 @@ export function App() {
   );
 }
 
+const cheapestSnack = Math.min(...products.filter((p) => p.category === "lanches").map(finalPrice));
 const offers = products.filter((p) => p.off > 0).sort((a, b) => b.off - a.off);
 
 function Modal({ open, onClose, label, className, children }: { open: boolean; onClose: () => void; label: string; className: string; children: ReactNode }) {
@@ -224,7 +225,7 @@ function Home() {
       <CategoryList />
       <div className="banners">
         <a className="banner red" href="#/categoria/pizzas"><span>Até <b>30%</b> de desconto em pizzas</span><img src={image("caprese")} alt="" /></a>
-        <a className="banner yellow" href="#/categoria/lanches"><span>A partir de <b>R$ 17,90</b> em lanches</span><img src={image("cais-bacon")} alt="" /></a>
+        <a className="banner yellow" href="#/categoria/lanches"><span>A partir de <b>{money(cheapestSnack)}</b> em lanches</span><img src={image("cais-bacon")} alt="" /></a>
       </div>
       <SectionTitle title="Pedidos recomendados" to="ofertas" />
       <div className="rail">{offers.slice(0, 10).map((p) => <ProductCard key={p.id} product={p} />)}</div>
@@ -316,7 +317,13 @@ function ProductPage({ product: p }: { product: Product }) {
   const { add } = useShop();
   const [quantity, setQuantity] = useState(1);
   const r = restaurantOf(p);
-  const extras = products.filter((x) => x.restaurant === r.id && x.id !== p.id).sort((a, b) => Number(b.category === "sucos") - Number(a.category === "sucos"));
+  // Uma sobremesa ou bebida não puxa um prato aqui; a sacola faz essa sugestão.
+  const groups = missing([p]).filter((g) => g.id !== "principal");
+  const together = groups.flatMap((g) => g.list.slice(0, groups.length > 1 ? 2 : 3)).slice(0, 4);
+  const [extras, setExtras] = useState<string[]>([]);
+  const toggle = (id: string) => setExtras((e) => (e.includes(id) ? e.filter((x) => x !== id) : [...e, id]));
+  const extrasPrice = together.reduce((n, x) => n + (extras.includes(x.id) ? finalPrice(x) : 0), 0);
+  const others = products.filter((x) => x.restaurant === r.id && x.id !== p.id && !together.includes(x));
   return (
     <main className="detail">
       <div className="hero">
@@ -333,20 +340,37 @@ function ProductPage({ product: p }: { product: Product }) {
         <Delivery restaurant={r} />
         <h2>Sobre</h2>
         <p className="about">{p.description}</p>
-        <button className="btn add" onClick={() => add([{ id: p.id, quantity }])}>Adicionar à sacola <span>{money(finalPrice(p) * quantity)}</span></button>
+        {together.length > 0 && (
+          <fieldset className="together">
+            <legend>Peça junto</legend>
+            {together.map((x) => (
+              <label key={x.id}>
+                <img src={image(x.id)} alt="" />
+                <span>{x.name}<b>+ {money(finalPrice(x))}</b></span>
+                <input type="checkbox" checked={extras.includes(x.id)} onChange={() => toggle(x.id)} />
+              </label>
+            ))}
+          </fieldset>
+        )}
+        <button className="btn add" onClick={() => { add([{ id: p.id, quantity }, ...extras.map((id) => ({ id, quantity: 1 }))]); setExtras([]); }}>
+          Adicionar à sacola <span>{money(finalPrice(p) * quantity + extrasPrice)}</span>
+        </button>
       </div>
-      <section className="extras">
-        <h2>Peça também de {r.name}</h2>
-        <div className="rail">{extras.map((x) => <ProductCard key={x.id} product={x} hidePlace />)}</div>
-      </section>
+      {others.length > 0 && (
+        <section className="extras">
+          <h2>Mais de {r.name}</h2>
+          <div className="rail">{others.map((x) => <ProductCard key={x.id} product={x} hidePlace />)}</div>
+        </section>
+      )}
     </main>
   );
 }
 
 function Cart({ onOrder, onClose }: { onOrder: () => void; onClose: () => void }) {
-  const { cart, setQuantity } = useShop();
+  const { cart, setQuantity, add } = useShop();
   const { items, restaurant, subtotal, discount, fee, total } = summary(cart);
   if (!restaurant) return <div className="cart"><h2>Sacola</h2><div className="empty"><ShoppingBag /><p>Sua sacola está vazia.</p><button className="btn" onClick={onClose}>Escolher pratos</button></div></div>;
+  const suggestion = missing(items.map((i) => i.product))[0];
   return (
     <div className="cart">
       <h2>Sacola</h2>
@@ -364,13 +388,30 @@ function Cart({ onOrder, onClose }: { onOrder: () => void; onClose: () => void }
           </li>
         ))}
       </ul>
+      {suggestion && (
+        <section className="suggest" key={suggestion.id}>
+          <h3>{suggestion.ask}</h3>
+          <div>
+            {suggestion.list.map((p) => (
+              <button key={p.id} aria-label={`Adicionar ${p.name}, ${money(finalPrice(p))}`} onClick={() => add([{ id: p.id, quantity: 1 }])}>
+                <span className="thumb"><img src={image(p.id)} alt="" /><Plus /></span>
+                <span>{p.name}</span>
+                <b>{money(finalPrice(p))}</b>
+              </button>
+            ))}
+          </div>
+        </section>
+      )}
       <dl className="bill">
         <div><dt>Subtotal</dt><dd>{money(subtotal)}</dd></div>
         <div><dt>Entrega</dt><dd>{fee ? money(fee) : "Grátis"}</dd></div>
         {discount > 0 && <div className="saving"><dt>Descontos</dt><dd>- {money(discount)}</dd></div>}
         <div className="total"><dt>Total</dt><dd>{money(total)}</dd></div>
       </dl>
-      <button className="btn" onClick={onOrder}>Finalizar pedido</button>
+      <div className="actions">
+        <button className="btn" onClick={onOrder}>Finalizar pedido <span>{money(total)}</span></button>
+        <button className="btn plain" onClick={() => { onClose(); go(`restaurante/${restaurant.id}`); }}>Continuar comprando</button>
+      </div>
       <p className="note">Pedido de demonstração, sem pagamento.</p>
     </div>
   );

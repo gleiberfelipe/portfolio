@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { products } from "./menu";
+import { menu, products } from "./menu";
 
 export type Method = "aqui" | "levar";
 export const methodName: Record<Method, string> = { aqui: "Para comer aqui", levar: "Para levar" };
@@ -23,6 +23,22 @@ export const count = (lines: Line[]) => lines.reduce((n, l) => n + l.quantity, 0
 export const total = (lines: (Line & { price?: number })[]) =>
   lines.reduce((sum, l) => sum + (l.price ?? priceOf(l)) * l.quantity, 0);
 export const money = (cents: number) => (cents / 100).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+
+const asks: Record<string, string> = {
+  lanches: "Falta o lanche",
+  bebidas: "Que tal uma bebida?",
+  porcoes: "E um acompanhamento?",
+  sobremesas: "Uma sobremesa para fechar?",
+};
+/** O que ainda falta para completar a refeição, contando o que já vem nos combos. */
+export function missing(ids: string[]) {
+  if (ids.length === 0) return [];
+  const has = new Set(ids.flatMap((id) => [menu.find((c) => c.products.some((p) => p.id === id))?.id, ...(products.get(id)?.includes ?? [])]));
+  return Object.entries(asks).flatMap(([id, ask]) => {
+    const category = menu.find((c) => c.id === id);
+    return category && !has.has(id) ? [{ id, ask, products: category.products }] : [];
+  });
+}
 
 /** Soma linhas iguais (mesmo produto e mesmos itens retirados). */
 export function addLines(cart: Line[], extra: Line[]): Line[] {

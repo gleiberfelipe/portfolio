@@ -9,6 +9,8 @@ export type Product = {
   description: string;
   /** Itens que podem ser retirados do pedido. */
   ingredients?: string[];
+  /** Categorias que o combo já traz, para não sugerir de novo. */
+  includes?: string[];
 };
 export type Category = { id: string; name: string; products: Product[] };
 
@@ -19,10 +21,10 @@ export const menu: Category[] = [
     id: "combos",
     name: "Combos",
     products: [
-      { id: "combo-classico", name: "Combo Clássico", price: 3990, description: "Hambúrguer de 150 g com queijo, cebola roxa e tomate, acompanhado de batata palito e refrigerante.", ingredients: ["Queijo prato", "Alface", "Tomate", "Cebola roxa", "Maionese da casa"] },
-      { id: "combo-frango", name: "Combo Frango Crocante", price: 3790, description: "Sobrecoxa empanada na hora, alface americana e molho de ervas. Vem com fritas e refrigerante.", ingredients: ["Alface americana", "Molho de ervas", "Queijo prato"] },
-      { id: "combo-cheddar", name: "Combo Duplo Cheddar", price: 4390, description: "Duas carnes, cheddar derretido e molho da casa, com uma porção caprichada de fritas e refrigerante.", ingredients: ["Cheddar", "Alface", "Tomate", "Molho da casa"] },
-      { id: "combo-trio", name: "Trio para Dividir", price: 7990, description: "Três hambúrgueres médios sobre uma cama de fritas, com ketchup e maionese à parte. Serve três pessoas.", ingredients: ["Queijo", "Cebola", "Alface", "Tomate"] },
+      { id: "combo-classico", name: "Combo Clássico", price: 3990, description: "Hambúrguer de 150 g com queijo, cebola roxa e tomate, acompanhado de batata palito e refrigerante.", ingredients: ["Queijo prato", "Alface", "Tomate", "Cebola roxa", "Maionese da casa"], includes: ["lanches", "porcoes", "bebidas"] },
+      { id: "combo-frango", name: "Combo Frango Crocante", price: 3790, description: "Sobrecoxa empanada na hora, alface americana e molho de ervas. Vem com fritas e refrigerante.", ingredients: ["Alface americana", "Molho de ervas", "Queijo prato"], includes: ["lanches", "porcoes", "bebidas"] },
+      { id: "combo-cheddar", name: "Combo Duplo Cheddar", price: 4390, description: "Duas carnes, cheddar derretido e molho da casa, com uma porção caprichada de fritas e refrigerante.", ingredients: ["Cheddar", "Alface", "Tomate", "Molho da casa"], includes: ["lanches", "porcoes", "bebidas"] },
+      { id: "combo-trio", name: "Trio para Dividir", price: 7990, description: "Três hambúrgueres médios sobre uma cama de fritas, com ketchup e maionese à parte. Serve três pessoas.", ingredients: ["Queijo", "Cebola", "Alface", "Tomate"], includes: ["lanches", "porcoes"] },
     ],
   },
   {

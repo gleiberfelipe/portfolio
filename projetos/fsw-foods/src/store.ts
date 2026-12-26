@@ -32,6 +32,22 @@ export function summary(cart: Line[]) {
   return { items, restaurant, subtotal, discount: subtotal - net, fee, total: net + fee, count: items.reduce((n, i) => n + i.quantity, 0) };
 }
 
+const mains = ["pratos", "lanches", "pizzas", "japonesa"];
+const groups = [
+  { id: "principal", ask: "Falta o prato principal", categories: mains },
+  { id: "bebidas", ask: "Que tal uma bebida?", categories: ["bebidas"] },
+  { id: "porcoes", ask: "E um acompanhamento?", categories: ["porcoes"] },
+  { id: "sobremesas", ask: "Uma sobremesa para fechar?", categories: ["sobremesas"] },
+];
+/** O que ainda falta para completar a refeição, só com itens do mesmo restaurante. */
+export function missing(chosen: Product[]) {
+  const own = products.filter((p) => p.restaurant === chosen[0]?.restaurant);
+  return groups
+    .filter((g) => !chosen.some((p) => g.categories.includes(p.category)))
+    .map((g) => ({ ...g, list: own.filter((p) => g.categories.includes(p.category)) }))
+    .filter((g) => g.list.length > 0);
+}
+
 export const steps = ["Confirmado", "Preparando", "Em transporte", "Entregue"];
 /** A entrega é simulada: a etapa depende só do tempo desde o pedido. */
 export function stepOf(order: Order, now: number) {

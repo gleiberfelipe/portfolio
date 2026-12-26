@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import {
-  Check, ChefHat, ChevronLeft, ChevronRight, Clock, CreditCard, QrCode, ReceiptText, ShoppingBag, ShoppingBasket, Star, Trash2, Utensils, X,
+  Check, ChefHat, ChevronLeft, ChevronRight, Clock, CreditCard, Plus, QrCode, ReceiptText, ShoppingBag, ShoppingBasket, Star, Trash2, Utensils, X,
 } from "lucide-react";
 import { image, menu, products, restaurant, type Product } from "./menu";
 import {
-  addLines, count, digits, exampleCpf, formatCpf, go, lineKey, methodName, money, priceOf, statusName, statusOf, total, useNow, useRoute, useStored, validCpf,
+  addLines, count, digits, exampleCpf, formatCpf, go, lineKey, methodName, missing, money, priceOf, statusName, statusOf, total, useNow, useRoute, useStored, validCpf,
   type Line, type Method, type Order,
 } from "./store";
 
@@ -49,7 +49,11 @@ export function App() {
     }
   };
 
-  const bag = <Bag cart={cart} setCart={setCart} method={method} setMethod={setMethod} onFinish={finish} />;
+  const keepBuying = () => {
+    setBagOpen(false);
+    go("cardapio");
+  };
+  const bag = <Bag cart={cart} setCart={setCart} method={method} setMethod={setMethod} onFinish={finish} onKeepBuying={keepBuying} />;
   const product = page === "produto" ? products.get(param) : undefined;
   const order = page === "pagamento" ? orders.find((o) => String(o.number) === param) : undefined;
 
@@ -59,7 +63,7 @@ export function App() {
   } else if (order && !order.paidAt) {
     screen = <Payment key={order.number} order={order} onPay={(ok) => pay(order.number, ok)} />;
   } else if (method && product) {
-    screen = <ProductPage key={product.id} product={product} bagCount={count(cart)} onBag={() => setBagOpen(true)} onAdd={(l) => add([l])} />;
+    screen = <ProductPage key={product.id} product={product} bagCount={count(cart)} onBag={() => setBagOpen(true)} onAdd={add} />;
   } else if (method && page) {
     screen = <MenuPage category={category} setCategory={setCategory} cart={cart} bag={bag} onBag={() => setBagOpen(true)} />;
   } else {
@@ -208,10 +212,20 @@ function Quantity({ value, name, min = 1, onChange }: { value: number; name: str
   );
 }
 
-function ProductPage({ product, bagCount, onBag, onAdd }: { product: Product; bagCount: number; onBag: () => void; onAdd: (l: Line) => void }) {
+function ProductPage({ product, bagCount, onBag, onAdd }: { product: Product; bagCount: number; onBag: () => void; onAdd: (lines: Line[]) => void }) {
   const [quantity, setQuantity] = useState(1);
   const [removed, setRemoved] = useState<string[]>([]);
   const toggle = (item: string) => setRemoved((r) => (r.includes(item) ? r.filter((i) => i !== item) : [...r, item].sort()));
+  // Uma sobremesa ou bebida não puxa um lanche aqui; a sacola faz essa sugestão.
+  const groups = missing([product.id]).filter((g) => g.id !== "lanches");
+  const together = groups.flatMap((g) => g.products.slice(0, groups.length > 1 ? 2 : 3)).slice(0, 4);
+  const [extras, setExtras] = useState<string[]>([]);
+  const toggleExtra = (id: string) => setExtras((e) => (e.includes(id) ? e.filter((x) => x !== id) : [...e, id]));
+  const extrasPrice = together.reduce((n, x) => n + (extras.includes(x.id) ? x.price : 0), 0);
+  const addAll = () => {
+    onAdd([{ id: product.id, quantity, removed }, ...extras.map((id) => ({ id, quantity: 1, removed: [] }))]);
+    setExtras([]);
+  };
   return (
     <main className="product">
       <div className="hero">
@@ -242,21 +256,34 @@ function ProductPage({ product, bagCount, onBag, onAdd }: { product: Product; ba
             ))}
           </fieldset>
         )}
-        <button className="btn yellow add" onClick={() => onAdd({ id: product.id, quantity, removed })}>
-          Adicionar à sacola <span>{money(product.price * quantity)}</span>
+        {together.length > 0 && (
+          <fieldset className="together">
+            <legend>Peça junto</legend>
+            {together.map((x) => (
+              <label key={x.id}>
+                <img src={image(x.id)} alt="" />
+                <span>{x.name}<b>+ {money(x.price)}</b></span>
+                <input type="checkbox" checked={extras.includes(x.id)} onChange={() => toggleExtra(x.id)} />
+              </label>
+            ))}
+          </fieldset>
+        )}
+        <button className="btn yellow add" onClick={addAll}>
+          Adicionar à sacola <span>{money(product.price * quantity + extrasPrice)}</span>
         </button>
       </div>
     </main>
   );
 }
 
-function Bag({ cart, setCart, method, setMethod, onFinish }: { cart: Line[]; setCart: (c: Line[]) => void; method: Method | null; setMethod: (m: Method) => void; onFinish: () => void }) {
+function Bag({ cart, setCart, method, setMethod, onFinish, onKeepBuying }: { cart: Line[]; setCart: (c: Line[]) => void; method: Method | null; setMethod: (m: Method) => void; onFinish: () => void; onKeepBuying: () => void }) {
+  const suggestion = missing(cart.map((l) => l.id))[0];
   const change = (key: string, quantity: number) => setCart(cart.map((l) => (lineKey(l) === key ? { ...l, quantity } : l)));
   return (
     <div className="bag">
       <h2>Sacola</h2>
       {cart.length === 0 ? (
-        <div className="empty"><ShoppingBasket aria-hidden="true" /><p>Sua sacola está vazia.</p><p className="muted">Escolha um item do cardápio para começar.</p></div>
+        <div className="empty"><ShoppingBasket aria-hidden="true" /><p>Sua sacola está vazia.</p><p className="muted">Escolha um item do cardápio para começar.</p><button className="btn yellow keep" onClick={onKeepBuying}>Ver cardápio</button></div>
       ) : (
         <>
           <ul>
@@ -277,13 +304,30 @@ function Bag({ cart, setCart, method, setMethod, onFinish }: { cart: Line[]; set
               );
             })}
           </ul>
+          {suggestion && (
+            <section className="suggest" key={suggestion.id}>
+              <h3>{suggestion.ask}</h3>
+              <div>
+                {suggestion.products.map((p) => (
+                  <button key={p.id} aria-label={`Adicionar ${p.name}, ${money(p.price)}`} onClick={() => setCart(addLines(cart, [{ id: p.id, quantity: 1, removed: [] }]))}>
+                    <span className="thumb"><img src={image(p.id)} alt="" /><Plus /></span>
+                    <span>{p.name}</span>
+                    <b>{money(p.price)}</b>
+                  </button>
+                ))}
+              </div>
+            </section>
+          )}
           <div className="switch" role="group" aria-label="Forma de consumo">
             {(["aqui", "levar"] as const).map((m) => (
               <button key={m} aria-pressed={method === m} onClick={() => setMethod(m)}>{methodName[m]}</button>
             ))}
           </div>
           <p className="sum"><span>Total</span><strong>{money(total(cart))}</strong></p>
-          <button className="btn yellow" onClick={onFinish}>Finalizar pedido</button>
+          <div className="actions">
+            <button className="btn yellow" onClick={onFinish}>Finalizar pedido <span>{money(total(cart))}</span></button>
+            <button className="btn plain keep" onClick={onKeepBuying}>Continuar comprando</button>
+          </div>
         </>
       )}
     </div>
