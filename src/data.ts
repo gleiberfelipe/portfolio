@@ -248,6 +248,7 @@ export const small: { id?: string; name: Text; url: string }[] = [
 
 /** Sites que o visor mostra dentro do portfólio, na ordem do seletor. */
 export const viewable: { id: string; name: Text; url: string }[] = [
+  { id: "wardscout", name: { pt: "WardScout", en: "WardScout" }, url: "https://wardscout.com" },
   ...[...featured, ...archive].flatMap(({ id, name, site }) => (site ? [{ id, name: { pt: name, en: name }, url: site }] : [])),
   ...small.flatMap(({ id, name, url }) => (id ? [{ id, name, url }] : [])),
 ];

@@ -107,7 +107,7 @@ export function App() {
               <p>{ui.wsText[lang]}</p>
               <p className="tech">Next.js, TypeScript, Tailwind CSS, Drizzle, PostgreSQL, Electron, Vercel</p>
               <p className="actions">
-                <a className="button light" href="https://wardscout.com" target="_blank" rel="noreferrer">wardscout.com</a>
+                <a className="button light" href={viewUrl("wardscout")}>{ui.site[lang]}</a>
               </p>
             </div>
           </div>
