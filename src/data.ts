@@ -130,8 +130,8 @@ export const archive: Project[] = [
     name: "CodeLeap",
     years: "2023",
     text: {
-      pt: "Desafio técnico: um microblog feito a partir do Figma. Cada pessoa cria, edita e apaga os próprios posts.",
-      en: "Technical challenge: a microblog built from Figma, where people create, edit and delete their own posts.",
+      pt: "Microblog que começou como desafio técnico. Dá para publicar, editar, curtir, comentar, buscar e ver os posts de cada pessoa.",
+      en: "A microblog that began as a technical challenge. You can post, edit, like, comment, search and browse by person.",
     },
     tech: ["React", "TypeScript", "Redux", "Styled Components"],
     image: "codeleap.webp",
@@ -228,14 +228,14 @@ export const archive: Project[] = [
     name: "Clone da Netflix",
     years: "2022",
     text: {
-      pt: "Recriação da página inicial da Netflix, com carrossel de filmes.",
-      en: "A recreation of the Netflix home page, with a film carousel.",
+      pt: "Meu primeiro clone, refeito em React: fileiras de títulos, busca, ficha de cada filme e uma lista para cada perfil.",
+      en: "My first clone, rebuilt in React: title rows, search, a page for each film and a separate list for each profile.",
     },
-    tech: ["HTML", "CSS", "jQuery"],
+    tech: ["React", "TypeScript", "CSS"],
     image: "netflix.webp",
     imageAlt: { pt: "Clone da home da Netflix", en: "Netflix home page clone" },
     site: "./demos/netflix/index.html",
-    folder: "public/demos/netflix",
+    folder: "projetos/netflix",
   },
 ];
 
