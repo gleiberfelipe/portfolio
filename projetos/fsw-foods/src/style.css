@@ -154,7 +154,9 @@ dialog::backdrop { background: #1b181ea6; }
 .strip .arrow:hover { background: var(--ink); color: #fff; }
 .arrow.left { left: -10px; }
 .arrow.right { right: -10px; }
-.suggest .arrow { top: calc(.6rem + 42px); }
+/* Na sacola ficam ao lado do título, para não cobrir os botões de adicionar. */
+.suggest .arrow { top: -11px; right: 0; left: auto; }
+.suggest .arrow.left { right: 48px; }
 @media (hover: hover) and (pointer: fine) { .strip .arrow { display: grid; } }
 
 /* Os botões ficam sempre à vista, mesmo com a sacola cheia. */
