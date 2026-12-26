@@ -52,22 +52,22 @@ export const featured: Project[] = [
     folder: "projetos/barber-shop",
   },
   {
-    id: "fsw-donalds",
-    name: "FSW Donalds",
+    id: "fsw-foods",
+    name: "FSW Foods",
     years: "2026",
     text: {
-      pt: "Autoatendimento de lanchonete, a partir do projeto da Full Stack Week: o cliente escolhe se come no local ou leva, tira ingredientes, monta a sacola, paga e acompanha o preparo pela senha. O pagamento é simulado e tudo roda no navegador.",
-      en: "Self-service ordering for a burger place, based on the Full Stack Week project: customers choose eat-in or takeaway, remove ingredients, fill the bag, pay and follow the order by its number. Payment is simulated and everything runs in the browser.",
+      pt: "Delivery de comida, a partir do projeto da Full Stack Week: oito restaurantes, busca por prato ou categoria, descontos, favoritos e uma sacola que aceita um restaurante por vez. O pedido passa por cada etapa até a entrega. A entrega é simulada e tudo roda no navegador.",
+      en: "Food delivery, based on the Full Stack Week project: eight restaurants, search by dish or category, discounts, favourites and a bag that takes one restaurant at a time. Each order moves through every step until it arrives. Delivery is simulated and everything runs in the browser.",
     },
     tech: ["React", "TypeScript", "CSS"],
-    image: "fsw-donalds-cardapio.webp",
-    phones: ["fsw-donalds-cardapio.webp", "fsw-donalds-produto.webp"],
+    image: "fsw-foods-inicio.webp",
+    phones: ["fsw-foods-inicio.webp", "fsw-foods-produto.webp"],
     imageAlt: {
-      pt: "Telas do FSW Donalds no celular, com o cardápio e a página de um combo",
-      en: "FSW Donalds phone screens, with the menu and a combo page",
+      pt: "Telas do FSW Foods no celular, com a página inicial e um prato",
+      en: "FSW Foods phone screens, with the home page and a dish",
     },
-    site: "./demos/fsw-donalds/index.html",
-    folder: "projetos/fsw-donalds",
+    site: "./demos/fsw-foods/index.html",
+    folder: "projetos/fsw-foods",
   },
   {
     id: "ecommerce",
@@ -110,6 +110,24 @@ export const featured: Project[] = [
     imageAlt: { pt: "Tela de entrada do CodeLeap, com degradê de roxo a turquesa", en: "CodeLeap sign-in screen with a purple to teal gradient" },
     site: "./demos/codeleap/index.html",
     folder: "projetos/codeleap",
+  },
+  {
+    id: "fsw-donalds",
+    name: "FSW Donalds",
+    years: "2026",
+    text: {
+      pt: "Autoatendimento de lanchonete, a partir do projeto da Full Stack Week: o cliente escolhe se come no local ou leva, tira ingredientes, monta a sacola, paga e acompanha o preparo pela senha. O pagamento é simulado e tudo roda no navegador.",
+      en: "Self-service ordering for a burger place, based on the Full Stack Week project: customers choose eat-in or takeaway, remove ingredients, fill the bag, pay and follow the order by its number. Payment is simulated and everything runs in the browser.",
+    },
+    tech: ["React", "TypeScript", "CSS"],
+    image: "fsw-donalds-cardapio.webp",
+    phones: ["fsw-donalds-cardapio.webp", "fsw-donalds-produto.webp"],
+    imageAlt: {
+      pt: "Telas do FSW Donalds no celular, com o cardápio e a página de um combo",
+      en: "FSW Donalds phone screens, with the menu and a combo page",
+    },
+    site: "./demos/fsw-donalds/index.html",
+    folder: "projetos/fsw-donalds",
   },
 ];
 

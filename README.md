@@ -10,7 +10,7 @@ npm run build    # gera os projetos e a pasta dist
 
 - **Textos e projetos:** `src/data.ts`. Para acrescentar um projeto, copie um item da lista e coloque a imagem em `public/img`.
 - **Botão "Código":** use `repo` para um repositório próprio ou `folder` para uma pasta deste repositório.
-- **Projetos com build:** `projetos/` guarda FSW Donalds, Barber Shop, Comércio Gadgets, Mech-Service, CodeLeap, o clone da Netflix, a Pokédex e a agência (Next.js). `npm run build:projetos` gera todos em `public/demos`, e o build do portfólio já faz isso sozinho.
+- **Projetos com build:** `projetos/` guarda FSW Foods, FSW Donalds, Barber Shop, Comércio Gadgets, Mech-Service, CodeLeap, o clone da Netflix, a Pokédex e a agência (Next.js). `npm run build:projetos` gera todos em `public/demos`, e o build do portfólio já faz isso sozinho.
 - **Banco do Barber Shop:** as tabelas estão em `projetos/barber-shop/banco`, no Supabase. A chave em `src/banco.ts` é a pública. Para desenvolver sem usar o banco, rode com `VITE_BANCO_URL=""`.
 - **Sites sem build:** Sound Garden, Dindin, Omma e os outros ficam direto em `public/demos`.
 - **Outro endereço:** a agência supõe o site em `/portfolio`. Em domínio próprio, rode o build com `BASE=""`.

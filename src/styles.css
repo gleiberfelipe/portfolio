@@ -96,6 +96,7 @@ section { padding-block: clamp(48px, 7vw, 104px); }
 .ecommerce .shot { background: #e2231a; }
 .news .shot { background: var(--yellow); }
 .fsw-donalds .shot { background: #ffb70a; }
+.fsw-foods .shot { background: #1f8a4c; }
 .barbershop .shot { background: #6f4ef2; }
 .codeleap .shot { background: #38c9c8; }
 .phones { display: grid; grid-template-columns: repeat(2, minmax(0, 250px)); justify-content: center; gap: 20px; align-items: start; }
