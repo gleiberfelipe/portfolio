@@ -1,12 +1,11 @@
 import { Check, ChevronDown, ChevronLeft, ChevronRight, Info, Play, Plus, Search, X } from "lucide-react";
-import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
-import cover from "./img/house-of-cards-capa.webp";
-import { byId, genres, poster, profiles, titles, trailerUrl, type Genre, type Profile, type Title } from "./data";
+import { Fragment, useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import { byId, cover, genres, highlights, poster, profiles, titles, trailerUrl, type Genre, type Kind, type Profile, type Title } from "./data";
 
-const pages = { "": "Início", acao: "Ação", drama: "Drama", familia: "Família", lista: "Minha lista" };
+const pages = { "": "Início", series: "Séries", filmes: "Filmes", lista: "Minha lista" };
 type Page = keyof typeof pages;
 
-/** O endereço guarda a página e o título aberto (#/drama/parasita), então o botão voltar funciona. */
+/** O endereço guarda a página e o título aberto (#/filmes/parasita), então o botão voltar funciona. */
 function useRoute() {
   const read = () => {
     const [page = "", id = ""] = location.hash.replace(/^#\/?/, "").split("/");
@@ -103,6 +102,47 @@ function Grid({ items, page }: { items: Title[]; page: Page }) {
   return <ul className="grid">{items.map((t) => <li key={t.id}><Card title={t} page={page} /></li>)}</ul>;
 }
 
+/** Todos os filmes ou todas as séries, com filtro por gênero. */
+function Catalog({ kind, page }: { kind: Kind; page: Page }) {
+  const [genre, setGenre] = useState<Genre>();
+  const all = titles.filter((t) => t.type === kind);
+  const available = (Object.keys(genres) as Genre[]).filter((g) => all.some((t) => t.genre === g));
+  return (
+    <main className="page">
+      <h1>{pages[page]}</h1>
+      <div className="chips" role="group" aria-label="Filtrar por gênero">
+        <button aria-pressed={!genre} onClick={() => setGenre(undefined)}>Todos</button>
+        {available.map((g) => <button key={g} aria-pressed={genre === g} onClick={() => setGenre(g)}>{genres[g]}</button>)}
+      </div>
+      <Grid items={all.filter((t) => !genre || t.genre === genre)} page={page} />
+    </main>
+  );
+}
+
+function Hero({ page }: { page: Page }) {
+  const [index, setIndex] = useState(0);
+  const title = byId(highlights[index])!;
+  return (
+    <section className="hero" aria-label="Destaques">
+      <img key={title.id} src={cover(title.id)} alt="" />
+      <div>
+        <h1>{title.name}</h1>
+        <p>{title.text}</p>
+        <p className="actions">
+          <a className="button" href={trailerUrl(title)} target="_blank" rel="noreferrer"><Play fill="currentColor" /> Buscar trailer</a>
+          <a className="button quiet" href={`#/${page}/${title.id}`}><Info /> Mais informações</a>
+        </p>
+        <div className="dots" role="group" aria-label="Escolher destaque">
+          {highlights.map((id, i) => <button key={id} aria-label={byId(id)!.name} aria-pressed={i === index} onClick={() => setIndex(i)} />)}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+const numberedRow = (items: Title[], page: Page) =>
+  items.slice(0, 10).map((t, i) => <li key={t.id}><span aria-hidden="true">{i + 1}</span><Card title={t} page={page} /></li>);
+
 type ListProps = { inList: (t: Title) => boolean; toggle: (t: Title) => void };
 
 function ListButton({ title, inList, toggle }: ListProps & { title: Title }) {
@@ -123,7 +163,11 @@ function Details({ title, page, ...list }: ListProps & { title: Title; page: Pag
     return () => el?.close();
   }, []);
   useEffect(() => { ref.current?.scrollTo(0, 0); }, [title]);
-  const similar = titles.filter((t) => t.genre === title.genre && t !== title).slice(0, 3);
+  // Primeiro os do mesmo tipo: quem abriu uma série costuma querer outra série.
+  const similar = titles
+    .filter((t) => t.genre === title.genre && t !== title)
+    .sort((a, b) => Number(b.type === title.type) - Number(a.type === title.type))
+    .slice(0, 6);
 
   return (
     <dialog
@@ -177,8 +221,7 @@ export function App() {
     toggle: (t) => setLists({ ...lists, [profile.id]: ids.includes(t.id) ? ids.filter((id) => id !== t.id) : [t.id, ...ids] }),
   };
   const q = plain(query.trim());
-  const found = titles.filter((t) => plain(`${t.name} ${t.cast} ${genres[t.genre]}`).includes(q));
-  const star = titles[0];
+  const found = titles.filter((t) => plain(`${t.name} ${t.cast} ${genres[t.genre]} ${t.type}`).includes(q));
 
   return (
     <>
@@ -211,42 +254,28 @@ export function App() {
           )}
         </main>
       ) : page ? (
-        <main className="page">
-          <h1>{genres[page as Genre]}</h1>
-          <Grid items={titles.filter((t) => t.genre === page)} page={page} />
-        </main>
+        <Catalog key={page} kind={page === "series" ? "serie" : "filme"} page={page} />
       ) : (
         <main>
-          <section className="hero">
-            <img src={cover} alt="" width="1600" height="900" />
-            <div>
-              <h1>{star.name}</h1>
-              <p>{star.text}</p>
-              <p className="actions">
-                <a className="button" href={trailerUrl(star)} target="_blank" rel="noreferrer"><Play fill="currentColor" /> Buscar trailer</a>
-                <a className="button quiet" href={`#//${star.id}`}><Info /> Mais informações</a>
-              </p>
-            </div>
-          </section>
+          <Hero page={page} />
           <div className="rows">
             {saved.length > 0 && (
               <Row name="Minha lista">{saved.map((t) => <li key={t.id}><Card title={t} page={page} /></li>)}</Row>
             )}
-            <Row name="10 para começar" numbered>
-              {titles.slice(1, 11).map((t, i) => (
-                <li key={t.id}><span aria-hidden="true">{i + 1}</span><Card title={t} page={page} /></li>
-              ))}
-            </Row>
-            {(Object.keys(genres) as Genre[]).map((g) => (
-              <Row key={g} name={genres[g]}>
-                {titles.filter((t) => t.genre === g).map((t) => <li key={t.id}><Card title={t} page={page} /></li>)}
-              </Row>
+            <Row name="10 séries para maratonar" numbered>{numberedRow(titles.filter((t) => t.type === "serie"), page)}</Row>
+            {(Object.keys(genres) as Genre[]).map((g, i) => (
+              <Fragment key={g}>
+                {i === 3 && <Row name="10 filmes para começar" numbered>{numberedRow(titles.filter((t) => t.type === "filme"), page)}</Row>}
+                <Row name={genres[g]}>
+                  {titles.filter((t) => t.genre === g).map((t) => <li key={t.id}><Card title={t} page={page} /></li>)}
+                </Row>
+              </Fragment>
             ))}
           </div>
         </main>
       )}
 
-      <footer>Estudo de front-end feito por Gleiber Coelho, sem ligação com a Netflix. Os pôsteres pertencem aos seus estúdios.</footer>
+      <footer>Estudo de front-end feito por Gleiber Coelho, sem ligação com a Netflix. Imagens de TMDB e TVmaze, que pertencem aos seus estúdios.</footer>
       {title && <Details title={title} page={page} {...list} />}
     </>
   );

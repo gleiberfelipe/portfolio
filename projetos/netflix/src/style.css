@@ -47,10 +47,21 @@ nav a[aria-current] { color: #fff; font-weight: 700; }
 .hero { position: relative; display: grid; align-items: end; min-height: min(86svh, 820px); overflow: hidden; }
 .hero > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 12%; }
 .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 55%, var(--black)), linear-gradient(90deg, rgb(20 20 20 / .85), transparent 58%); }
-.hero > div { position: relative; z-index: 1; max-width: 620px; padding: 100px var(--edge) clamp(56px, 13vh, 130px); }
+.hero > div { position: relative; z-index: 1; max-width: 620px; padding: 100px var(--edge) clamp(48px, 9vh, 90px); }
 .hero h1 { font: 400 clamp(58px, 8.4vw, 124px)/.88 "Bebas Neue", Impact, sans-serif; text-wrap: balance; }
 .hero p { margin-top: 18px; font-size: 19px; text-shadow: 0 1px 6px rgb(0 0 0 / .6); }
 .hero .actions { margin-top: 24px; font-size: 17px; text-shadow: none; }
+
+.dots { display: flex; margin: 18px 0 0 -6px; }
+.dots button { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; background: none; }
+.dots button::before { content: ""; width: 22px; height: 4px; border-radius: 2px; background: rgb(255 255 255 / .45); }
+.dots button:hover::before { background: #fff; }
+.dots button[aria-pressed="true"]::before { width: 32px; background: var(--red); }
+
+.chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+.chips button { min-height: 44px; padding: 0 18px; border: 1px solid #7a7a7a; border-radius: 22px; background: none; }
+.chips button:hover { border-color: #fff; }
+.chips button[aria-pressed="true"] { border-color: #fff; background: #fff; color: #111; font-weight: 700; }
 
 .rows { position: relative; z-index: 2; margin-top: -40px; display: grid; gap: 30px; }
 .row h2 { padding: 0 var(--edge); font-size: 22px; line-height: 1.25; }
