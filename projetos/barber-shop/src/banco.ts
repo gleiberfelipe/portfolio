@@ -2,10 +2,10 @@ import type { Reserva } from "./agenda";
 
 /**
  * Banco no Supabase. A chave é a pública: ela só dá acesso às funções de banco/001_agenda.sql.
- * Sem endereço, ou se o banco não responder, o site guarda as reservas só no navegador.
+ * Se o banco não responder, ou com VITE_BANCO_URL vazia, o site guarda as reservas só no navegador.
  */
-const URL_BANCO: string = import.meta.env.VITE_BANCO_URL ?? "";
-const CHAVE_PUBLICA: string = import.meta.env.VITE_BANCO_CHAVE ?? "";
+const URL_BANCO: string = import.meta.env.VITE_BANCO_URL ?? "https://yiixxyejgcuvuxrkvvba.supabase.co";
+const CHAVE_PUBLICA: string = import.meta.env.VITE_BANCO_CHAVE ?? "sb_publishable_a9WyWRSuriOT7h8XdZor0g_oAQSeiEM";
 
 /** O banco respondeu, mas recusou o pedido. */
 export class Recusado extends Error {}
