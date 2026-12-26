@@ -1,5 +1,5 @@
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { chaveDoDia, DIAS_ABERTOS, diaDisponivel, horariosLivres, porExtenso } from "./agenda";
 import { reais, type Barbearia, type Servico } from "./dados";
 import { Janela } from "./Janela";
@@ -54,11 +54,21 @@ export function Agendar({ barbearia, servico, fechar, pronto }: Props) {
   const { reservas, reservar } = useLoja();
   const [dia, setDia] = useState("");
   const [hora, setHora] = useState("");
+  const [pagarAgora, setPagarAgora] = useState(false);
+  const [enviando, setEnviando] = useState(false);
+  const espera = useRef(0);
+  useEffect(() => () => clearTimeout(espera.current), []);
   const livres = dia ? horariosLivres(barbearia.id, dia, reservas) : [];
 
-  const confirmar = () => {
-    reservar({ barbearia: barbearia.id, servico: servico.id, dia, hora });
+  const concluir = () => {
+    reservar({ barbearia: barbearia.id, servico: servico.id, dia, hora, pago: pagarAgora });
     pronto(`${servico.nome} marcado para ${porExtenso(dia)}, às ${hora}.`);
+  };
+  const confirmar = () => {
+    if (!pagarAgora) return concluir();
+    // Pagamento simulado: só a espera de uma resposta que sempre dá certo.
+    setEnviando(true);
+    espera.current = window.setTimeout(concluir, 1400);
   };
 
   return (
@@ -98,8 +108,23 @@ export function Agendar({ barbearia, servico, fechar, pronto }: Props) {
           <dd>{hora || "Escolha um horário"}</dd>
         </div>
       </dl>
-      <button className="cheio" disabled={!livres.includes(hora)} onClick={confirmar}>
-        Confirmar reserva
+      {hora && (
+        <fieldset className="pagar" disabled={enviando}>
+          <legend>Pagamento</legend>
+          <label>
+            <input type="radio" name="pagar" checked={!pagarAgora} onChange={() => setPagarAgora(false)} />
+            <span>Pagar na barbearia</span>
+          </label>
+          <label>
+            <input type="radio" name="pagar" checked={pagarAgora} onChange={() => setPagarAgora(true)} />
+            <span>
+              Pagar agora <small>Teste, nada é cobrado</small>
+            </span>
+          </label>
+        </fieldset>
+      )}
+      <button className="cheio" disabled={enviando || !livres.includes(hora)} onClick={confirmar}>
+        {enviando ? "Processando pagamento..." : pagarAgora ? `Pagar ${reais(servico.preco)} e reservar` : "Confirmar reserva"}
       </button>
     </Janela>
   );

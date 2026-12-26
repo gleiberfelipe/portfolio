@@ -1,5 +1,5 @@
 /** Datas ficam como "2026-01-31" e horários como "09:45", sempre no fuso do visitante. */
-export type Reserva = { id: string; barbearia: string; servico: string; dia: string; hora: string };
+export type Reserva = { id: string; barbearia: string; servico: string; dia: string; hora: string; pago?: boolean; nota?: number };
 
 const doisDigitos = (n: number) => String(n).padStart(2, "0");
 

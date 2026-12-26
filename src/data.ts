@@ -87,8 +87,8 @@ export const featured: Project[] = [
     name: "Barber Shop",
     years: "2024",
     text: {
-      pt: "Agendamento em barbearias: o cliente escolhe a barbearia, o serviço, o dia e um horário livre, e depois acompanha ou cancela a reserva. A primeira versão nasceu na Full Stack Week, com Next.js e PostgreSQL. Refiz para funcionar direto no navegador.",
-      en: "Barbershop booking: customers pick a shop, a service, a day and a free time, then track or cancel the booking. The first version came out of Full Stack Week, with Next.js and PostgreSQL. I rebuilt it to run entirely in the browser.",
+      pt: "Agendamento em barbearias: o cliente busca por nome ou serviço, escolhe o dia e um horário livre, paga pelo site ou no local, e depois acompanha, cancela ou avalia. A primeira versão nasceu na Full Stack Week, com Next.js e PostgreSQL. Refiz para funcionar direto no navegador, com pagamento simulado.",
+      en: "Barbershop booking: customers search by name or service, pick a day and a free time, pay online or at the shop, then track, cancel or rate the visit. The first version came out of Full Stack Week, with Next.js and PostgreSQL. I rebuilt it to run entirely in the browser, with simulated payment.",
     },
     tech: ["React", "TypeScript", "React Router", "CSS"],
     image: "barbershop-lista.webp",

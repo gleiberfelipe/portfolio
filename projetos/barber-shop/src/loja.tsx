@@ -7,6 +7,7 @@ type Acoes = Estado & {
   sair: () => void;
   reservar: (r: Omit<Reserva, "id">) => void;
   cancelar: (id: string) => void;
+  avaliar: (id: string, nota: number) => void;
 };
 
 const CHAVE = "barber-shop";
@@ -44,6 +45,7 @@ export function Loja({ children }: { children: ReactNode }) {
     sair: () => setEstado((e) => ({ ...e, nome: "" })),
     reservar: (r) => setEstado((e) => ({ ...e, reservas: [...e.reservas, { ...r, id: `${r.dia}-${r.hora}` }] })),
     cancelar: (id) => setEstado((e) => ({ ...e, reservas: e.reservas.filter((r) => r.id !== id) })),
+    avaliar: (id, nota) => setEstado((e) => ({ ...e, reservas: e.reservas.map((r) => (r.id === id ? { ...r, nota } : r)) })),
   };
   return <Contexto value={acoes}>{children}</Contexto>;
 }
