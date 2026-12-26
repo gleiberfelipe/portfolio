@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { archive, contact, featured, codeUrl, skills, small, ui, type Lang, type Project } from "./data";
+import { useOpenSite, viewUrl, Viewer } from "./Viewer";
 
 const img = (file: string) => `./img/${file}`;
 
@@ -19,7 +20,7 @@ function Links({ project, lang }: { project: Project; lang: Lang }) {
   return (
     <p className="links">
       {project.site && (
-        <a href={project.site} target="_blank" rel="noreferrer" aria-label={`${ui.site[lang]}: ${project.name}`}>
+        <a href={viewUrl(project.id)} aria-label={`${ui.site[lang]}: ${project.name}`}>
           {ui.site[lang]}
         </a>
       )}
@@ -52,16 +53,17 @@ function CopyEmail({ lang }: { lang: Lang }) {
 
 export function App() {
   const [lang, setLang] = useState<Lang>(savedLang);
+  const { site, close } = useOpenSite();
 
   useEffect(() => {
     document.documentElement.lang = lang === "pt" ? "pt-BR" : "en";
-    document.title = ui.role[lang];
+    document.title = site ? `${site.name[lang]} | Gleiber Coelho` : ui.role[lang];
     try {
       localStorage.setItem("lang", lang);
     } catch {
       // Sem armazenamento, a escolha vale só para esta visita.
     }
-  }, [lang]);
+  }, [lang, site]);
 
   return (
     <>
@@ -165,7 +167,9 @@ export function App() {
           <p className="small">
             {ui.alsoSmall[lang]}{" "}
             {small.map((s) => (
-              <a key={s.url} href={s.url} target="_blank" rel="noreferrer">{s.name[lang]}</a>
+              s.id
+                ? <a key={s.url} href={viewUrl(s.id)}>{s.name[lang]}</a>
+                : <a key={s.url} href={s.url} target="_blank" rel="noreferrer">{s.name[lang]}</a>
             ))}
           </p>
         </section>
@@ -199,6 +203,8 @@ export function App() {
           </div>
         </section>
       </main>
+
+      {site && <Viewer site={site} lang={lang} onClose={close} />}
     </>
   );
 }

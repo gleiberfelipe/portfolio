@@ -239,10 +239,17 @@ export const archive: Project[] = [
   },
 ];
 
-export const small: { name: Text; url: string }[] = [
+/** Projetos pequenos: com `id`, abrem dentro do portfólio. */
+export const small: { id?: string; name: Text; url: string }[] = [
   { name: { pt: "Testes com Vitest e Testing Library", en: "Testing with Vitest and Testing Library" }, url: GITHUB + "Vitest-Test-Library-Jest" },
-  { name: { pt: "Feriados nacionais por ano", en: "Brazilian holidays by year" }, url: "./demos/feriados/index.html" },
-  { name: { pt: "Busca de endereço por CEP", en: "Address lookup by postcode" }, url: "./demos/cep/index.html" },
+  { id: "feriados", name: { pt: "Feriados nacionais por ano", en: "Brazilian holidays by year" }, url: "./demos/feriados/index.html" },
+  { id: "cep", name: { pt: "Busca de endereço por CEP", en: "Address lookup by postcode" }, url: "./demos/cep/index.html" },
+];
+
+/** Sites que o visor mostra dentro do portfólio, na ordem do seletor. */
+export const viewable: { id: string; name: Text; url: string }[] = [
+  ...[...featured, ...archive].flatMap(({ id, name, site }) => (site ? [{ id, name: { pt: name, en: name }, url: site }] : [])),
+  ...small.flatMap(({ id, name, url }) => (id ? [{ id, name, url }] : [])),
 ];
 
 export const skills: { title: Text; items: string }[] = [
@@ -264,6 +271,10 @@ export const ui = {
   seeProjects: { pt: "Ver projetos", en: "See projects" },
   talk: { pt: "Falar comigo", en: "Get in touch" },
   site: { pt: "Abrir site", en: "Open site" },
+  back: { pt: "Voltar ao portfólio", en: "Back to portfolio" },
+  chooseSite: { pt: "Escolher outro site", en: "Choose another site" },
+  newTab: { pt: "Abrir em nova aba", en: "Open in new tab" },
+  loading: { pt: "Abrindo", en: "Opening" },
   code: { pt: "Código", en: "Code" },
   wsTitle: { pt: "WardScout mostra quem está na sua partida", en: "WardScout shows who is in your game" },
   wsText: {
