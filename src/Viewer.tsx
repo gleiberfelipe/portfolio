@@ -3,6 +3,10 @@ import { ui, viewable, type Lang } from "./data";
 
 type Site = (typeof viewable)[number];
 
+declare const __BUILD__: string;
+/** O navegador guarda cada página por alguns minutos; o número da publicação evita abrir uma versão antiga. */
+const latest = (url: string) => (url.startsWith("./") ? `${url}?v=${__BUILD__}` : url);
+
 const PREFIX = "#/site/";
 
 export const viewUrl = (id: string) => PREFIX + id;
@@ -70,13 +74,13 @@ export function Viewer({ site, lang, onClose }: { site: Site; lang: Lang; onClos
             <option key={s.id} value={s.id}>{s.name[lang]}</option>
           ))}
         </select>
-        <a href={site.url} target="_blank" rel="noreferrer" aria-label={ui.newTab[lang]}>
+        <a href={latest(site.url)} target="_blank" rel="noreferrer" aria-label={ui.newTab[lang]}>
           <span className="wide">{ui.newTab[lang]}</span> <span aria-hidden="true">↗</span>
         </a>
       </div>
       <div className="viewer-page">
         {loaded !== site.id && <p role="status">{ui.loading[lang]} {site.name[lang]}…</p>}
-        <iframe key={site.id} src={site.url} title={site.name[lang]} allow="fullscreen; autoplay; clipboard-write" onLoad={() => setLoaded(site.id)} />
+        <iframe key={site.id} src={latest(site.url)} title={site.name[lang]} allow="fullscreen; autoplay; clipboard-write" onLoad={() => setLoaded(site.id)} />
       </div>
     </dialog>
   );
