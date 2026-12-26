@@ -34,35 +34,22 @@ export const contact = {
 
 export const featured: Project[] = [
   {
-    id: "kosmo",
-    name: "Kosmo",
+    id: "barbershop",
+    name: "Barber Shop",
     years: "2024",
     text: {
-      pt: "Landing page de uma plataforma fictícia, com páginas próprias para investidores, criadores e membros. O foco é o movimento: tipografia grande, máscaras de imagem e transições ligadas à rolagem.",
-      en: "Landing page for a fictional platform, with separate pages for investors, creators and members. It is all about motion: large type, image masks and scroll-linked transitions.",
+      pt: "Agendamento em barbearias: o cliente busca por nome ou serviço, escolhe o dia e um horário livre, paga pelo site ou no local, e depois acompanha, cancela ou avalia. A primeira versão nasceu na Full Stack Week, com Next.js e PostgreSQL. Refiz para funcionar direto no navegador, com pagamento simulado.",
+      en: "Barbershop booking: customers search by name or service, pick a day and a free time, pay online or at the shop, then track, cancel or rate the visit. The first version came out of Full Stack Week, with Next.js and PostgreSQL. I rebuilt it to run entirely in the browser, with simulated payment.",
     },
-    tech: ["Next.js", "TypeScript", "Framer Motion", "Tailwind CSS", "Styled Components"],
-    image: "kosmo.webp",
+    tech: ["React", "TypeScript", "React Router", "CSS"],
+    image: "barbershop-lista.webp",
+    phones: ["barbershop-lista.webp", "barbershop-reserva.webp"],
     imageAlt: {
-      pt: "Página inicial do Kosmo, com silhueta sobre uma grade de círculos coloridos",
-      en: "Kosmo home page, a silhouette over a grid of coloured circles",
+      pt: "Telas do Barber Shop no celular",
+      en: "Barber Shop phone screens",
     },
-    site: "https://kosmo-next-landing-xi.vercel.app",
-    repo: "kosmo-next-landing",
-  },
-  {
-    id: "codeleap",
-    name: "CodeLeap",
-    years: "2023",
-    text: {
-      pt: "Microblog que começou como desafio técnico. Cada pessoa entra com um nome, publica, edita, curte e comenta. O feed tem busca, ordem por mais curtidos e filtro por autor.",
-      en: "A microblog that began as a technical challenge. People join with a username, then post, edit, like and comment. The feed has search, a most-liked order and a filter by author.",
-    },
-    tech: ["React", "TypeScript", "Redux", "Styled Components"],
-    image: "codeleap.webp",
-    imageAlt: { pt: "Tela de entrada do CodeLeap, com degradê de roxo a turquesa", en: "CodeLeap sign-in screen with a purple to teal gradient" },
-    site: "./demos/codeleap/index.html",
-    folder: "projetos/codeleap",
+    site: "./demos/barber-shop/index.html",
+    folder: "projetos/barber-shop",
   },
   {
     id: "fsw-donalds",
@@ -81,24 +68,6 @@ export const featured: Project[] = [
     },
     site: "./demos/fsw-donalds/index.html",
     folder: "projetos/fsw-donalds",
-  },
-  {
-    id: "barbershop",
-    name: "Barber Shop",
-    years: "2024",
-    text: {
-      pt: "Agendamento em barbearias: o cliente busca por nome ou serviço, escolhe o dia e um horário livre, paga pelo site ou no local, e depois acompanha, cancela ou avalia. A primeira versão nasceu na Full Stack Week, com Next.js e PostgreSQL. Refiz para funcionar direto no navegador, com pagamento simulado.",
-      en: "Barbershop booking: customers search by name or service, pick a day and a free time, pay online or at the shop, then track, cancel or rate the visit. The first version came out of Full Stack Week, with Next.js and PostgreSQL. I rebuilt it to run entirely in the browser, with simulated payment.",
-    },
-    tech: ["React", "TypeScript", "React Router", "CSS"],
-    image: "barbershop-lista.webp",
-    phones: ["barbershop-lista.webp", "barbershop-reserva.webp"],
-    imageAlt: {
-      pt: "Telas do Barber Shop no celular",
-      en: "Barber Shop phone screens",
-    },
-    site: "./demos/barber-shop/index.html",
-    folder: "projetos/barber-shop",
   },
   {
     id: "ecommerce",
@@ -128,9 +97,40 @@ export const featured: Project[] = [
     site: "https://gleiberfelipe.github.io/TheNewsDesafio/",
     repo: "TheNewsDesafio",
   },
+  {
+    id: "codeleap",
+    name: "CodeLeap",
+    years: "2023",
+    text: {
+      pt: "Microblog que começou como desafio técnico. Cada pessoa entra com um nome, publica, edita, curte e comenta. O feed tem busca, ordem por mais curtidos e filtro por autor.",
+      en: "A microblog that began as a technical challenge. People join with a username, then post, edit, like and comment. The feed has search, a most-liked order and a filter by author.",
+    },
+    tech: ["React", "TypeScript", "Redux", "Styled Components"],
+    image: "codeleap.webp",
+    imageAlt: { pt: "Tela de entrada do CodeLeap, com degradê de roxo a turquesa", en: "CodeLeap sign-in screen with a purple to teal gradient" },
+    site: "./demos/codeleap/index.html",
+    folder: "projetos/codeleap",
+  },
 ];
 
 export const archive: Project[] = [
+  {
+    id: "kosmo",
+    name: "Kosmo",
+    years: "2024",
+    text: {
+      pt: "Landing page de uma plataforma fictícia, com páginas próprias para investidores, criadores e membros. O foco é o movimento: tipografia grande, máscaras de imagem e transições ligadas à rolagem.",
+      en: "Landing page for a fictional platform, with separate pages for investors, creators and members. It is all about motion: large type, image masks and scroll-linked transitions.",
+    },
+    tech: ["Next.js", "TypeScript", "Framer Motion", "Tailwind CSS", "Styled Components"],
+    image: "kosmo.webp",
+    imageAlt: {
+      pt: "Página inicial do Kosmo, com silhueta sobre uma grade de círculos coloridos",
+      en: "Kosmo home page, a silhouette over a grid of coloured circles",
+    },
+    site: "https://kosmo-next-landing-xi.vercel.app",
+    repo: "kosmo-next-landing",
+  },
   {
     id: "ggwp",
     name: "GG-WP",

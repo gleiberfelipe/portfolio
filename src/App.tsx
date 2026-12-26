@@ -94,7 +94,7 @@ export function App() {
             </p>
           </div>
           <div className="wall" aria-hidden="true">
-            <img src={img("kosmo.webp")} alt="" width="1366" height="800" />
+            <img src={img("barbershop-home.webp")} alt="" width="1366" height="800" />
             <img src={img("wardscout.webp")} alt="" width="1366" height="800" />
             <img src={img("ecommerce.webp")} alt="" width="1366" height="726" />
           </div>
