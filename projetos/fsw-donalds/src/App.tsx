@@ -3,6 +3,7 @@ import {
   Check, ChefHat, ChevronLeft, ChevronRight, Clock, CreditCard, Plus, QrCode, ReceiptText, ShoppingBag, ShoppingBasket, Star, Trash2, Utensils, X,
 } from "lucide-react";
 import { image, menu, products, restaurant, type Product } from "./menu";
+import { Rail } from "./Rail";
 import {
   addLines, count, digits, exampleCpf, formatCpf, go, lineKey, methodName, missing, money, priceOf, statusName, statusOf, total, useNow, useRoute, useStored, validCpf,
   type Line, type Method, type Order,
@@ -307,7 +308,7 @@ function Bag({ cart, setCart, method, setMethod, onFinish, onKeepBuying }: { car
           {suggestion && (
             <section className="suggest" key={suggestion.id}>
               <h3>{suggestion.ask}</h3>
-              <div>
+              <Rail className="suggestions">
                 {suggestion.products.map((p) => (
                   <button key={p.id} aria-label={`Adicionar ${p.name}, ${money(p.price)}`} onClick={() => setCart(addLines(cart, [{ id: p.id, quantity: 1, removed: [] }]))}>
                     <span className="thumb"><img src={image(p.id)} alt="" /><Plus /></span>
@@ -315,7 +316,7 @@ function Bag({ cart, setCart, method, setMethod, onFinish, onKeepBuying }: { car
                     <b>{money(p.price)}</b>
                   </button>
                 ))}
-              </div>
+              </Rail>
             </section>
           )}
           <div className="switch" role="group" aria-label="Forma de consumo">

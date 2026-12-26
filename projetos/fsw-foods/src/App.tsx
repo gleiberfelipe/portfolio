@@ -3,6 +3,7 @@ import {
   ArrowDown, Bike, Check, ChevronLeft, ChevronRight, Heart, House, Menu as MenuIcon, ReceiptText, Search, ShoppingBag, Plus, Star, Timer, Trash2, X,
 } from "lucide-react";
 import { categories, finalPrice, image, products, restaurantOf, restaurants, type Product, type Restaurant } from "./data";
+import { Rail } from "./Rail";
 import {
   go, missing, money, plain, productById, restaurantById, ShopContext, stepOf, steps, summary, useNow, useRoute, useShop, useStored,
   type Line, type Order, type Shop,
@@ -163,18 +164,13 @@ function SearchBox({ text }: { text: string }) {
 }
 
 function CategoryList({ current }: { current?: string }) {
-  const ref = useRef<HTMLElement>(null);
-  useEffect(() => {
-    // No celular a lista rola de lado: a categoria aberta fica no meio.
-    const list = ref.current;
-    const active = list?.querySelector<HTMLElement>("[aria-current]");
-    if (list && active) list.scrollLeft = active.offsetLeft - (list.clientWidth - active.offsetWidth) / 2;
-  }, [current]);
   return (
-    <nav className="categories" aria-label="Categorias" ref={ref}>
-      {categories.map((c) => (
-        <a key={c.id} href={`#/categoria/${c.id}`} aria-current={c.id === current ? "page" : undefined}><img src={image(c.photo)} alt="" /> {c.name}</a>
-      ))}
+    <nav aria-label="Categorias">
+      <Rail className="categories" active={current}>
+        {categories.map((c) => (
+          <a key={c.id} href={`#/categoria/${c.id}`} aria-current={c.id === current ? "page" : undefined}><img src={image(c.photo)} alt="" /> {c.name}</a>
+        ))}
+      </Rail>
     </nav>
   );
 }
@@ -228,9 +224,9 @@ function Home() {
         <a className="banner yellow" href="#/categoria/lanches"><span>A partir de <b>{money(cheapestSnack)}</b> em lanches</span><img src={image("cais-bacon")} alt="" /></a>
       </div>
       <SectionTitle title="Pedidos recomendados" to="ofertas" />
-      <div className="rail">{offers.slice(0, 10).map((p) => <ProductCard key={p.id} product={p} />)}</div>
+      <Rail className="rail">{offers.slice(0, 10).map((p) => <ProductCard key={p.id} product={p} />)}</Rail>
       <SectionTitle title="Restaurantes recomendados" to="restaurantes" />
-      <div className="rail places">{[...restaurants].sort((a, b) => b.rating - a.rating).map((r) => <PlaceCard key={r.id} restaurant={r} />)}</div>
+      <Rail className="rail places">{[...restaurants].sort((a, b) => b.rating - a.rating).map((r) => <PlaceCard key={r.id} restaurant={r} />)}</Rail>
     </main>
   );
 }
@@ -359,7 +355,7 @@ function ProductPage({ product: p }: { product: Product }) {
       {others.length > 0 && (
         <section className="extras">
           <h2>Mais de {r.name}</h2>
-          <div className="rail">{others.map((x) => <ProductCard key={x.id} product={x} hidePlace />)}</div>
+          <Rail className="rail">{others.map((x) => <ProductCard key={x.id} product={x} hidePlace />)}</Rail>
         </section>
       )}
     </main>
@@ -391,7 +387,7 @@ function Cart({ onOrder, onClose }: { onOrder: () => void; onClose: () => void }
       {suggestion && (
         <section className="suggest" key={suggestion.id}>
           <h3>{suggestion.ask}</h3>
-          <div>
+          <Rail className="suggestions">
             {suggestion.list.map((p) => (
               <button key={p.id} aria-label={`Adicionar ${p.name}, ${money(finalPrice(p))}`} onClick={() => add([{ id: p.id, quantity: 1 }])}>
                 <span className="thumb"><img src={image(p.id)} alt="" /><Plus /></span>
@@ -399,7 +395,7 @@ function Cart({ onOrder, onClose }: { onOrder: () => void; onClose: () => void }
                 <b>{money(finalPrice(p))}</b>
               </button>
             ))}
-          </div>
+          </Rail>
         </section>
       )}
       <dl className="bill">
