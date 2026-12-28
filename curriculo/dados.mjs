@@ -79,7 +79,7 @@ export const idiomas = {
       itens: [
         ["Analista fiscal", "Orienta Contabilidade", "desde out. 2026"],
         ["Analista contábil", "DCW Consultoria", "fev. 2025 a out. 2026", "Apuração de impostos, SPED e outras obrigações, conciliações e revisão de notas fiscais."],
-        ["Recepcionista", "Renata Fraga Hair Spa", "jul. 2024 a fev. 2025"],
+        ["Auxiliar administrativo financeiro", "Renata Fraga Hair Spa", "jul. 2024 a fev. 2025"],
         ["Corretor de imóveis", "ImobLive Serviços Imobiliários", "jan. 2018 a jul. 2019"],
         ["Auxiliar de escritório", "Accenture Brasil", "jan. 2016 a jul. 2017"],
         ["Analista de transporte em comércio exterior", "Silmáquinas e Equipamentos", "jan. 2014 a out. 2014"],
@@ -154,7 +154,7 @@ export const idiomas = {
       itens: [
         ["Tax analyst", "Orienta Contabilidade (accounting firm)", "since Oct 2026"],
         ["Accounting analyst", "DCW Consultoria", "Feb 2025 to Oct 2026", "Tax calculation, SPED and other filings, reconciliations and invoice review."],
-        ["Receptionist", "Renata Fraga Hair Spa", "Jul 2024 to Feb 2025"],
+        ["Administrative and finance assistant", "Renata Fraga Hair Spa", "Jul 2024 to Feb 2025"],
         ["Real estate agent", "ImobLive Serviços Imobiliários", "Jan 2018 to Jul 2019"],
         ["Office assistant", "Accenture Brasil", "Jan 2016 to Jul 2017"],
         ["Foreign trade transport analyst", "Silmáquinas e Equipamentos", "Jan 2014 to Oct 2014"],

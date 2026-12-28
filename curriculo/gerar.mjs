@@ -24,7 +24,7 @@ const pagina = (t, outro, codigo) => `<!doctype html>
 <title>${t.titulo}</title>
 <meta name="description" content="${t.descricao}">
 <meta name="author" content="Gleiber Coelho">
-<meta name="theme-color" content="#c7b5ff">
+<meta name="theme-color" content="#e4e4e7">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="estilo.css">
 </head>
