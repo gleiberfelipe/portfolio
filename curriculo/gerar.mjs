@@ -29,8 +29,7 @@ const cargos = (itens) =>
 const projetos = (t) =>
   t.projetos.itens.map((x) => `<article>
 <h3>${x.nome}${x.link ? barra + link(x.link) : ""}</h3>
-${x.texto ? `<p>${x.texto}</p>` : lista(x.pontos)}
-<p class="tec">${t.tecnologias}: ${x.tec}</p>
+${x.texto ? `<p>${x.texto}</p>` : lista(x.pontos)}${x.tec ? `\n<p class="tec">${t.tecnologias}: ${x.tec}</p>` : ""}
 </article>`).join("\n");
 
 const pagina = (t, outro, codigo) => `<!doctype html>

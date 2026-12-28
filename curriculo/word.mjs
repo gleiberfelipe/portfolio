@@ -18,7 +18,7 @@ export function word(t) {
     creator: "Gleiber Coelho",
     styles: {
       default: {
-        document: { run: { font: "Arial", size: 18, language: { value: t.html === "en" ? "en-US" : "pt-BR" } }, paragraph: { spacing: { after: 20, line: 234 } } },
+        document: { run: { font: "Arial", size: 18, language: { value: t.html === "en" ? "en-US" : "pt-BR" } }, paragraph: { spacing: { after: 20, line: 230 } } },
         title: { run: { font: "Arial", size: 40, bold: true, color: "17171A" }, paragraph: { spacing: { after: 40 } } },
         heading1: { run: { font: "Arial", size: 21, bold: true, color: "17171A" }, paragraph: { spacing: { before: 130, after: 50 } } },
         heading2: { run: { font: "Arial", size: 18, bold: true, color: "17171A" }, paragraph: { spacing: { before: 60, after: 10 } } },
@@ -26,7 +26,7 @@ export function word(t) {
     },
     numbering: { config: [{ reference: "pontos", levels: [{ level: 0, format: LevelFormat.BULLET, text: "•", alignment: AlignmentType.LEFT, style: { paragraph: { indent: { left: 284, hanging: 200 } } } }] }] },
     sections: [{
-      properties: { page: { size: { width: 11906, height: 16838 }, margin: { top: 720, bottom: 640, left: 960, right: 960 } } },
+      properties: { page: { size: { width: 11906, height: 16838 }, margin: { top: 680, bottom: 560, left: 820, right: 820 } } },
       children: [
         new Paragraph({ text: "Gleiber Coelho", heading: HeadingLevel.TITLE }),
         p(texto(t.cargo, { bold: true, size: 23 })),
@@ -40,7 +40,7 @@ export function word(t) {
           item(comBarras([texto(x.nome), ...(x.link ? [link(x.link)] : [])])),
           ...(x.texto ? [p(texto(x.texto))] : []),
           ...(x.pontos ?? []).map(ponto),
-          p(texto(`${t.tecnologias}: ${x.tec}`)),
+          ...(x.tec ? [p(texto(`${t.tecnologias}: ${x.tec}`))] : []),
         ]),
         secao(t.experiencia.titulo),
         ...cargos(t.experiencia.itens),

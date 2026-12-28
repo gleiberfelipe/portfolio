@@ -55,9 +55,14 @@ export const idiomas = {
           tec: "Next.js, React, TypeScript, Tailwind CSS, PostgreSQL, Drizzle ORM, Vitest, Vercel",
         },
         {
-          nome: "Automação de coleta de notas fiscais de serviço (NFS-e)",
-          texto: "Programa que percorre todas as páginas de notas emitidas e tomadas no Emissor Nacional e gera uma planilha Excel para conferência, com a situação de cada nota marcada por cor.",
-          tec: "Python, Selenium, pandas, openpyxl",
+          nome: "Automações para a área fiscal",
+          pontos: [
+            "Coleta de notas de serviço (NFS-e) no Emissor Nacional para uma planilha Excel, em Python, Selenium e pandas.",
+            "Geração de planilha Excel a partir de uma pasta com vários arquivos XML.",
+            "Verificação de DANFEs canceladas na SEFAZ.",
+            "Emissão de guias de ICMS no SIARE, o sistema da Receita Estadual de Minas Gerais.",
+            "Cadastro de empresas no BHISS, o sistema de ISS da Prefeitura de Belo Horizonte.",
+          ],
         },
         {
           nome: "Barber Shop, agendamento em barbearias",
@@ -126,7 +131,7 @@ export const idiomas = {
         ["Styling and UI", "Tailwind CSS, Styled Components, Sass, Framer Motion, Radix UI, Figma"],
         ["Back end", "Node.js, Express, NestJS, REST APIs, webhooks"],
         ["Databases", "PostgreSQL, MySQL, MongoDB, Supabase, Prisma, Drizzle ORM"],
-        ["Testing and deployment", "Vitest, Jest, Testing Library, automated testing, Git, GitHub, GitHub Actions (CI/CD), Docker, Vercel, AWS Amplify"],
+        ["Testing, deploy", "Vitest, Jest, Testing Library, automated testing, Git, GitHub, GitHub Actions (CI/CD), Docker, Vercel, AWS Amplify"],
         ["Automation", "Python, Selenium, pandas, openpyxl"],
       ],
     },
@@ -145,9 +150,14 @@ export const idiomas = {
           tec: "Next.js, React, TypeScript, Tailwind CSS, PostgreSQL, Drizzle ORM, Vitest, Vercel",
         },
         {
-          nome: "Service invoice (NFS-e) collection automation",
-          texto: "A program that goes through every page of issued and received invoices on Brazil's national portal and creates an Excel spreadsheet for review, with the status of each invoice marked by color.",
-          tec: "Python, Selenium, pandas, openpyxl",
+          nome: "Automations for tax work",
+          pontos: [
+            "Collection of service invoices (NFS-e) from Brazil's national portal into an Excel spreadsheet, in Python, Selenium and pandas.",
+            "Excel spreadsheet generation from a folder of XML files.",
+            "Checks for cancelled invoices (DANFE) on the state tax authority (SEFAZ) website.",
+            "Issuing of state VAT (ICMS) payment slips on SIARE, the Minas Gerais tax system.",
+            "Company registration on BHISS, the Belo Horizonte city service tax system.",
+          ],
         },
         {
           nome: "Barber Shop, appointment booking",

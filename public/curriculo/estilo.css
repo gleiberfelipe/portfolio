@@ -54,7 +54,7 @@ article + article { margin-top: .5rem; }
 @page { size: A4; margin: 0; }
 @media print {
   /* Uma folha A4: tudo em rem, então basta mudar a base. */
-  html { font-size: 8.9pt; background: none; }
+  html { font-size: 8.8pt; background: none; }
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   body { line-height: 1.4; }
   .barra { display: none; }
