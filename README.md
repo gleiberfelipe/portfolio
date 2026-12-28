@@ -1,5 +1,9 @@
 # Portfólio de Gleiber Coelho
 
+[![Capa do portfólio](https://raw.githubusercontent.com/gleiberfelipe/gleiberfelipe/main/img/capa.jpg)](https://gleiberfelipe.github.io/portfolio/)
+
+**[Abrir o portfólio](https://gleiberfelipe.github.io/portfolio/)**
+
 Site em React, TypeScript e Vite, em português e inglês.
 
 ```bash
