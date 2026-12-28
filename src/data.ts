@@ -403,11 +403,11 @@ export const ui = {
   aboutText: {
     pt: [
       "Sou de Santa Luzia, Minas Gerais. Trabalhei com comércio exterior, atendimento e imóveis antes de começar a programar, em 2022.",
-      "Fiz a formação full stack da Gama Academy, com 810 horas e primeiro lugar na turma com ênfase em front-end, e o curso de Análise e Desenvolvimento de Sistemas na Estácio.",
+      "Fiz a formação full stack da Gama Academy, com 810 horas e primeiro lugar na turma com ênfase em front-end. Hoje sou analista fiscal e curso Análise e Desenvolvimento de Sistemas na Unihorizontes.",
     ],
     en: [
       "I'm from Santa Luzia, Minas Gerais, Brazil. I worked in foreign trade, customer service and real estate before I started programming in 2022.",
-      "I took Gama Academy's 810-hour full stack programme, finishing first in the front-end track, and studied Systems Analysis and Development at Estácio.",
+      "I took Gama Academy's 810-hour full stack programme, finishing first in the front-end track. I now work as a tax analyst and study Systems Analysis and Development at Unihorizontes.",
     ],
   },
   contactTitle: { pt: "Vamos conversar sobre a sua vaga ou projeto", en: "Let's talk about your role or project" },

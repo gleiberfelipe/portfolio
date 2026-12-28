@@ -23,7 +23,7 @@ export const idiomas = {
     local: "Santa Luzia, Minas Gerais",
     resumo: {
       titulo: "Resumo",
-      texto: "Programo desde 2022 e cuido do projeto inteiro, do layout à publicação. Quando é preciso, faço também a API e o banco de dados. Antes trabalhei com comércio exterior, rotinas contábeis, atendimento a empresas e venda de imóveis.",
+      texto: "Programo desde 2022 e cuido do projeto inteiro, do layout à publicação. Quando é preciso, faço também a API e o banco de dados. Hoje sou analista fiscal e curso Análise e Desenvolvimento de Sistemas.",
     },
     principal: {
       titulo: "Projeto principal",
@@ -55,19 +55,21 @@ export const idiomas = {
         ["Interface", "Tailwind CSS, Styled Components, Framer Motion, Radix UI, Sass, Figma"],
         ["Back-end e dados", "Node.js, Express, NestJS, PostgreSQL, Supabase, MySQL, MongoDB, Prisma, Drizzle"],
         ["Testes e publicação", "Vitest, Jest, Testing Library, GitHub Actions, Vercel, AWS Amplify, Docker"],
+        ["Idioma", "Inglês avançado"],
       ],
     },
     formacao: {
       titulo: "Formação",
       itens: [
-        ["Análise e Desenvolvimento de Sistemas", "Estácio", "início em ago. 2023"],
+        ["Análise e Desenvolvimento de Sistemas", "Unihorizontes", "em andamento"],
         ["Desenvolvimento Web Full Stack, 810 horas", "Gama Academy, primeiro lugar da turma com ênfase em front-end", ""],
         ["Google Cloud Computing Foundations", "Quatro certificados: fundamentos, infraestrutura, redes e segurança, dados e IA", ""],
       ],
     },
     experiencia: {
-      titulo: "Experiência anterior",
+      titulo: "Experiência",
       itens: [
+        ["Analista fiscal", "Orienta Contabilidade", "emprego atual"],
         ["Corretor de imóveis", "ImobLive Serviços Imobiliários", "jun. 2018 a jun. 2019"],
         ["Auxiliar de escritório", "Pagver Comércio", "dez. 2017 a mar. 2018"],
         ["Auxiliar de escritório", "Accenture Brasil: contabilidade e atendimento a empresas", "jan. 2016 a jul. 2017"],
@@ -87,7 +89,7 @@ export const idiomas = {
     local: "Santa Luzia, Minas Gerais, Brazil",
     resumo: {
       titulo: "Summary",
-      texto: "I have been programming since 2022 and take projects from layout to release. When needed, I also build the API and the database. Before that I worked in foreign trade, accounting support, business customer service and real estate.",
+      texto: "I have been programming since 2022 and take projects from layout to release. When needed, I also build the API and the database. I currently work as a tax analyst and study Systems Analysis and Development.",
     },
     principal: {
       titulo: "Main project",
@@ -119,19 +121,21 @@ export const idiomas = {
         ["Interface", "Tailwind CSS, Styled Components, Framer Motion, Radix UI, Sass, Figma"],
         ["Back end and data", "Node.js, Express, NestJS, PostgreSQL, Supabase, MySQL, MongoDB, Prisma, Drizzle"],
         ["Testing and release", "Vitest, Jest, Testing Library, GitHub Actions, Vercel, AWS Amplify, Docker"],
+        ["Language", "Advanced English"],
       ],
     },
     formacao: {
       titulo: "Education",
       itens: [
-        ["Systems Analysis and Development", "Estácio", "started Aug 2023"],
+        ["Systems Analysis and Development", "Unihorizontes", "in progress"],
         ["Full Stack Web Development, 810 hours", "Gama Academy, first place in the front-end track", ""],
         ["Google Cloud Computing Foundations", "Four certificates: fundamentals, infrastructure, networking and security, data and AI", ""],
       ],
     },
     experiencia: {
-      titulo: "Earlier experience",
+      titulo: "Experience",
       itens: [
+        ["Tax analyst", "Orienta Contabilidade (accounting firm)", "current job"],
         ["Real estate agent", "ImobLive Serviços Imobiliários", "Jun 2018 to Jun 2019"],
         ["Office assistant", "Pagver Comércio", "Dec 2017 to Mar 2018"],
         ["Office assistant", "Accenture Brasil: accounting support and business customer service", "Jan 2016 to Jul 2017"],
