@@ -57,12 +57,13 @@ export const idiomas = {
         {
           nome: "Automações para a área fiscal",
           pontos: [
-            "Coleta de notas de serviço (NFS-e) no Emissor Nacional para uma planilha Excel, em Python, Selenium e pandas.",
+            "Coleta de notas de serviço (NFS-e) no Emissor Nacional para uma planilha Excel.",
             "Geração de planilha Excel a partir de uma pasta com vários arquivos XML.",
             "Verificação de DANFEs canceladas na SEFAZ.",
             "Emissão de guias de ICMS no SIARE, o sistema da Receita Estadual de Minas Gerais.",
             "Cadastro de empresas no BHISS, o sistema de ISS da Prefeitura de Belo Horizonte.",
           ],
+          tec: "Python, Selenium, pandas, openpyxl",
         },
         {
           nome: "Barber Shop, agendamento em barbearias",
@@ -152,12 +153,13 @@ export const idiomas = {
         {
           nome: "Automations for tax work",
           pontos: [
-            "Collection of service invoices (NFS-e) from Brazil's national portal into an Excel spreadsheet, in Python, Selenium and pandas.",
+            "Collection of service invoices (NFS-e) from Brazil's national portal into an Excel spreadsheet.",
             "Excel spreadsheet generation from a folder of XML files.",
             "Checks for cancelled invoices (DANFE) on the state tax authority (SEFAZ) website.",
             "Issuing of state VAT (ICMS) payment slips on SIARE, the Minas Gerais tax system.",
             "Company registration on BHISS, the Belo Horizonte city service tax system.",
           ],
+          tec: "Python, Selenium, pandas, openpyxl",
         },
         {
           nome: "Barber Shop, appointment booking",
