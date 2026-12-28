@@ -69,7 +69,7 @@ export const idiomas = {
     formacao: {
       titulo: "Formação",
       itens: [
-        ["Análise e Desenvolvimento de Sistemas", "Centro Universitário Unihorizontes", "conclusão prevista: dez. 2026"],
+        ["Análise e Desenvolvimento de Sistemas", "Centro Universitário Unihorizontes", "em andamento, desde o 2º semestre de 2025"],
         ["Desenvolvimento Web Full Stack, 810 horas", "Gama Academy, primeiro lugar da turma com ênfase em front-end", ""],
         ["Google Cloud Computing Foundations", "Quatro certificados: fundamentos, infraestrutura, redes e segurança, dados e IA", ""],
       ],
@@ -77,7 +77,7 @@ export const idiomas = {
     experiencia: {
       titulo: "Experiência",
       itens: [
-        ["Analista fiscal", "Orienta Contabilidade", "emprego atual"],
+        ["Analista fiscal", "Orienta Contabilidade", "desde out. 2026"],
         ["Analista contábil", "DCW Consultoria", "fev. 2025 a out. 2026", "Apuração de impostos, SPED e outras obrigações, conciliações e revisão de notas fiscais."],
         ["Recepcionista", "Renata Fraga Hair Spa", "jul. 2024 a fev. 2025"],
         ["Corretor de imóveis", "ImobLive Serviços Imobiliários", "jan. 2018 a jul. 2019"],
@@ -144,7 +144,7 @@ export const idiomas = {
     formacao: {
       titulo: "Education",
       itens: [
-        ["Systems Analysis and Development", "Centro Universitário Unihorizontes", "expected Dec 2026"],
+        ["Systems Analysis and Development", "Centro Universitário Unihorizontes", "in progress, since the second half of 2025"],
         ["Full Stack Web Development, 810 hours", "Gama Academy, first place in the front-end track", ""],
         ["Google Cloud Computing Foundations", "Four certificates: fundamentals, infrastructure, networking and security, data and AI", ""],
       ],
@@ -152,7 +152,7 @@ export const idiomas = {
     experiencia: {
       titulo: "Experience",
       itens: [
-        ["Tax analyst", "Orienta Contabilidade (accounting firm)", "current job"],
+        ["Tax analyst", "Orienta Contabilidade (accounting firm)", "since Oct 2026"],
         ["Accounting analyst", "DCW Consultoria", "Feb 2025 to Oct 2026", "Tax calculation, SPED and other filings, reconciliations and invoice review."],
         ["Receptionist", "Renata Fraga Hair Spa", "Jul 2024 to Feb 2025"],
         ["Real estate agent", "ImobLive Serviços Imobiliários", "Jan 2018 to Jul 2019"],
