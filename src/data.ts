@@ -133,6 +133,48 @@ export const featured: Project[] = [
 
 export const archive: Project[] = [
   {
+    id: "varal",
+    name: "Varal",
+    years: "2024",
+    text: {
+      pt: "Loja de roupas com painel administrativo. O que muda no painel aparece na loja: produtos, coleções, fotos e andamento dos pedidos. O original eram dois apps em Next.js, com MongoDB, Clerk e Stripe. Em 2026, juntei os dois em uma versão sem servidor, com pagamento simulado.",
+      en: "A clothing store with an admin panel. Changes in the panel show up in the store: products, collections, photos and order status. The original was two Next.js apps with MongoDB, Clerk and Stripe. In 2026 I merged them into a version that needs no server, with simulated payment.",
+    },
+    tech: ["React", "TypeScript", "CSS"],
+    image: "varal.webp",
+    imageAlt: { pt: "Página inicial da Varal, com roupas penduradas em um varal", en: "Varal home page, with clothes hanging on a line" },
+    site: "./demos/varal/index.html",
+    folder: "projetos/varal",
+  },
+  {
+    id: "solario",
+    name: "Solário",
+    years: "2025",
+    text: {
+      pt: "Painel de tempo que estima a energia de uma usina solar, com dados reais do Open-Meteo. Nasceu do desafio técnico da GDASH, em que montei a coleta em Python, a fila em RabbitMQ, o worker em Go e a API em NestJS com MongoDB. Refiz a tela em 2026, e ela consulta o Open-Meteo direto do navegador.",
+      en: "A weather dashboard that estimates the output of a solar plant, with live Open-Meteo data. It came from the GDASH technical challenge, where I built the Python collector, the RabbitMQ queue, the Go worker and the NestJS API with MongoDB. I rebuilt the screen in 2026, and it queries Open-Meteo straight from the browser.",
+    },
+    tech: ["React", "TypeScript", "Python", "Go", "NestJS", "MongoDB"],
+    image: "solario.webp",
+    imageAlt: { pt: "Painel do Solário com a geração estimada e a curva de sol do dia", en: "Solário dashboard with estimated output and the day's sun curve" },
+    site: "./demos/solario/index.html",
+    folder: "projetos/solario",
+  },
+  {
+    id: "convite",
+    name: "Convite neon",
+    years: "2025",
+    text: {
+      pt: "Convite de aniversário com confirmação de presença: cada pessoa confirmada acende uma lâmpada. O original usava Next.js, Prisma, PostgreSQL e login com Clerk. Nesta versão de 2026, sem servidor, a festa e os convidados são inventados.",
+      en: "A birthday invitation with RSVP: each confirmed guest lights a bulb. The original used Next.js, Prisma, PostgreSQL and Clerk sign-in. In this 2026 version, with no server, the party and the guests are made up.",
+    },
+    tech: ["React", "TypeScript", "CSS"],
+    image: "convite.webp",
+    imageAlt: { pt: "Convite com letreiro neon e cordão de lâmpadas", en: "Invitation with a neon sign and a string of bulbs" },
+    site: "./demos/convite/index.html",
+    folder: "projetos/convite",
+  },
+  {
     id: "kosmo",
     name: "Kosmo",
     years: "2024",
