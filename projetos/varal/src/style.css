@@ -88,6 +88,7 @@ b { font-weight: 650; }
 .fav[aria-pressed="true"] svg { fill: currentColor; }
 .sort { display: flex; align-items: center; gap: .5rem; font-size: .9rem; }
 select { min-height: 44px; padding: 0 .7rem; border: 1px solid #7d99bd; border-radius: 10px; background: #fff; }
+.store :is(.top, footer) { padding-inline: max(var(--side), calc(50vw - 612px)); }
 .chips { display: flex; gap: .5rem; margin: 0 calc(var(--side) * -1) 1.5rem; padding: 3px var(--side); overflow-x: auto; scrollbar-width: none; }
 .chips button { min-height: 44px; padding: 0 1.1rem; border-radius: 10px; background: var(--cloud); font-weight: 550; white-space: nowrap; }
 .chips button:hover { background: #fff; }
@@ -248,7 +249,7 @@ dialog form { display: flex; justify-content: flex-end; gap: .6rem; }
 @media (max-width: 699px) {
   [data-wide="true"] { display: none; }
   .to-admin svg, .aside-end button span, .admin nav svg { display: none; }
-  .admin aside nav { justify-content: space-between; gap: 0; margin-left: -8px; }
+  .admin aside nav { justify-content: space-between; gap: 0; margin-left: -8px; padding-right: 8px; }
   .admin aside nav a[href] { padding: 0 .5rem; font-size: .9rem; }
   .months span:nth-child(odd) { visibility: hidden; }
   .admin aside .aside-end { font-size: .92rem; }
