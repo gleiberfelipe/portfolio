@@ -26,7 +26,7 @@ h3 span { font-weight: 450; font-stretch: 100%; opacity: .65; white-space: nowra
 p { max-width: 66ch; }
 a { color: inherit; text-underline-offset: .2em; }
 :focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
-.ward :focus-visible, .about :focus-visible, .contact :focus-visible { outline-color: var(--yellow); }
+.ward :focus-visible, .archive :focus-visible, .about :focus-visible, .contact :focus-visible { outline-color: var(--yellow); }
 
 /* Seções em largura total, conteúdo até 1240px */
 section, .top { padding-inline: max(var(--gutter), (100vw - 1240px) / 2); }
@@ -117,7 +117,7 @@ section { padding-block: clamp(48px, 7vw, 104px); }
 .links { display: flex; gap: 20px; margin-top: 10px; }
 .links a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; color: var(--blue); }
 
-.archive { background: var(--yellow); }
+.archive { background: #43258a; color: #fff; }
 .archive .tech { color: inherit; opacity: .8; }
 .archive .links a { color: inherit; }
 .archive ul { list-style: none; padding: 0; margin-top: 36px; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 218px), 1fr)); gap: 36px 24px; }
