@@ -11,6 +11,9 @@ const chrome = process.env.CHROME ?? "google-chrome";
 const linhas = (itens) =>
   itens.map(([nome, detalhe, quando]) => `<li><span><strong>${nome}</strong><br>${detalhe}</span>${quando ? ` <span class="quando">${quando}</span>` : ""}</li>`).join("\n");
 
+const empregos = (itens) =>
+  itens.map(([cargo, empresa, quando, detalhe]) => `<li><span><strong>${cargo}</strong>, ${empresa}${detalhe ? `<br>${detalhe}` : ""}</span> <span class="quando">${quando}</span></li>`).join("\n");
+
 const links = (itens) => itens.map(([nome, url]) => `<a href="${url}">${nome}</a>`).join(" ");
 
 const pagina = (t, outro, codigo) => `<!doctype html>
@@ -55,6 +58,14 @@ ${t.principal.pontos.map((p) => `<li>${p}</li>`).join("\n")}
 <p class="tec">${t.principal.tec}</p>
 </div>
 </section>
+<section class="automacao">
+<h2>${t.automacao.titulo}</h2>
+<div>
+<h3>${t.automacao.nome}</h3> <span class="ano">${t.automacao.ano}</span>
+<p>${t.automacao.texto}</p>
+<p class="tec">${t.automacao.tec}</p>
+</div>
+</section>
 <section>
 <h2>${t.projetos.titulo}</h2>
 <ul class="projetos">
@@ -76,7 +87,7 @@ ${linhas(t.formacao.itens)}
 <section>
 <h2>${t.experiencia.titulo}</h2>
 <ul class="linhas">
-${linhas(t.experiencia.itens)}
+${empregos(t.experiencia.itens)}
 </ul>
 </section>
 </main>

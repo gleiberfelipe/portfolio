@@ -23,7 +23,7 @@ export const idiomas = {
     local: "Santa Luzia, Minas Gerais",
     resumo: {
       titulo: "Resumo",
-      texto: "Programo desde 2022 e cuido do projeto inteiro, do layout à publicação. Quando é preciso, faço também a API e o banco de dados. Hoje sou analista fiscal e curso Análise e Desenvolvimento de Sistemas.",
+      texto: "Programo desde 2022 e cuido do projeto inteiro, do layout à publicação. Quando é preciso, faço também a API e o banco de dados. Trabalho como analista fiscal e uso Python para automatizar tarefas repetitivas da área.",
     },
     principal: {
       titulo: "Projeto principal",
@@ -38,6 +38,13 @@ export const idiomas = {
         "App para Windows em Electron e cálculos cobertos por testes em Vitest.",
       ],
       tec: "Next.js, TypeScript, Tailwind CSS, PostgreSQL, Drizzle, Vercel",
+    },
+    automacao: {
+      titulo: "Automação",
+      nome: "Coleta de notas de serviço (NFS-e)",
+      ano: "2026",
+      texto: "Programa que percorre todas as páginas de notas emitidas e tomadas no Emissor Nacional e entrega uma planilha pronta para conferência, com notas normais, canceladas e substituídas marcadas por cor.",
+      tec: "Python, Selenium, pandas, Excel",
     },
     projetos: {
       titulo: "Outros projetos",
@@ -54,14 +61,15 @@ export const idiomas = {
         ["Front-end", "React, Next.js, TypeScript, JavaScript, Redux Toolkit, React Router"],
         ["Interface", "Tailwind CSS, Styled Components, Framer Motion, Radix UI, Sass, Figma"],
         ["Back-end e dados", "Node.js, Express, NestJS, PostgreSQL, Supabase, MySQL, MongoDB, Prisma, Drizzle"],
-        ["Testes e publicação", "Vitest, Jest, Testing Library, GitHub Actions, Vercel, AWS Amplify, Docker"],
+        ["Testes e deploy", "Vitest, Jest, Testing Library, GitHub Actions, Vercel, AWS Amplify, Docker"],
+        ["Automação", "Python, Selenium, pandas, openpyxl"],
         ["Idioma", "Inglês avançado"],
       ],
     },
     formacao: {
       titulo: "Formação",
       itens: [
-        ["Análise e Desenvolvimento de Sistemas", "Unihorizontes", "em andamento"],
+        ["Análise e Desenvolvimento de Sistemas", "Centro Universitário Unihorizontes", "conclusão prevista: dez. 2026"],
         ["Desenvolvimento Web Full Stack, 810 horas", "Gama Academy, primeiro lugar da turma com ênfase em front-end", ""],
         ["Google Cloud Computing Foundations", "Quatro certificados: fundamentos, infraestrutura, redes e segurança, dados e IA", ""],
       ],
@@ -70,9 +78,10 @@ export const idiomas = {
       titulo: "Experiência",
       itens: [
         ["Analista fiscal", "Orienta Contabilidade", "emprego atual"],
-        ["Corretor de imóveis", "ImobLive Serviços Imobiliários", "jun. 2018 a jun. 2019"],
-        ["Auxiliar de escritório", "Pagver Comércio", "dez. 2017 a mar. 2018"],
-        ["Auxiliar de escritório", "Accenture Brasil: contabilidade e atendimento a empresas", "jan. 2016 a jul. 2017"],
+        ["Analista contábil", "DCW Consultoria", "fev. 2025 a out. 2026", "Apuração de impostos, SPED e outras obrigações, conciliações e revisão de notas fiscais."],
+        ["Recepcionista", "Renata Fraga Hair Spa", "jul. 2024 a fev. 2025"],
+        ["Corretor de imóveis", "ImobLive Serviços Imobiliários", "jan. 2018 a jul. 2019"],
+        ["Auxiliar de escritório", "Accenture Brasil", "jan. 2016 a jul. 2017"],
         ["Analista de transporte em comércio exterior", "Silmáquinas e Equipamentos", "jan. 2014 a out. 2014"],
       ],
     },
@@ -89,7 +98,7 @@ export const idiomas = {
     local: "Santa Luzia, Minas Gerais, Brazil",
     resumo: {
       titulo: "Summary",
-      texto: "I have been programming since 2022 and take projects from layout to release. When needed, I also build the API and the database. I currently work as a tax analyst and study Systems Analysis and Development.",
+      texto: "I have been programming since 2022 and take projects from layout to release. When needed, I also build the API and the database. I work as a tax analyst and use Python to automate repetitive tasks in that field.",
     },
     principal: {
       titulo: "Main project",
@@ -105,6 +114,13 @@ export const idiomas = {
       ],
       tec: "Next.js, TypeScript, Tailwind CSS, PostgreSQL, Drizzle, Vercel",
     },
+    automacao: {
+      titulo: "Automation",
+      nome: "Service invoice (NFS-e) collector",
+      ano: "2026",
+      texto: "A program that goes through every page of issued and received invoices on Brazil's national portal and delivers a spreadsheet ready for review, with valid, cancelled and replaced invoices marked by colour.",
+      tec: "Python, Selenium, pandas, Excel",
+    },
     projetos: {
       titulo: "Other projects",
       itens: [
@@ -119,15 +135,16 @@ export const idiomas = {
       itens: [
         ["Front end", "React, Next.js, TypeScript, JavaScript, Redux Toolkit, React Router"],
         ["Interface", "Tailwind CSS, Styled Components, Framer Motion, Radix UI, Sass, Figma"],
-        ["Back end and data", "Node.js, Express, NestJS, PostgreSQL, Supabase, MySQL, MongoDB, Prisma, Drizzle"],
-        ["Testing and release", "Vitest, Jest, Testing Library, GitHub Actions, Vercel, AWS Amplify, Docker"],
+        ["Back end, data", "Node.js, Express, NestJS, PostgreSQL, Supabase, MySQL, MongoDB, Prisma, Drizzle"],
+        ["Testing, deploy", "Vitest, Jest, Testing Library, GitHub Actions, Vercel, AWS Amplify, Docker"],
+        ["Automation", "Python, Selenium, pandas, openpyxl"],
         ["Language", "Advanced English"],
       ],
     },
     formacao: {
       titulo: "Education",
       itens: [
-        ["Systems Analysis and Development", "Unihorizontes", "in progress"],
+        ["Systems Analysis and Development", "Centro Universitário Unihorizontes", "expected Dec 2026"],
         ["Full Stack Web Development, 810 hours", "Gama Academy, first place in the front-end track", ""],
         ["Google Cloud Computing Foundations", "Four certificates: fundamentals, infrastructure, networking and security, data and AI", ""],
       ],
@@ -136,9 +153,10 @@ export const idiomas = {
       titulo: "Experience",
       itens: [
         ["Tax analyst", "Orienta Contabilidade (accounting firm)", "current job"],
-        ["Real estate agent", "ImobLive Serviços Imobiliários", "Jun 2018 to Jun 2019"],
-        ["Office assistant", "Pagver Comércio", "Dec 2017 to Mar 2018"],
-        ["Office assistant", "Accenture Brasil: accounting support and business customer service", "Jan 2016 to Jul 2017"],
+        ["Accounting analyst", "DCW Consultoria", "Feb 2025 to Oct 2026", "Tax calculation, SPED and other filings, reconciliations and invoice review."],
+        ["Receptionist", "Renata Fraga Hair Spa", "Jul 2024 to Feb 2025"],
+        ["Real estate agent", "ImobLive Serviços Imobiliários", "Jan 2018 to Jul 2019"],
+        ["Office assistant", "Accenture Brasil", "Jan 2016 to Jul 2017"],
         ["Foreign trade transport analyst", "Silmáquinas e Equipamentos", "Jan 2014 to Oct 2014"],
       ],
     },

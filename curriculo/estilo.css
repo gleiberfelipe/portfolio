@@ -41,6 +41,9 @@ h3 { display: inline; font-size: 1.05rem; line-height: 1.35; font-weight: 700; }
 .principal li { position: relative; padding-left: 1rem; }
 .principal li::before { content: ""; position: absolute; left: 0; top: .6em; width: .36em; height: .36em; background: var(--yellow); }
 
+.automacao { background: #ffc2d6; padding-block: 1rem 1.05rem; }
+.automacao .ano, .automacao .tec { color: inherit; }
+
 .projetos { display: grid; grid-template-columns: 1fr 1fr; gap: .85rem 1.8rem; }
 .projetos p { line-height: 1.42; }
 .linhas { display: grid; gap: .3rem; }
@@ -66,10 +69,16 @@ h3 { display: inline; font-size: 1.05rem; line-height: 1.35; font-weight: 700; }
 @page { size: A4; margin: 0; }
 @media print {
   /* Uma folha A4: tudo em rem, então basta mudar a base. */
-  html { font-size: 9.1pt; background: none; }
+  html { font-size: 9pt; background: none; }
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .barra { display: none; }
   .folha { max-width: none; margin: 0; border-radius: 0; }
   a { text-decoration: none; }
+  section { padding-top: 1rem; }
+  section:last-child { padding-bottom: 0; }
+  header { padding-block: 2rem 1.35rem; }
+  .principal { padding-block: 1rem 1.05rem; margin-top: 1.05rem; }
+  .automacao { padding-block: .85rem .9rem; }
+  .tecnologias li { grid-template-columns: 9.1rem 1fr; gap: 0; }
   section, li { break-inside: avoid; }
 }
