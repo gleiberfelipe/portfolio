@@ -28,13 +28,7 @@
     <main class="aulas-main">
         <section class="aula-banner">
             <h2>Investimento para iniciantes</h2>
-            <p>Lorem ipsum dolor, sit amet consectetur adipisicing elit. Nostrum ad consequatur et deserunt blanditiis.
-                Enim
-                neque quisquam iste commodi, nihil perferendis nemo ea corporis nobis modi rem non voluptate laborum
-                consequuntur consequatur tempore aliquam? Rem, blanditiis nesciunt officiis nemo alias ex explicabo
-                officia
-                dignissimos aperiam itaque consequuntur doloremque amet ut a deserunt nisi nihil? Eveniet repellat quos,
-                libero repudiandae rerum quas fuga natus!</p>
+            <p>Para quem nunca investiu e quer entender o básico antes de colocar o primeiro real. Em três aulas, você conhece os tipos de investimento, aprende a comparar risco e prazo e monta um plano simples.</p>
             <img src="img/dindin-imagens/ilustra-poupando.png" alt="">
         </section>
         <section class="aulas-video">
@@ -44,11 +38,7 @@
                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                     allowfullscreen></iframe>
                 <h2>aula 1</h2>
-                <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Error, corporis, beatae aliquam accusamus
-                    consequuntur deserunt possimus vel nostrum nemo culpa sint blanditiis, est earum a delectus eligendi
-                    esse commodi nam. Omnis aut ex iure at veritatis dolore, officiis cupiditate harum accusantium nobis
-                    numquam itaque repudiandae similique, adipisci ea eligendi quos ullam. Sit aspernatur debitis ullam
-                    odio voluptatem nisi reiciendis in quam commodi nulla.</p>
+                <p>O que muda entre poupar e investir, e por que a reserva de emergência vem primeiro. No fim da aula, você calcula quanto precisa guardar.</p>
             </article>
             <article class="aula1">
                 <iframe src="https://www.youtube.com/embed/aGGYFxLdFMw"
@@ -56,11 +46,7 @@
                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                     allowfullscreen></iframe>
                 <h2>aula 2</h2>
-                <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Error, corporis, beatae aliquam accusamus
-                    consequuntur deserunt possimus vel nostrum nemo culpa sint blanditiis, est earum a delectus eligendi
-                    esse commodi nam. Omnis aut ex iure at veritatis dolore, officiis cupiditate harum accusantium nobis
-                    numquam itaque repudiandae similique, adipisci ea eligendi quos ullam. Sit aspernatur debitis ullam
-                    odio voluptatem nisi reiciendis in quam commodi nulla.</p>
+                <p>Renda fixa e renda variável explicadas com exemplos do dia a dia. Você aprende a olhar três coisas em qualquer investimento: risco, prazo e taxas.</p>
             </article>
             <article>
                 <iframe src="https://www.youtube.com/embed/aGGYFxLdFMw"
@@ -68,11 +54,7 @@
                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                     allowfullscreen></iframe>
                 <h2>aula 3</h2>
-                <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Error, corporis, beatae aliquam accusamus
-                    consequuntur deserunt possimus vel nostrum nemo culpa sint blanditiis, est earum a delectus eligendi
-                    esse commodi nam. Omnis aut ex iure at veritatis dolore, officiis cupiditate harum accusantium nobis
-                    numquam itaque repudiandae similique, adipisci ea eligendi quos ullam. Sit aspernatur debitis ullam
-                    odio voluptatem nisi reiciendis in quam commodi nulla.</p>
+                <p>Seu perfil de investidor e seu primeiro plano. Você define um objetivo, um prazo e um valor mensal que cabe no orçamento.</p>
             </article>
         </section>
     </main>
@@ -89,12 +71,23 @@
         </section>
         <section class="professor">
             <ul>
-                <a href="#"><li>quero ser professor</li></a>
-                <a href="#"><li>aqui tem outro link</li></a>
+                <a href="contato.html"><li>quero ser professor</li></a>
+                <a href="contato.html"><li>fale com a gente</li></a>
             </ul>
         </section>
     </footer>
 
+    <script src="textos.js"></script>
+    <script>
+        const curso = cursos[new URLSearchParams(location.search).get("curso")];
+        if (curso) {
+            const topo = document.querySelector(".aula-banner");
+            topo.querySelector("h2").textContent = curso.titulo;
+            topo.querySelector("p").textContent = curso.texto;
+            topo.querySelector("img").src = "img/dindin-imagens/" + curso.imagem;
+            document.querySelectorAll(".aulas-video p").forEach((p, i) => { p.textContent = curso.aulas[i]; });
+        }
+    </script>
 </body>
 
 </html>
