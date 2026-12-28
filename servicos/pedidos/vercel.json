@@ -1,0 +1,10 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "npm ci --workspaces=false",
+  "buildCommand": "",
+  "outputDirectory": "publico",
+  "ignoreCommand": "git diff --quiet ${VERCEL_GIT_PREVIOUS_SHA:-HEAD^} HEAD -- .",
+  "regions": ["iad1"],
+  "functions": { "api/pedidos.js": { "maxDuration": 10 } }
+}

@@ -5,8 +5,8 @@ export type Line = { id: string; quantity: number };
 export type Order = {
   number: number;
   restaurant: string;
-  /** Preços gravados no pedido, para não mudarem com o cardápio. */
-  lines: (Line & { name: string; price: number })[];
+  /** Preços gravados no pedido, para não mudarem com o cardápio. O nome falta quando o pedido vem do servidor. */
+  lines: (Line & { name?: string; price: number })[];
   subtotal: number;
   discount: number;
   fee: number;

@@ -56,8 +56,8 @@ export const featured: Project[] = [
     name: "FSW Foods",
     years: "2026",
     text: {
-      pt: "Delivery de comida, a partir do projeto da Full Stack Week: oito restaurantes, busca por prato ou categoria, descontos, favoritos e uma sacola que aceita um restaurante por vez. O pedido passa por cada etapa até a entrega. A entrega é simulada e tudo roda no navegador.",
-      en: "Food delivery, based on the Full Stack Week project: eight restaurants, search by dish or category, discounts, favourites and a bag that takes one restaurant at a time. Each order moves through every step until it arrives. Delivery is simulated and everything runs in the browser.",
+      pt: "Delivery de comida, a partir do projeto da Full Stack Week: oito restaurantes, busca por prato ou categoria, descontos, favoritos e uma sacola que aceita um restaurante por vez. O pedido passa por cada etapa até a entrega. A entrega é simulada. Os pedidos ficam guardados na Vercel, podem ser abertos em outro aparelho por um link e são apagados sozinhos depois de uma semana.",
+      en: "Food delivery, based on the Full Stack Week project: eight restaurants, search by dish or category, discounts, favourites and a bag that takes one restaurant at a time. Each order moves through every step until it arrives. Delivery is simulated. Orders are stored on Vercel, can be opened on another device with a link and are deleted automatically after a week.",
     },
     tech: ["React", "TypeScript", "CSS"],
     image: "fsw-foods-inicio.webp",
@@ -116,8 +116,8 @@ export const featured: Project[] = [
     name: "FSW Donalds",
     years: "2026",
     text: {
-      pt: "Autoatendimento de lanchonete, a partir do projeto da Full Stack Week: o cliente escolhe se come no local ou leva, tira ingredientes, monta a sacola, paga e acompanha o preparo pela senha. O pagamento é simulado e tudo roda no navegador.",
-      en: "Self-service ordering for a burger place, based on the Full Stack Week project: customers choose eat-in or takeaway, remove ingredients, fill the bag, pay and follow the order by its number. Payment is simulated and everything runs in the browser.",
+      pt: "Autoatendimento de lanchonete, a partir do projeto da Full Stack Week: o cliente escolhe se come no local ou leva, tira ingredientes, monta a sacola, paga e acompanha o preparo pela senha. O pagamento é simulado. Os pedidos ficam guardados na Vercel, sem nome nem CPF, e são apagados sozinhos depois de uma semana.",
+      en: "Self-service ordering for a burger place, based on the Full Stack Week project: customers choose eat-in or takeaway, remove ingredients, fill the bag, pay and follow the order by its number. Payment is simulated. Orders are stored on Vercel, without name or CPF (Brazilian tax ID), and are deleted automatically after a week.",
     },
     tech: ["React", "TypeScript", "CSS"],
     image: "fsw-donalds-cardapio.webp",

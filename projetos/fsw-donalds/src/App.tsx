@@ -8,12 +8,13 @@ import {
   addLines, count, digits, exampleCpf, formatCpf, go, lineKey, methodName, missing, money, priceOf, statusName, statusOf, total, useNow, useRoute, useStored, validCpf,
   type Line, type Method, type Order,
 } from "./store";
+import { DIAS, usePedidos, usePedidosDoLink } from "../../../servicos/pedidos/cliente";
 
 export function App() {
   const [page = "", param = ""] = useRoute();
   const [method, setMethod] = useStored<Method | null>("fsw-burger:consumo", null);
   const [cart, setCart] = useStored<Line[]>("fsw-burger:sacola", []);
-  const [orders, setOrders] = useStored<Order[]>("fsw-burger:pedidos", []);
+  const [orders, setOrders, makeLink] = usePedidos<Order>("donalds", "fsw-burger:pedidos");
   const [cpf, setCpf] = useStored("fsw-burger:cpf", "");
   const [category, setCategory] = useState(menu[0].id);
   const [bagOpen, setBagOpen] = useState(false);
@@ -59,8 +60,10 @@ export function App() {
   const order = page === "pagamento" ? orders.find((o) => String(o.number) === param) : undefined;
 
   let screen: ReactNode;
-  if (page === "pedidos") {
-    screen = <Orders orders={orders} cpf={cpf} setCpf={setCpf} onRepeat={add} />;
+  if (page === "pedidos" && param) {
+    screen = <SharedOrders id={param} onRepeat={add} />;
+  } else if (page === "pedidos") {
+    screen = <Orders orders={orders} cpf={cpf} setCpf={setCpf} onRepeat={add} makeLink={makeLink} />;
   } else if (order && !order.paidAt) {
     screen = <Payment key={order.number} order={order} onPay={(ok) => pay(order.number, ok)} />;
   } else if (method && product) {
@@ -362,7 +365,7 @@ function FinishForm({ onCancel, onFinish }: { onCancel: () => void; onFinish: (n
   return (
     <form onSubmit={submit} noValidate>
       <h2>Quase lá!</h2>
-      <p className="muted">Para finalizar o pedido, preencha seus dados. Eles ficam só neste navegador.</p>
+      <p className="muted">Para finalizar o pedido, preencha seus dados. Nome e CPF ficam só neste navegador.</p>
       <div className="field">
         <label htmlFor="name">Seu nome</label>
         <input id="name" autoComplete="off" maxLength={40} placeholder="Como podemos chamar você?" value={name} onChange={(e) => setName(e.target.value)} aria-invalid={!!nameError} aria-describedby={nameError ? "name-error" : undefined} />
@@ -426,7 +429,53 @@ function OrderLines({ order }: { order: Order }) {
   );
 }
 
-function Orders({ orders, cpf, setCpf, onRepeat }: { orders: Order[]; cpf: string; setCpf: (v: string) => void; onRepeat: (l: Line[]) => void }) {
+/** Copia um link de leitura, que mostra os pedidos em outro aparelho. */
+function ShareOrders({ makeLink }: { makeLink: () => Promise<string> }) {
+  const [state, setState] = useState<"" | "busy" | "copied" | "failed">("");
+  const [link, setLink] = useState("");
+  const share = async () => {
+    setState("busy");
+    const made = await makeLink();
+    setLink(made);
+    setState(made ? "" : "failed");
+    if (!made) return;
+    try {
+      await navigator.clipboard.writeText(made);
+      setState("copied");
+    } catch {
+      // Sem permissão para copiar, o link aparece no campo.
+    }
+  };
+  return (
+    <div className="share">
+      <button className="link" disabled={state === "busy"} onClick={share}>{state === "busy" ? "Criando link..." : "Ver em outro aparelho"}</button>
+      {link && <input readOnly value={link} aria-label="Link dos seus pedidos" onFocus={(e) => e.currentTarget.select()} />}
+      <p role="status">
+        {state === "copied" ? "Link copiado. Quem abrir vê os pedidos, sem seu nome nem CPF." : state === "failed" ? "Não deu para criar o link agora. Seus pedidos continuam neste navegador." : `Os pedidos são apagados sozinhos depois de ${DIAS} dias.`}
+      </p>
+    </div>
+  );
+}
+
+function SharedOrders({ id, onRepeat }: { id: string; onRepeat: (l: Line[]) => void }) {
+  const { pedidos, falhou } = usePedidosDoLink<Order>("donalds", id);
+  // Só mostra o que existe no cardápio, já que o conteúdo vem de um link.
+  const orders = pedidos?.map((o) => ({ ...o, lines: o.lines.map((l) => ({ ...l, removed: (l.removed ?? []).filter((r) => products.get(l.id)?.ingredients?.includes(r)) })) }));
+  const now = useNow(!!orders?.length);
+  return (
+    <main className="page">
+      <header>
+        <button className="round" aria-label="Voltar ao cardápio" onClick={() => go("cardapio")}><ChevronLeft /></button>
+        <h1>Pedidos</h1>
+      </header>
+      {!orders ? <p role="status">{falhou ? "Não deu para buscar os pedidos agora. Tente de novo daqui a pouco." : "Buscando pedidos..."}</p>
+        : orders.length === 0 ? <div className="empty"><ReceiptText aria-hidden="true" /><p>Estes pedidos já foram apagados.</p><button className="btn yellow" onClick={() => go("cardapio")}>Ver cardápio</button></div>
+        : <OrderList orders={orders} now={now} onRepeat={onRepeat} readOnly />}
+    </main>
+  );
+}
+
+function Orders({ orders, cpf, setCpf, onRepeat, makeLink }: { orders: Order[]; cpf: string; setCpf: (v: string) => void; onRepeat: (l: Line[]) => void; makeLink?: () => Promise<string> }) {
   const [typed, setTyped] = useState("");
   const [tried, setTried] = useState(false);
   const mine = orders.filter((o) => o.cpf === cpf);
@@ -447,33 +496,42 @@ function Orders({ orders, cpf, setCpf, onRepeat }: { orders: Order[]; cpf: strin
       ) : mine.length === 0 ? (
         <div className="empty"><ReceiptText aria-hidden="true" /><p>Nenhum pedido com este CPF.</p><button className="btn yellow" onClick={() => go("cardapio")}>Ver cardápio</button></div>
       ) : (
-        <ul className="orders">
-          {mine.map((o) => {
-            const status = statusOf(o, now);
-            const step = ["confirmado", "preparo", "pronto"].indexOf(status);
-            return (
-              <li key={o.number}>
-                <div className="top">
-                  <span className={`status ${status}`} role="status">{statusName[status]}</span>
-                  <time dateTime={new Date(o.createdAt).toISOString()}>{new Date(o.createdAt).toLocaleString("pt-BR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" })}</time>
-                </div>
-                <div className="ticket">
-                  <p><span>Senha</span><strong>{o.number}</strong></p>
-                  <p><span>{methodName[o.method]}</span>{o.name}</p>
-                </div>
-                {step >= 0 && <div className="steps" aria-hidden="true">{[0, 1, 2].map((i) => <i key={i} className={i < step || status === "pronto" ? "full" : i === step ? "now" : ""} />)}</div>}
-                <OrderLines order={o} />
-                <div className="foot">
-                  <strong>{money(total(o.lines))}</strong>
-                  {o.paidAt
-                    ? <button className="link" onClick={() => onRepeat(o.lines.map(({ id, quantity, removed }) => ({ id, quantity, removed })))}>Pedir de novo</button>
-                    : <button className="btn red" onClick={() => go(`pagamento/${o.number}`)}>Pagar agora</button>}
-                </div>
-              </li>
-            );
-          })}
-        </ul>
+        <>
+          <OrderList orders={mine} now={now} onRepeat={onRepeat} />
+          {makeLink && <ShareOrders makeLink={makeLink} />}
+        </>
       )}
     </main>
+  );
+}
+
+function OrderList({ orders, now, onRepeat, readOnly }: { orders: Order[]; now: number; onRepeat: (l: Line[]) => void; readOnly?: boolean }) {
+  return (
+    <ul className="orders">
+      {orders.map((o) => {
+        const status = statusOf(o, now);
+        const step = ["confirmado", "preparo", "pronto"].indexOf(status);
+        return (
+          <li key={o.number}>
+            <div className="top">
+              <span className={`status ${status}`} role="status">{statusName[status]}</span>
+              <time dateTime={new Date(o.createdAt).toISOString()}>{new Date(o.createdAt).toLocaleString("pt-BR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" })}</time>
+            </div>
+            <div className="ticket">
+              <p><span>Senha</span><strong>{o.number}</strong></p>
+              <p><span>{methodName[o.method]}</span>{o.name}</p>
+            </div>
+            {step >= 0 && <div className="steps" aria-hidden="true">{[0, 1, 2].map((i) => <i key={i} className={i < step || status === "pronto" ? "full" : i === step ? "now" : ""} />)}</div>}
+            <OrderLines order={o} />
+            <div className="foot">
+              <strong>{money(total(o.lines))}</strong>
+              {o.paidAt
+                ? <button className="link" onClick={() => onRepeat(o.lines.map(({ id, quantity, removed }) => ({ id, quantity, removed })))}>Pedir de novo</button>
+                : !readOnly && <button className="btn red" onClick={() => go(`pagamento/${o.number}`)}>Pagar agora</button>}
+            </div>
+          </li>
+        );
+      })}
+    </ul>
   );
 }

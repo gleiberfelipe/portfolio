@@ -217,3 +217,7 @@ time { color: var(--soft); font-size: .78rem; }
   .page { padding-top: 2rem; }
 }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+.share { margin-top: 1rem; text-align: center; }
+.share p { color: var(--soft); font-size: .8rem; }
+.share input { width: 100%; min-height: 44px; margin-bottom: .5rem; padding: 0 .75rem; border: 1px solid var(--line); border-radius: .5rem; background: transparent; font-size: 1rem; text-overflow: ellipsis; }

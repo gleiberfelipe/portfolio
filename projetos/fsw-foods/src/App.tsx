@@ -8,12 +8,13 @@ import {
   go, missing, money, plain, productById, restaurantById, ShopContext, stepOf, steps, summary, useNow, useRoute, useShop, useStored,
   type Line, type Order, type Shop,
 } from "./store";
+import { DIAS, usePedidos, usePedidosDoLink } from "../../../servicos/pedidos/cliente";
 
 export function App() {
   const [page = "", param = ""] = useRoute();
   const [cart, setCart] = useStored<Line[]>("fsw-foods:sacola", []);
   const [favorites, setFavorites] = useStored<string[]>("fsw-foods:favoritos", []);
-  const [orders, setOrders] = useStored<Order[]>("fsw-foods:pedidos", []);
+  const [orders, setOrders, makeLink] = usePedidos<Order>("foods", "fsw-foods:pedidos");
   const [panel, setPanel] = useState<"" | "sacola" | "menu">("");
   /** Itens de outro restaurante, esperando a pessoa decidir se esvazia a sacola. */
   const [waiting, setWaiting] = useState<Line[] | null>(null);
@@ -70,7 +71,8 @@ export function App() {
   else if (page === "restaurantes") screen = <Places title="Restaurantes" list={restaurants} />;
   else if (page === "favoritos") screen = <Places title="Restaurantes favoritos" list={restaurants.filter((r) => favorites.includes(r.id))} empty="Toque no coração de um restaurante para guardar aqui." />;
   else if (page === "busca") screen = <Results key={param} text={param} />;
-  else if (page === "pedidos") screen = <Orders orders={orders} onCancel={(n) => setOrders((all) => all.map((o) => (o.number === n ? { ...o, canceled: true } : o)))} />;
+  else if (page === "pedidos" && param) screen = <SharedOrders id={param} />;
+  else if (page === "pedidos") screen = <Orders makeLink={makeLink} orders={orders} onCancel={(n) => setOrders((all) => all.map((o) => (o.number === n ? { ...o, canceled: true } : o)))} />;
   else screen = <Home />;
 
   return (
@@ -413,13 +415,48 @@ function Cart({ onOrder, onClose }: { onOrder: () => void; onClose: () => void }
   );
 }
 
-function Orders({ orders, onCancel }: { orders: Order[]; onCancel: (n: number) => void }) {
+/** Copia um link de leitura, que mostra os pedidos em outro aparelho. */
+function ShareOrders({ makeLink }: { makeLink: () => Promise<string> }) {
+  const [state, setState] = useState<"" | "busy" | "copied" | "failed">("");
+  const [link, setLink] = useState("");
+  const share = async () => {
+    setState("busy");
+    const made = await makeLink();
+    setLink(made);
+    setState(made ? "" : "failed");
+    if (!made) return;
+    try {
+      await navigator.clipboard.writeText(made);
+      setState("copied");
+    } catch {
+      // Sem permissão para copiar, o link aparece no campo.
+    }
+  };
+  return (
+    <div className="share">
+      <button className="link" disabled={state === "busy"} onClick={share}>{state === "busy" ? "Criando link..." : "Ver em outro aparelho"}</button>
+      {link && <input readOnly value={link} aria-label="Link dos seus pedidos" onFocus={(e) => e.currentTarget.select()} />}
+      <p role="status">
+        {state === "copied" ? "Link copiado. Quem abrir vê os pedidos." : state === "failed" ? "Não deu para criar o link agora. Seus pedidos continuam neste navegador." : `Os pedidos são apagados sozinhos depois de ${DIAS} dias.`}
+      </p>
+    </div>
+  );
+}
+
+function SharedOrders({ id }: { id: string }) {
+  const { pedidos, falhou } = usePedidosDoLink<Order>("foods", id);
+  if (!pedidos) return <main className="narrow"><h1>Pedidos</h1><p role="status">{falhou ? "Não deu para buscar os pedidos agora. Tente de novo daqui a pouco." : "Buscando pedidos..."}</p></main>;
+  return <Orders orders={pedidos} title="Pedidos" empty="Estes pedidos já foram apagados." />;
+}
+
+/** Sem onCancel, a lista é só para leitura (link compartilhado). */
+function Orders({ orders, onCancel, makeLink, title = "Meus pedidos", empty = "Você ainda não fez nenhum pedido." }: { orders: Order[]; onCancel?: (n: number) => void; makeLink?: () => Promise<string>; title?: string; empty?: string }) {
   const { add } = useShop();
   const now = useNow(orders.length > 0);
   return (
     <main className="narrow">
-      <h1>Meus pedidos</h1>
-      {!orders.length && <Empty icon={<ReceiptText />} text="Você ainda não fez nenhum pedido." />}
+      <h1>{title}</h1>
+      {!orders.length && <Empty icon={<ReceiptText />} text={empty} />}
       <ul className="orders">
         {orders.map((o) => {
           const step = stepOf(o, now);
@@ -432,10 +469,10 @@ function Orders({ orders, onCancel }: { orders: Order[]; onCancel: (n: number) =
               </div>
               {!o.canceled && step < 3 && <div className="track" aria-hidden="true">{steps.map((s, i) => <i key={s} className={i < step ? "full" : i === step ? "now" : ""} />)}</div>}
               {r && <a className="from" href={`#/restaurante/${r.id}`}><img src={image(r.id)} alt="" /> {r.name} <ChevronRight aria-hidden="true" /></a>}
-              <ul className="lines">{o.lines.map((l) => <li key={l.id}><b>{l.quantity}</b> {l.name}<span>{money(l.price * l.quantity)}</span></li>)}</ul>
+              <ul className="lines">{o.lines.map((l) => <li key={l.id}><b>{l.quantity}</b> {l.name ?? productById(l.id)?.name}<span>{money(l.price * l.quantity)}</span></li>)}</ul>
               <div className="order-foot">
                 <strong>{money(o.subtotal - o.discount + o.fee)}</strong>
-                {!o.canceled && step === 0
+                {onCancel && !o.canceled && step === 0
                   ? <button className="link" onClick={() => onCancel(o.number)}>Cancelar pedido</button>
                   : <button className="link" disabled={!o.canceled && step < 3} onClick={() => add(o.lines.map(({ id, quantity }) => ({ id, quantity })))}>Refazer pedido</button>}
               </div>
@@ -443,6 +480,7 @@ function Orders({ orders, onCancel }: { orders: Order[]; onCancel: (n: number) =
           );
         })}
       </ul>
+      {makeLink && orders.length > 0 && <ShareOrders makeLink={makeLink} />}
     </main>
   );
 }
