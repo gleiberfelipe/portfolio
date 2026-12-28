@@ -2,7 +2,7 @@
 
 [![Capa do portfólio](https://raw.githubusercontent.com/gleiberfelipe/gleiberfelipe/main/img/capa.jpg)](https://gleiberfelipe.github.io/portfolio/)
 
-**[Abrir o portfólio](https://gleiberfelipe.github.io/portfolio/)**
+**[Abrir o portfólio](https://gleiberfelipe.github.io/portfolio/)** · **[Ver o currículo](https://gleiberfelipe.github.io/portfolio/curriculo/)**
 
 Site em React, TypeScript e Vite, em português e inglês.
 
@@ -13,6 +13,7 @@ npm run build    # gera os projetos e a pasta dist
 ```
 
 - **Textos e projetos:** `src/data.ts`. Para acrescentar um projeto, copie um item da lista e coloque a imagem em `public/img`.
+- **Currículo:** os textos ficam em `curriculo/dados.mjs`. Rode `npm run curriculo` (usa o Chrome) para refazer as páginas e os PDFs em `public/curriculo`.
 - **Botão "Código":** use `repo` para um repositório próprio ou `folder` para uma pasta deste repositório.
 - **Projetos com build:** `projetos/` guarda FSW Foods, FSW Donalds, Barber Shop, Comércio Gadgets, Mech-Service, CodeLeap, o clone da Netflix, a Pokédex, a Varal (loja e painel), o Solário, o Convite neon e a agência (Next.js). `npm run build:projetos` gera todos em `public/demos`, e o build do portfólio já faz isso sozinho.
 - **Banco do Barber Shop:** as tabelas estão em `projetos/barber-shop/banco`, no Supabase. A chave em `src/banco.ts` é a pública. Para desenvolver sem usar o banco, rode com `VITE_BANCO_URL=""`.

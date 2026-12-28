@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { archive, contact, featured, codeUrl, skills, small, ui, type Lang, type Project } from "./data";
+import { archive, contact, featured, codeUrl, resumeUrl, skills, small, ui, type Lang, type Project } from "./data";
 import { useOpenSite, viewUrl, Viewer } from "./Viewer";
 
 const img = (file: string) => `./img/${file}`;
@@ -90,6 +90,7 @@ export function App() {
             <p>{ui.intro[lang]}</p>
             <p className="actions">
               <a className="button" href="#projetos">{ui.seeProjects[lang]}</a>
+              <a className="button line" href={resumeUrl[lang]}>{ui.resume[lang]}</a>
               <a className="button line" href="#contato">{ui.talk[lang]}</a>
             </p>
           </div>
@@ -199,6 +200,7 @@ export function App() {
               <a className="button line" href={contact.whatsapp} target="_blank" rel="noreferrer">WhatsApp</a>
               <a className="button line" href={contact.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
               <a className="button line" href={contact.github} target="_blank" rel="noreferrer">GitHub</a>
+              <a className="button line" href={resumeUrl[lang]}>{ui.resume[lang]}</a>
             </p>
           </div>
         </section>

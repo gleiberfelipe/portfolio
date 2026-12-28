@@ -7,6 +7,7 @@
     "dev": "vite",
     "build": "npm run build:projetos && tsc && vite build",
     "preview": "vite preview",
+    "curriculo": "node curriculo/gerar.mjs",
     "build:projetos": "npm run build --workspaces"
   },
   "dependencies": {

@@ -20,6 +20,9 @@ export type Project = {
 
 const GITHUB = "https://github.com/gleiberfelipe/";
 
+/** Páginas geradas por `npm run curriculo`. */
+export const resumeUrl = { pt: "./curriculo/index.html", en: "./curriculo/en.html" };
+
 export const codeUrl = ({ repo, folder }: Project) => {
   if (folder) return `${GITHUB}portfolio/tree/main/${folder}`;
   return repo && GITHUB + repo;
@@ -363,6 +366,7 @@ export const ui = {
   },
   seeProjects: { pt: "Ver projetos", en: "See projects" },
   talk: { pt: "Falar comigo", en: "Get in touch" },
+  resume: { pt: "Currículo", en: "Résumé" },
   site: { pt: "Abrir site", en: "Open site" },
   back: { pt: "Voltar ao portfólio", en: "Back to portfolio" },
   chooseSite: { pt: "Escolher outro site", en: "Choose another site" },

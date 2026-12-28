@@ -1,0 +1,75 @@
+/* Cortes fixos da Archivo: o Chrome embute fonte variável no PDF como desenho, com espaçamento pior. */
+@font-face { font-family: Archivo; src: url(archivo-texto.woff2) format("woff2"); font-weight: 400; }
+@font-face { font-family: Archivo; src: url(archivo-forte.woff2) format("woff2"); font-weight: 700; }
+@font-face { font-family: "Archivo Larga"; src: url(archivo-titulo.woff2) format("woff2"); font-weight: 800; }
+:root { --yellow: #ffd02e; --ink: #14120d; --plum: #1a0b26; --lilac: #c7b5ff; --blue: #1d36ff; --soft: #575247; }
+* { box-sizing: border-box; min-width: 0; margin: 0; }
+html { background: var(--lilac); -webkit-text-size-adjust: 100%; }
+body { font: 1rem/1.5 Archivo, "Helvetica Neue", Arial, sans-serif; color: var(--ink); }
+a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 1px; }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+ul { list-style: none; padding: 0; }
+h1, h2, .principal h3 { font-family: "Archivo Larga", Arial, sans-serif; }
+
+.barra { display: flex; align-items: center; gap: 4px 20px; max-width: 920px; margin: auto; padding: 14px 20px; }
+.barra a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; }
+.barra a:first-child { margin-right: auto; }
+.barra .baixar { padding: 0 18px; border-radius: 6px; background: var(--ink); color: #fff; text-decoration: none; }
+.barra .baixar:hover { background: var(--blue); }
+
+.folha { max-width: 920px; margin: 0 auto 56px; background: #fff; border-radius: 10px; overflow: hidden; }
+header { background: var(--yellow); padding: 2.6rem 3rem 1.7rem; }
+h1 { font-size: 4.3rem; line-height: .95; font-weight: 800; letter-spacing: -.03em; }
+.cargo { margin-top: .9rem; font-size: 1.3rem; line-height: 1.25; font-weight: 700; }
+.contatos { margin-top: 1rem; font-size: .95rem; }
+.contatos p { display: flex; flex-wrap: wrap; gap: .1rem 1.4rem; }
+
+section { display: grid; grid-template-columns: 9rem 1fr; gap: 0 1.8rem; padding: 1.15rem 3rem 0; }
+section:last-child { padding-bottom: 2.4rem; }
+h2 { font-size: 1.02rem; line-height: 1.3; font-weight: 800; }
+h3 { display: inline; font-size: 1.05rem; line-height: 1.35; font-weight: 700; }
+.ano, .quando { color: var(--soft); font-size: .92rem; }
+.tec { color: var(--soft); font-size: .92rem; }
+
+.principal { background: var(--plum); color: #fff; margin-top: 1.25rem; padding-block: 1.25rem 1.3rem; }
+.principal h2 { color: var(--yellow); }
+.principal h3 { font-size: 1.7rem; line-height: 1.1; font-weight: 800; letter-spacing: -.01em; }
+.principal .topo { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 .9rem; }
+.principal .topo a { font-weight: 700; color: var(--yellow); }
+.principal .ano, .principal .tec { color: #d9cce4; }
+.principal ul { margin: .45rem 0 .5rem; }
+.principal li { position: relative; padding-left: 1rem; }
+.principal li::before { content: ""; position: absolute; left: 0; top: .6em; width: .36em; height: .36em; background: var(--yellow); }
+
+.projetos { display: grid; grid-template-columns: 1fr 1fr; gap: .85rem 1.8rem; }
+.projetos p { line-height: 1.42; }
+.linhas { display: grid; gap: .3rem; }
+.linhas li { display: grid; grid-template-columns: 1fr auto; gap: 0 1rem; line-height: 1.42; }
+.linhas strong { font-weight: 700; }
+.tecnologias li { grid-template-columns: 9.6rem 1fr; }
+
+@media screen and (max-width: 760px) {
+  .barra { padding-inline: 16px; }
+  .folha { border-radius: 0; margin-bottom: 0; }
+  header { padding: 2rem 20px 1.5rem; }
+  h1 { font-size: clamp(2.9rem, 15vw, 4.3rem); }
+  .contatos p { flex-direction: column; gap: 0; }
+  .contatos a { display: inline-block; padding-block: .35rem; }
+  section { grid-template-columns: 1fr; gap: .6rem; padding: 1.8rem 20px 0; }
+  .principal { padding-block: 1.6rem; margin-top: 1.8rem; }
+  h2 { font-size: 1.25rem; }
+  .projetos { grid-template-columns: 1fr; gap: 1.3rem; }
+  .linhas { gap: .9rem; }
+  .linhas li, .tecnologias li { grid-template-columns: 1fr; }
+}
+
+@page { size: A4; margin: 0; }
+@media print {
+  /* Uma folha A4: tudo em rem, então basta mudar a base. */
+  html { font-size: 9.5pt; background: none; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .barra { display: none; }
+  .folha { max-width: none; margin: 0; border-radius: 0; }
+  a { text-decoration: none; }
+  section, li { break-inside: avoid; }
+}
