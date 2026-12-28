@@ -248,8 +248,8 @@ dialog form { display: flex; justify-content: flex-end; gap: .6rem; }
 @media (max-width: 699px) {
   [data-wide="true"] { display: none; }
   .to-admin svg, .aside-end button span, .admin nav svg { display: none; }
-  .admin aside nav { justify-content: space-between; }
-  .admin aside nav a { padding: 0 .6rem; font-size: .93rem; }
+  .admin aside nav { justify-content: space-between; gap: 0; margin-left: -8px; }
+  .admin aside nav a { padding: 0 .5rem; font-size: .9rem; }
   .months span:nth-child(odd) { visibility: hidden; }
   .admin aside .aside-end { font-size: .92rem; }
 }
