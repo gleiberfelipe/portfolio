@@ -9,7 +9,7 @@ const GDASH = "https://github.com/gleiberfelipe/desafio-gdash-2025-02";
 const links = [
   ["gleiberfelipe.github.io/portfolio", PORTFOLIO],
   ["github.com/gleiberfelipe", "https://github.com/gleiberfelipe"],
-  ["linkedin.com/in/gleiber-coelho-40ba6927", "https://www.linkedin.com/in/gleiber-coelho-40ba6927/"],
+  ["linkedin.com/in/gleibercoelho", "https://www.linkedin.com/in/gleibercoelho/"],
 ];
 const email = ["gleiberfelipe@hotmail.com", "mailto:gleiberfelipe@hotmail.com"];
 const whatsapp = "https://wa.me/5531991326989";

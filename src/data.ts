@@ -31,7 +31,7 @@ export const codeUrl = ({ repo, folder }: Project) => {
 export const contact = {
   email: "gleiberfelipe@hotmail.com",
   whatsapp: "https://wa.me/5531991326989",
-  linkedin: "https://www.linkedin.com/in/gleiber-coelho-40ba6927/",
+  linkedin: "https://www.linkedin.com/in/gleibercoelho/",
   github: "https://github.com/gleiberfelipe",
 };
 
