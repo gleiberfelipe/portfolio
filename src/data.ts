@@ -129,9 +129,6 @@ export const featured: Project[] = [
     site: "./demos/fsw-donalds/index.html",
     folder: "projetos/fsw-donalds",
   },
-];
-
-export const archive: Project[] = [
   {
     id: "varal",
     name: "Varal",
@@ -146,6 +143,9 @@ export const archive: Project[] = [
     site: "./demos/varal/index.html",
     folder: "projetos/varal",
   },
+];
+
+export const archive: Project[] = [
   {
     id: "solario",
     name: "Solário",

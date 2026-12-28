@@ -110,6 +110,7 @@ section { padding-block: clamp(48px, 7vw, 104px); }
 .news { --box: var(--yellow); --on: var(--ink); }
 .netflix { --box: #1b1b1f; }
 .fsw-donalds { --box: #ff9d0a; --on: var(--ink); }
+.varal { --box: #9ccdf8; --on: var(--ink); }
 .phones { display: grid; grid-template-columns: repeat(2, minmax(0, 250px)); justify-content: center; gap: 20px; align-items: start; }
 .phones img { aspect-ratio: 450 / 780; object-fit: cover; object-position: top; background: #141518; border-radius: 16px; }
 .phones img + img { object-fit: contain; }
