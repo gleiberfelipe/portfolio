@@ -5,61 +5,50 @@
 :root { --yellow: #ffd02e; --ink: #17171a; --fundo: #e4e4e7; --linha: #d3d3d8; --blue: #1d36ff; --soft: #55555c; }
 * { box-sizing: border-box; min-width: 0; margin: 0; }
 html { background: var(--fundo); -webkit-text-size-adjust: 100%; }
-body { font: 1rem/1.5 Archivo, "Helvetica Neue", Arial, sans-serif; color: var(--ink); }
+body { font: 1rem/1.5 Archivo, "Helvetica Neue", Arial, sans-serif; color: var(--ink); font-variant-ligatures: none; }
 a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 1px; }
 :focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
 ul { list-style: none; padding: 0; }
-h1, h2, .principal h3 { font-family: "Archivo Larga", Arial, sans-serif; }
+h1, h2 { font-family: "Archivo Larga", Arial, sans-serif; }
 
-.barra { display: flex; align-items: center; gap: 4px 20px; max-width: 920px; margin: auto; padding: 14px 20px; }
+.barra { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; max-width: 860px; margin: auto; padding: 14px 20px; }
 .barra a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; }
 .barra a:first-child { margin-right: auto; }
 .barra .baixar { padding: 0 18px; border-radius: 6px; background: var(--ink); color: #fff; text-decoration: none; }
 .barra .baixar:hover { background: var(--blue); }
 
-.folha { max-width: 920px; margin: 0 auto 56px; background: #fff; border-radius: 10px; overflow: hidden; }
+.folha { max-width: 860px; margin: 0 auto 56px; background: #fff; border-radius: 10px; overflow: hidden; }
 /* A única cor é a faixa do topo. */
 header { border-top: .55rem solid var(--yellow); padding: 2.2rem 3rem .4rem; }
-h1 { font-size: 4.3rem; line-height: .95; font-weight: 800; letter-spacing: -.03em; }
-.cargo { margin-top: .9rem; font-size: 1.3rem; line-height: 1.25; font-weight: 700; }
-.contatos { margin-top: 1rem; font-size: .95rem; }
-.contatos p { display: flex; flex-wrap: wrap; gap: .1rem 1.4rem; }
+h1 { font-size: 3.4rem; line-height: 1; font-weight: 800; letter-spacing: -.025em; }
+.cargo { margin-top: .6rem; font-size: 1.25rem; line-height: 1.25; font-weight: 700; }
+.contatos { margin-top: .7rem; }
+.fio { color: var(--soft); }
+.fio, .leve { font-weight: 400; }
 
-section { position: relative; display: grid; grid-template-columns: 9rem 1fr; gap: 0 1.8rem; padding: 1.35rem 3rem 0; }
-section::before { content: ""; position: absolute; top: .55rem; left: 3rem; right: 3rem; border-top: 1px solid var(--linha); }
-section:last-child { padding-bottom: 2.4rem; }
-h2 { font-size: 1.02rem; line-height: 1.3; font-weight: 800; }
-h3 { display: inline; font-size: 1.05rem; line-height: 1.35; font-weight: 700; }
-.ano, .quando { color: var(--soft); font-size: .92rem; }
-.tec { color: var(--soft); font-size: .92rem; }
-
-.principal h3 { font-size: 1.5rem; line-height: 1.1; font-weight: 800; letter-spacing: -.01em; }
-.principal .topo { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 .9rem; }
-.principal .topo a { font-weight: 700; }
-.principal ul { margin: .45rem 0 .5rem; }
-.principal li { position: relative; padding-left: 1rem; }
-.principal li::before { content: ""; position: absolute; left: 0; top: .62em; width: .3em; height: .3em; background: var(--ink); }
-
-.projetos { display: grid; grid-template-columns: 1fr 1fr; gap: .85rem 1.8rem; }
-.projetos p { line-height: 1.42; }
-.linhas { display: grid; gap: .3rem; }
-.linhas li { display: grid; grid-template-columns: 1fr auto; gap: 0 1rem; line-height: 1.42; }
-.linhas strong { font-weight: 700; }
-.tecnologias li { grid-template-columns: 9.6rem 1fr; }
+/* Uma coluna só: em duas, os sistemas de triagem misturam os textos. */
+section { padding: 1.25rem 3rem 0; }
+section:last-child { padding-bottom: 2.6rem; }
+h2 { margin-bottom: .45rem; padding-bottom: .2rem; border-bottom: 1px solid var(--linha); font-size: 1.15rem; line-height: 1.3; font-weight: 800; }
+h3 { font-size: 1rem; line-height: 1.45; font-weight: 700; }
+strong { font-weight: 700; }
+article + article { margin-top: .5rem; }
+.tec { color: var(--soft); }
+/* Marcador comum: com position ou ::before, o Chrome grava os tópicos no fim do PDF, fora da seção. */
+.pontos { padding-left: 1.1rem; list-style: disc; }
 
 @media screen and (max-width: 760px) {
-  .barra { padding-inline: 16px; }
+  .barra { gap: 8px; padding-inline: 16px; }
+  .barra .baixar { padding-inline: 11px; }
   .folha { border-radius: 0; margin-bottom: 0; }
   header { padding: 1.8rem 20px 0; }
-  h1 { font-size: clamp(2.9rem, 15vw, 4.3rem); }
-  .contatos p { flex-direction: column; gap: 0; }
-  .contatos a { display: inline-block; padding-block: .35rem; }
-  section { grid-template-columns: 1fr; gap: .6rem; padding: 2.1rem 20px 0; }
-  section::before { top: .9rem; left: 20px; right: 20px; }
+  h1 { font-size: 2.9rem; }
+  .contatos .fio { display: none; }
+  .contatos p > * { display: block; }
+  .contatos a { padding-block: .35rem; }
+  section { padding: 1.7rem 20px 0; }
   h2 { font-size: 1.25rem; }
-  .projetos { grid-template-columns: 1fr; gap: 1.3rem; }
-  .linhas { gap: .9rem; }
-  .linhas li, .tecnologias li { grid-template-columns: 1fr; }
+  article + article { margin-top: 1rem; }
 }
 
 @page { size: A4; margin: 0; }
@@ -67,12 +56,14 @@ h3 { display: inline; font-size: 1.05rem; line-height: 1.35; font-weight: 700; }
   /* Uma folha A4: tudo em rem, então basta mudar a base. */
   html { font-size: 8.9pt; background: none; }
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { line-height: 1.4; }
   .barra { display: none; }
   .folha { max-width: none; margin: 0; border-radius: 0; }
   a { text-decoration: none; }
-  section { padding-top: 1.3rem; }
+  header { padding-block: 1.7rem 0; }
+  section { padding-top: .9rem; }
   section:last-child { padding-bottom: 0; }
-  header { padding-block: 1.9rem .4rem; }
-  .tecnologias li { grid-template-columns: 9.1rem 1fr; gap: 0; }
-  section, li { break-inside: avoid; }
+  h2 { margin-bottom: .35rem; }
+  article + article { margin-top: .35rem; }
+  article, li { break-inside: avoid; }
 }
